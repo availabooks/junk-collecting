@@ -1,4 +1,11 @@
 {
+ "19xtv7": {
+  "bytes": 44366,
+  "ms": 2769,
+  "added": "2026-12-06",
+  "voice": "academic_professor_refined",
+  "role": "heading"
+ },
  "1hamfx": {
   "bytes": 806315,
   "ms": 50390,
@@ -96,6 +103,13 @@
   "added": "2026-12-06",
   "voice": "academic_professor_refined",
   "role": "heading"
+ },
+ "d5j457": {
+  "bytes": 996059,
+  "ms": 62250,
+  "added": "2026-12-06",
+  "voice": "adventurous_food_traveler",
+  "role": "body"
  },
  "d7doh2": {
   "bytes": 61920,
@@ -222,6 +236,13 @@
   "added": "2026-12-06",
   "voice": "adventurous_food_traveler",
   "role": "body"
+ },
+ "x6e0ta": {
+  "bytes": 472774,
+  "ms": 29544,
+  "added": "2026-12-06",
+  "voice": "academic_professor_refined",
+  "role": "heading"
  },
  "ybdjfo": {
   "bytes": 1056245,
