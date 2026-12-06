@@ -69,9 +69,23 @@
   "voice": "adventurous_food_traveler",
   "role": "body"
  },
+ "ebwz32": {
+  "bytes": 409244,
+  "ms": 25574,
+  "added": "2026-12-06",
+  "voice": "adventurous_food_traveler",
+  "role": "body"
+ },
  "flbc3s": {
   "bytes": 730237,
   "ms": 45636,
+  "added": "2026-12-06",
+  "voice": "adventurous_food_traveler",
+  "role": "body"
+ },
+ "je37yn": {
+  "bytes": 766609,
+  "ms": 47909,
   "added": "2026-12-06",
   "voice": "adventurous_food_traveler",
   "role": "body"
@@ -89,6 +103,13 @@
   "added": "2026-12-06",
   "voice": "adventurous_food_traveler",
   "role": "body"
+ },
+ "rug9cd": {
+  "bytes": 40604,
+  "ms": 2534,
+  "added": "2026-12-06",
+  "voice": "academic_professor_refined",
+  "role": "heading"
  },
  "vp8m6y": {
   "bytes": 242897,
