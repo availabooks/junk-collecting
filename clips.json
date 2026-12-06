@@ -230,6 +230,13 @@
   "voice": "academic_professor_refined",
   "role": "heading"
  },
+ "n7sokt": {
+  "bytes": 856052,
+  "ms": 53499,
+  "added": "2026-12-06",
+  "voice": "adventurous_food_traveler",
+  "role": "body"
+ },
  "n90f5j": {
   "bytes": 989372,
   "ms": 61832,
@@ -268,6 +275,13 @@
  "plefea": {
   "bytes": 316457,
   "ms": 19775,
+  "added": "2026-12-06",
+  "voice": "adventurous_food_traveler",
+  "role": "body"
+ },
+ "qre966": {
+  "bytes": 749045,
+  "ms": 46811,
   "added": "2026-12-06",
   "voice": "adventurous_food_traveler",
   "role": "body"
