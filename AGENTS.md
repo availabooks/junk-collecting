@@ -60,4 +60,4 @@ AI is a practical tool the book teaches, not the subject. Most chapters end with
   - **Image placeholder (AI-generated):** a ready-to-paste Gemini prompt describing the subject, setting, style and mood. Keep it warm, realistic and friendly to retirees, with no readable text, logos or brand names.
   - **Author photo/screenshot needed:** for things AI can't sensibly generate (real platform screenshots, real maker's marks for identification), with a description of what to capture.
 - **Chapter openings:** each chapter opens with a short summary paragraph and a `.learning` / `.objectives` box.
-- **Current state:** Chapter 1 has a full draft. Chapters 2–15 are still planning drafts (an HTML comment at the top, section headings, bullet outlines, image placeholders). When you draft a chapter in full, remove its planning comment and update this line.
+- **Current state:** all 15 chapters have a full first draft. Image placeholders and `[Author story? ...]` spots are still waiting for the author.
