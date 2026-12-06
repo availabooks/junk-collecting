@@ -1,0 +1,18 @@
+{
+  "title": "Junk Collecting",
+  "authors": [
+    "Gove Allen"
+  ],
+  "appSlug": "junk-collecting",
+  "versions": {
+    "default": {
+      "chapters": [
+        {
+          "id": "coming-soon",
+          "title": "Coming Soon",
+          "filename": "1.html"
+        }
+      ]
+    }
+  }
+}
