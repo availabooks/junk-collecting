@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Second-Hand Second Act</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+<meta name="availabooks-clip-base" content="audio/">
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Garage, Yard, and Community Sales</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="b44hrk" data-audio-id="b44hrk">Chapter 6: Garage, Yard, and Community Sales</h1><p data-block-id="0rk9rt" data-audio-id="0rk9rt">Garage and yard sales are a classic American weekend ritual, and they're one of the best places to pick. The people selling are usually trying to clear space, not squeeze out every dollar, and they often have no idea what their things might be worth to a collector. Better still, you get to meet the seller face to face, ask questions, and sometimes discover that the best items aren't even on the table yet.</p>
+<p data-block-id="5gsvn9" data-audio-id="5gsvn9">This chapter covers how to find sales, plan an efficient route, read a sale quickly, negotiate kindly, and make the most of that magic question: "Is there anything else you're selling?"</p>
+<div class="learning" data-block-id="offus6" data-audio-id="offus6">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Find upcoming garage, yard, and community sales using online listings and signs.</li>
+<li>Plan an efficient Saturday route.</li>
+<li>Negotiate politely and fairly with private sellers.</li>
+<li>Spot the signs of a sale worth stopping at, and ask about items not on display.</li>
+</ol>
+</div>
+</div>
+<div class="note" data-block-id="8vgg0l" data-audio-id="8vgg0l">
+<p><strong>Image placeholder (AI-generated).</strong> Paste this prompt into Gemini:</p>
+<blockquote>
+<p>A friendly driveway garage sale on a sunny morning in a small American town, folding tables covered with old dishes, picture frames, a record player, and boxes of books, a retired woman chatting and laughing with an older homeowner at a card table. Warm golden morning light, realistic photographic style, neighborly and relaxed mood, no readable signs, text, logos, or brand names.</p>
+</blockquote>
+</div>
+<h2 data-number="6.1" id="finding-sales" data-block-id="09l12h" data-audio-id="09l12h"><span class="header-section-number">6.1</span> Finding sales</h2>
+<p data-block-id="pv7q1l" data-audio-id="pv7q1l">A little planning on Thursday or Friday will make your Saturday morning far more productive. There are more places to find sales than ever.</p>
+<p data-block-id="lnpa1l" data-audio-id="lnpa1l"><strong>Online listings.</strong> Many people now advertise their sales online.</p>
+<ul>
+<li data-block-id="au5kpg" data-audio-id="au5kpg"><strong>Craigslist</strong> has a "garage &amp; moving sales" section in most areas. Listings often include a description, sometimes photos, and the address.</li>
+<li data-block-id="kqx4lz" data-audio-id="kqx4lz"><strong>Facebook Marketplace</strong> and local Facebook groups (such as town buy-and-sell groups or neighborhood groups) carry many sale announcements, often with photos.</li>
+<li data-block-id="ou7f97" data-audio-id="ou7f97"><strong>Nextdoor</strong> is popular for neighborhood sales, especially in suburbs.</li>
+<li data-block-id="cwxoj0" data-audio-id="cwxoj0"><strong>Dedicated yard-sale websites and apps</strong> gather listings from many sources and show them on a map. Search for "yard sale finder" or similar terms to see which ones are popular in your area; options come and go.</li>
+<li data-block-id="2553e7" data-audio-id="2553e7"><strong>Estate sale websites</strong> such as EstateSales.net sometimes list moving and garage sales too.</li>
+</ul>
+<p data-block-id="ry0o4i" data-audio-id="ry0o4i"><strong>Old-fashioned signs.</strong> Many sellers still rely on hand-lettered signs at street corners, and some of the best sales are advertised no other way. When you see a cluster of signs pointing down a side street, it's worth following them. Local newspapers, both print and online, also still carry classified ads for sales in many areas.</p>
+<p data-block-id="obgyn6" data-audio-id="obgyn6"><strong>Bigger events.</strong> Watch for neighborhood-wide sales, where dozens of homes in a subdivision hold sales on the same day; multi-family sales, where several households pool their goods; and town-wide sales, which some communities hold once or twice a year. There are also long-distance "yard sale trails" along certain highways, where sellers line the road for many miles on a set weekend each year. These big events are fun and concentrated, though they also attract plenty of other pickers.</p>
+<h2 data-number="6.2" id="planning-your-route" data-block-id="ydm86g" data-audio-id="ydm86g"><span class="header-section-number">6.2</span> Planning your route</h2>
+<p data-block-id="qiqun1" data-audio-id="qiqun1">With a list of sales in hand, the next step is deciding which to visit and in what order.</p>
+<p data-block-id="hx48lk" data-audio-id="hx48lk"><strong>Read the listings for clues.</strong> Sellers often tell you more than they realize. Phrases like "lots of antiques," "vintage," "downsizing," "moving after 40 years," "Grandma's house," or "clearing out the garage" suggest older goods. Listings that mention specific items you're interested in, such as tools, records, or jewelry, deserve a high spot on your list. On the other hand, a listing that mentions mostly baby clothes, toys from the last few years, and exercise equipment might be a lower priority, unless those are your specialty.</p>
+<p data-block-id="ayfg30" data-audio-id="ayfg30"><strong>Look at the photos.</strong> When a listing has photos, zoom in on the backgrounds. A shelf in the corner of a photo might hold something more interesting than the items in front.</p>
+<p data-block-id="11ihod" data-audio-id="11ihod"><strong>Map it out.</strong> Group sales by neighborhood and start time, then put them in an efficient order. Start with the sales that look most promising, especially those that open earliest. A simple map on your phone with pins for each address can save a lot of backtracking. Have a backup list, because you'll often find a sale isn't what you hoped and want to move on quickly.</p>
+<p data-block-id="dfb64w" data-audio-id="dfb64w"><strong>Early birds.</strong> You'll often see "No early birds" in listings. That's a request not to show up before the stated start time, and it's important to respect. Sellers who are still setting up don't appreciate strangers rummaging through their boxes. Arriving right at the start time, or a few minutes after, is perfectly fair, and it's when the best items are still available.</p>
+<p data-block-id="obnez0" data-audio-id="obnez0"><strong>Pack the car the night before.</strong> A smooth Saturday starts on Friday evening. Put a few sturdy boxes, some old towels or newspaper for wrapping fragile things, a couple of tote bags, and a bungee cord or two in the trunk. Add a bottle of water, a snack, sunscreen, and a hat. Charge your phone fully, since you'll be using it for maps, photos, and price checks all morning, and consider bringing a small battery pack. Tuck your small bills into a separate pocket or pouch so you're not digging through your wallet at every sale.</p>
+<p data-block-id="08vx15" data-audio-id="08vx15"><strong>Pace yourself.</strong> It's tempting to try to hit every sale on your list, but a long morning of hopping in and out of the car, walking up driveways, and standing in the sun adds up. Most pickers find that a focused list of eight to twelve sales, with a coffee break in the middle, is more enjoyable and more productive than racing through twenty. If a sale is a bust, there's no need to linger; a friendly "Thanks, have a good sale!" is all it takes to move on.</p>
+<p data-block-id="5i1beo" data-audio-id="5i1beo"><strong>Early or late?</strong> Different times bring different opportunities. Early in the day, you'll find the best selection. Late in the day, especially on the last day of a multi-day sale, you'll find sellers more willing to make deals, and sometimes they'll practically give things away to avoid hauling them back inside. Many pickers go early to their top-priority sales and then circle back to a few sales late in the day for bargains.</p>
+<h2 data-number="6.3" id="reading-a-sale-quickly" data-block-id="4oajnf" data-audio-id="4oajnf"><span class="header-section-number">6.3</span> Reading a sale quickly</h2>
+<p data-block-id="5fhgfu" data-audio-id="5fhgfu">When you pull up to a sale, you'll want to decide quickly whether it's worth your time. With experience, you'll be able to tell within a minute or two.</p>
+<p data-block-id="it6638" data-audio-id="it6638"><strong>Clues that a sale is worth stopping at.</strong></p>
+<ul>
+<li data-block-id="tm3xsb" data-audio-id="tm3xsb"><strong>An older home and older sellers.</strong> Households that have been in the same home for decades often have accumulated interesting things.</li>
+<li data-block-id="xdx31n" data-audio-id="xdx31n"><strong>The contents of a garage, basement, or attic.</strong> Boxes that have clearly come out of storage often hold older items.</li>
+<li data-block-id="yb08a3" data-audio-id="yb08a3"><strong>A mix of furniture, dishes, tools, books, and household goods</strong>, rather than mostly clothing and children's items.</li>
+<li data-block-id="ejmpk4" data-audio-id="ejmpk4"><strong>"Everything must go" energy.</strong> A seller who is moving or downsizing is often motivated to sell.</li>
+</ul>
+<p data-block-id="jwgys4" data-audio-id="jwgys4"><strong>The first sweep.</strong> Once you're there, do a quick walk around every table, scanning for the shapes, materials, and quality you've learned to recognize: the heavy glass, the solid wood, the old metal, the colorful pottery, the box of paper ephemera. Don't forget to look under tables and in boxes on the ground, where sellers often put the things they think are least valuable. Then go back and look closely at whatever caught your eye, using the in-the-aisle check from <a href="3.html#does-this-have-value?-a-quick-research-method" class="book-link">Chapter 3. Does This Have Value? A Quick Research Method</a>.</p>
+<p data-block-id="cs4n20" data-audio-id="cs4n20"><strong>Pick it up.</strong> At a garage sale, if you're seriously interested in something, it's common courtesy to pick it up or keep it in your hands while you decide. Items set down are fair game for the next person. Many sellers are happy to hold a small pile for you at the table while you keep looking.</p>
+<p data-block-id="f3if0e" data-audio-id="f3if0e"><strong>Carry small bills.</strong> Many garage sale sellers start the day with little change, so bring plenty of small bills and some coins. Some sellers also accept payment apps, but don't count on it.</p>
+<h2 data-number="6.4" id="negotiating-kindly" data-block-id="dz6jgk" data-audio-id="dz6jgk"><span class="header-section-number">6.4</span> Negotiating kindly</h2>
+<p data-block-id="djmxz3" data-audio-id="djmxz3">Negotiating is expected at most garage sales, and most sellers enjoy a little friendly back-and-forth. But there's a difference between negotiating and haggling hard, and the best pickers stay firmly on the friendly side.</p>
+<p data-block-id="ypr2ok" data-audio-id="ypr2ok"><strong>How to ask.</strong> A simple, polite question works best: "Would you take $5 for this?" or "What's your best price on these?" Make reasonable offers, not insulting ones. If an item is marked $10, offering $7 or $8 is normal; offering $2 is likely to offend.</p>
+<p data-block-id="eklanz" data-audio-id="eklanz"><strong>Bundle items.</strong> Sellers love to sell several things at once. "I'll take these four things; would you do $20 for all of them?" often gets a better deal than negotiating item by item, and it's easier for everyone.</p>
+<p data-block-id="0cfo2i" data-audio-id="0cfo2i"><strong>Take "no" gracefully.</strong> Sometimes the seller will say no, or counter with a price higher than you hoped. That's fine. If the item is still worth it to you, meet them in the middle or pay their price. If not, thank them and set it down. Some sellers who say no at eight in the morning will happily accept the same offer at noon, so it's perfectly reasonable to say, "If it's still here later, I'd be glad to come back." Sellers remember pleasant buyers, and you'll often see the same people at sales year after year.</p>
+<p data-block-id="pq78q0" data-audio-id="pq78q0"><strong>Check before you pay.</strong> Before you hand over your money, take one more careful look at what you're buying. Check that lids fit, that sets are complete, that electrical items have their cords, and that there are no cracks you missed in your first excitement. Most garage sale purchases are final, and the seller probably won't be there next weekend if something turns out to be broken. If an item plugs in, it's fair to ask whether you can test it; many sellers have an extension cord handy.</p>
+<p data-block-id="0kpuog" data-audio-id="0kpuog"><strong>When not to haggle.</strong> Some situations call for paying the asking price without question: when children are running the sale, when the money is going to a charity or a church, or when an item is already priced very low. A quarter here or there isn't worth the goodwill it costs.</p>
+<p data-block-id="ey5w5i"><span class="audio-chunk" data-audio-id="vgklr0"><strong>Honesty about value.</strong> Here's a question every picker eventually faces: what do you do when you realize something is worth far more than the seller is asking? This book's view is simple. Picking works because people sell things without knowing their full value, and you're entitled to pay a fair asking price for something you've taken the time to learn about. But you should never lie to a seller about what an item is, pressure someone who seems confused or vulnerable, or take advantage of someone who clearly made a mistake. </span><span class="audio-chunk" data-audio-id="1aoujw">And if you find something truly significant, say, a valuable piece of jewelry or a document that seems to have been put out by accident, the decent thing is to say so. Many pickers find that honesty builds a reputation and relationships that pay off for years.</span></p>
+<h2 data-number="6.5" id="anything-else-youre-selling" data-block-id="icmou0" data-audio-id="icmou0"><span class="header-section-number">6.5</span> "Anything else you're selling?"</h2>
+<p data-block-id="si71f0" data-audio-id="si71f0">Some of the best finds at garage sales never make it to the table. Sellers often put out only what they think is worth selling, leaving older or odd items in the garage, the attic, the basement, or the shed. A friendly question can open those doors.</p>
+<p data-block-id="hq8x1t" data-audio-id="hq8x1t">Try asking, "Do you have any old tools you're getting rid of?" or "I'm interested in old records. Do you have any you haven't put out?" Asking about a specific category works better than a general "Do you have anything else?", because it gives the seller something concrete to think about. Sellers who are downsizing or moving are often delighted to find someone who'll take things off their hands.</p>
+<p data-block-id="aosx4n" data-audio-id="aosx4n">When the seller takes you somewhere you haven't been invited before, such as inside the house or into a back shed, take a moment to be sensible. You're a guest; follow the seller's lead, and if a situation ever feels uncomfortable, it's fine to politely decline and leave. Bringing a friend or spouse along on your picking trips makes this kind of exploring more comfortable and safer.</p>
+<p data-block-id="frk31f" data-audio-id="frk31f"><strong>Leave your number.</strong> If a seller mentions that they're still clearing out a house or that a relative has more things to sell, ask whether you could leave your name and number. Many pickers carry simple business cards with their name, phone number, and a short line such as "I buy old tools, records, and collectibles." Some of the best deals come weeks later, from a phone call you'd never otherwise have received.</p>
+<div class="note" data-block-id="zsbzhm" data-audio-id="zsbzhm">
+<p><strong>An illustrative example.</strong> <em>This is a composite example, not a real person.</em> Imagine a retired couple, Linda and Ray, stopping at a moving sale on a Saturday morning. The tables hold mostly kitchenware and lamps, nothing special. Ray asks the seller, an older gentleman, whether he has any old fishing gear. The seller pauses, then says his late brother used to fish and leads them to a closet in the garage. Inside is a tackle box full of older wooden fishing lures, some still in their original boxes. Linda and Ray offer a fair price for the whole box, and the seller is glad to see it go to people who'll appreciate it. At home, they discover that several of the lures are collectible, and over the next few months the box earns them many times what they paid.</p>
+</div>
+<p data-block-id="blw6wf" data-audio-id="blw6wf">[Author story? A find that came from asking.]</p>
+<h2 data-number="6.6" id="where-ai-comes-in" data-block-id="jep8ew" data-audio-id="jep8ew"><span class="header-section-number">6.6</span> Where AI comes in</h2>
+<p data-block-id="5g9xyn" data-audio-id="5g9xyn">AI tools can help with the planning side of garage sales as well as the buying.</p>
+<ul>
+<li data-block-id="77w14o" data-audio-id="77w14o"><strong>Planning a route.</strong> If you have a list of a dozen sale addresses, you can paste them into an AI chat tool such as ChatGPT, Gemini, or Claude and ask it to suggest an efficient order, taking start times into account. Double-check the result against a real map app, since AI tools sometimes get geography wrong, but it can save you time.</li>
+<li data-block-id="klhxgq" data-audio-id="klhxgq"><strong>Reading listings.</strong> You can also ask an AI tool to help you spot promising listings. Paste in the text from several sale descriptions and ask which ones mention older or collectible items.</li>
+<li data-block-id="t36jvr" data-audio-id="t36jvr"><strong>Quick identification before you make an offer.</strong> At the sale, a quick photo search with Google Lens can tell you what something is, and an AI chat tool can suggest what to look for. As always, base your decision on what similar items have actually <em>sold</em> for, not on an AI tool's estimate. AI can be confidently wrong, and you don't want to overpay, or pass up a real treasure, because of a bad guess.</li>
+</ul>
+<p data-block-id="og7yjd" data-audio-id="og7yjd">Garage sales are a wonderful mix of treasure hunting and neighborliness. Once you're comfortable with them, you'll be ready for their bigger, more organized cousin, the estate sale, which is the subject of the next chapter.</p>
+<script type="application/json" id="audio-manifest">[{"id":"b44hrk","src":"/audio/junk-collecting/b44hrk.mp3"},{"id":"0rk9rt","src":"/audio/junk-collecting/0rk9rt.mp3"},{"id":"5gsvn9","src":"/audio/junk-collecting/5gsvn9.mp3"},{"id":"offus6","src":"/audio/junk-collecting/offus6.mp3"},{"id":"8vgg0l","src":"/audio/junk-collecting/8vgg0l.mp3"},{"id":"09l12h","src":"/audio/junk-collecting/09l12h.mp3"},{"id":"pv7q1l","src":"/audio/junk-collecting/pv7q1l.mp3"},{"id":"lnpa1l","src":"/audio/junk-collecting/lnpa1l.mp3"},{"id":"au5kpg","src":"/audio/junk-collecting/au5kpg.mp3"},{"id":"kqx4lz","src":"/audio/junk-collecting/kqx4lz.mp3"},{"id":"ou7f97","src":"/audio/junk-collecting/ou7f97.mp3"},{"id":"cwxoj0","src":"/audio/junk-collecting/cwxoj0.mp3"},{"id":"2553e7","src":"/audio/junk-collecting/2553e7.mp3"},{"id":"ry0o4i","src":"/audio/junk-collecting/ry0o4i.mp3"},{"id":"obgyn6","src":"/audio/junk-collecting/obgyn6.mp3"},{"id":"ydm86g","src":"/audio/junk-collecting/ydm86g.mp3"},{"id":"qiqun1","src":"/audio/junk-collecting/qiqun1.mp3"},{"id":"hx48lk","src":"/audio/junk-collecting/hx48lk.mp3"},{"id":"ayfg30","src":"/audio/junk-collecting/ayfg30.mp3"},{"id":"11ihod","src":"/audio/junk-collecting/11ihod.mp3"},{"id":"dfb64w","src":"/audio/junk-collecting/dfb64w.mp3"},{"id":"obnez0","src":"/audio/junk-collecting/obnez0.mp3"},{"id":"08vx15","src":"/audio/junk-collecting/08vx15.mp3"},{"id":"5i1beo","src":"/audio/junk-collecting/5i1beo.mp3"},{"id":"4oajnf","src":"/audio/junk-collecting/4oajnf.mp3"},{"id":"5fhgfu","src":"/audio/junk-collecting/5fhgfu.mp3"},{"id":"it6638","src":"/audio/junk-collecting/it6638.mp3"},{"id":"tm3xsb","src":"/audio/junk-collecting/tm3xsb.mp3"},{"id":"xdx31n","src":"/audio/junk-collecting/xdx31n.mp3"},{"id":"yb08a3","src":"/audio/junk-collecting/yb08a3.mp3"},{"id":"ejmpk4","src":"/audio/junk-collecting/ejmpk4.mp3"},{"id":"jwgys4","src":"/audio/junk-collecting/jwgys4.mp3"},{"id":"cs4n20","src":"/audio/junk-collecting/cs4n20.mp3"},{"id":"f3if0e","src":"/audio/junk-collecting/f3if0e.mp3"},{"id":"dz6jgk","src":"/audio/junk-collecting/dz6jgk.mp3"},{"id":"djmxz3","src":"/audio/junk-collecting/djmxz3.mp3"},{"id":"ypr2ok","src":"/audio/junk-collecting/ypr2ok.mp3"},{"id":"eklanz","src":"/audio/junk-collecting/eklanz.mp3"},{"id":"0cfo2i","src":"/audio/junk-collecting/0cfo2i.mp3"},{"id":"pq78q0","src":"/audio/junk-collecting/pq78q0.mp3"},{"id":"0kpuog","src":"/audio/junk-collecting/0kpuog.mp3"},{"id":"vgklr0","src":"/audio/junk-collecting/vgklr0.mp3"},{"id":"1aoujw","src":"/audio/junk-collecting/1aoujw.mp3"},{"id":"icmou0","src":"/audio/junk-collecting/icmou0.mp3"},{"id":"si71f0","src":"/audio/junk-collecting/si71f0.mp3"},{"id":"hq8x1t","src":"/audio/junk-collecting/hq8x1t.mp3"},{"id":"aosx4n","src":"/audio/junk-collecting/aosx4n.mp3"},{"id":"frk31f","src":"/audio/junk-collecting/frk31f.mp3"},{"id":"zsbzhm","src":"/audio/junk-collecting/zsbzhm.mp3"},{"id":"blw6wf","src":"/audio/junk-collecting/blw6wf.mp3"},{"id":"jep8ew","src":"/audio/junk-collecting/jep8ew.mp3"},{"id":"5g9xyn","src":"/audio/junk-collecting/5g9xyn.mp3"},{"id":"77w14o","src":"/audio/junk-collecting/77w14o.mp3"},{"id":"klhxgq","src":"/audio/junk-collecting/klhxgq.mp3"},{"id":"t36jvr","src":"/audio/junk-collecting/t36jvr.mp3"},{"id":"og7yjd","src":"/audio/junk-collecting/og7yjd.mp3"}]</script></div>
+</div>
+</body>
+</html>

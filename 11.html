@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Second-Hand Second Act</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+<meta name="availabooks-clip-base" content="audio/">
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Selling Online</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="343j62" data-audio-id="343j62">Chapter 11: Selling Online</h1><p data-block-id="shhbuu" data-audio-id="shhbuu">Finding a great item is a thrill, but the money only arrives when it sells. For most pickers, that means selling online, where your buyer might be a collector in Oregon, a decorator in Georgia, or a hobbyist overseas who's been searching for exactly what you found. The internet turned picking from a local trade into a national one, and that works in your favor.</p>
+<p data-block-id="kmq9zc" data-audio-id="kmq9zc">Selling online can feel intimidating at first: photos, listings, fees, shipping labels, strangers asking questions. But it breaks down into a handful of simple steps, and after your first few sales, it becomes routine. This chapter walks you through each one, from choosing where to sell to packing a fragile vase so it arrives in one piece.</p>
+<div class="learning" data-block-id="h9lz3a" data-audio-id="h9lz3a">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Choose the right online platform for a given item.</li>
+<li>Price items from sold comparables, accounting for fees and shipping.</li>
+<li>Take clear, attractive photos with a phone.</li>
+<li>Write accurate, searchable listing titles and descriptions.</li>
+<li>Pack and ship fragile items safely, and handle questions and returns.</li>
+</ol>
+</div>
+</div>
+<div class="note" data-block-id="t3rb7g" data-audio-id="t3rb7g">
+<p><strong>Image placeholder (AI-generated).</strong> Paste this prompt into Gemini:</p>
+<blockquote>
+<p>A simple home photo setup in a sunlit spare room: a vintage ceramic vase on a white poster-board backdrop near a window, a smartphone on a small tripod pointed at it, and a retired man adjusting the vase. Soft natural window light, realistic photographic style, calm and practical mood, no visible text, logos, or brand names.</p>
+</blockquote>
+</div>
+<h2 data-number="11.1" id="choosing-where-to-sell" data-block-id="3um29a" data-audio-id="3um29a"><span class="header-section-number">11.1</span> Choosing where to sell</h2>
+<p data-block-id="r5aehh" data-audio-id="r5aehh">There's no single best place to sell. Each platform attracts different buyers, charges different fees, and suits different kinds of items. The trick is to match the item to the place where its buyers are already looking.</p>
+<p data-block-id="fftrhd" data-audio-id="fftrhd"><strong>eBay</strong> is the workhorse for most pickers. It reaches buyers across the country and around the world, and it handles almost every category, from fishing lures to fine china. You can sell by auction, where buyers bid against each other for a set number of days, or at a fixed "Buy It Now" price, often with the option for buyers to make offers. eBay is also where you'll do much of your price research, because it shows what similar items actually sold for. If you only learn one platform, make it this one.</p>
+<p data-block-id="ewjyw1" data-audio-id="ewjyw1"><strong>Etsy</strong> is known for handmade goods, but it also has a large vintage marketplace. Etsy sets a minimum age for an item to count as vintage (historically 20 years), so check its current rules before listing. Etsy buyers tend to care about style and charm, so it's a good fit for home decor, vintage clothing, jewelry, kitchenware, and other things people want to display or use.</p>
+<p data-block-id="6qu0oa" data-audio-id="6qu0oa"><strong>Facebook Marketplace</strong> is best for local sales. Buyers come to you or meet you somewhere, so there's no packing or shipping. That makes it ideal for furniture, large or heavy items, and things that are fragile or awkward to ship. Prices for everyday items are often lower than on eBay, because local buyers are hunting for bargains too. Craigslist, Nextdoor, and OfferUp work in a similar way.</p>
+<p data-block-id="wt2ac8" data-audio-id="wt2ac8"><strong>Specialty sites</strong> serve particular groups of collectors:</p>
+<ul>
+<li data-block-id="5xi5ha" data-audio-id="5xi5ha"><strong>Discogs</strong> for vinyl records, where serious record collectors buy and look up exact pressings.</li>
+<li data-block-id="surzjl" data-audio-id="surzjl"><strong>AbeBooks</strong> and similar sites for used, rare, and collectible books.</li>
+<li data-block-id="62k999" data-audio-id="62k999"><strong>Chairish</strong> and similar sites for higher-end furniture, art, and decor.</li>
+<li data-block-id="nl2bcx" data-audio-id="nl2bcx">Category sites and forums for coins, stamps, sports cards, militaria, and other collectibles.</li>
+</ul>
+<p data-block-id="zb30ma" data-audio-id="zb30ma">Specialty sites often bring higher prices because the buyers there know exactly what they're looking at. They can also have stricter standards for descriptions and condition grading.</p>
+<p data-block-id="rcsds7" data-audio-id="rcsds7"><strong>A word about fees.</strong> Every platform takes a cut, usually a percentage of the sale price, and sometimes a listing fee, a payment processing fee, or a fee on the shipping charge as well. These fees change regularly and differ by category, so check each platform's current fee page before you list. Whatever the current rates, expect selling costs to take a noticeable bite out of every sale, and plan your prices with that in mind.</p>
+<p data-block-id="k1lnh8" data-audio-id="k1lnh8">If you're just starting, keep it simple: eBay for small items you can ship, and Facebook Marketplace for anything large or local. You can add other platforms as you learn which buyers want what you find.</p>
+<h2 data-number="11.2" id="pricing-to-sell" data-block-id="5dgnzc" data-audio-id="5dgnzc"><span class="header-section-number">11.2</span> Pricing to sell</h2>
+<p data-block-id="6ojqk6" data-audio-id="6ojqk6">Pricing is where your research from Chapters 3 and 4 pays off. The most important rule is the one you've heard before: <strong>price from what items actually sold for, not from what sellers are asking.</strong> Anyone can list a lamp for $500. What matters is what buyers paid for lamps like yours, in similar condition, in the last few months.</p>
+<p data-block-id="0fnvgl" data-audio-id="0fnvgl">To find a good price:</p>
+<ol type="1">
+<li data-block-id="k1u0vn" data-audio-id="k1u0vn">Search for your exact item, using the maker, model, pattern, size, and any other identifying details.</li>
+<li data-block-id="qpm5ba" data-audio-id="qpm5ba">Filter the results to show sold or completed listings only.</li>
+<li data-block-id="qbq7vb" data-audio-id="qbq7vb">Look for close matches in condition. A chipped example and a perfect one are different items as far as price is concerned.</li>
+<li data-block-id="vdfbg1" data-audio-id="vdfbg1">Note the range of sold prices, and where most sales cluster.</li>
+</ol>
+<p data-block-id="07twf9" data-audio-id="07twf9">From there, you have a few choices.</p>
+<p data-block-id="6alpj3" data-audio-id="6alpj3"><strong>Fixed price with offers.</strong> Set a price near the top of the sold range and allow buyers to make offers. This works well for most items. It gives buyers room to negotiate and gives you time to wait for the right person.</p>
+<p data-block-id="2l283g" data-audio-id="2l283g"><strong>Auction.</strong> An auction lets buyers decide the price. It can work well for items that are in demand, where several collectors are likely to compete. It's riskier for unusual items, because if only one person is watching, it may sell for the starting bid. Set a starting price you'd be content to receive.</p>
+<p data-block-id="a9rc38" data-audio-id="a9rc38"><strong>Price to move.</strong> Sometimes speed matters more than the last few dollars, especially for common items or ones taking up space. Pricing slightly below recent sales will usually bring a quicker sale.</p>
+<p data-block-id="u59cuk" data-audio-id="u59cuk"><strong>Be patient, then adjust.</strong> Not everything sells in the first week. Collectible items can take weeks or even months to find the right buyer, and that's normal. If an item hasn't had any interest after a month or so, look at it with fresh eyes. Could the photos be better? Does the title include the words a buyer would search for? Is the price above most recent sales? Small changes, such as a sharper first photo, a clearer title, or a modest price cut, often get things moving. Some platforms also let you send offers to people who have saved your listing, which can be a gentle nudge.</p>
+<p data-block-id="uvs1b1" data-audio-id="uvs1b1">Whichever you choose, make sure you know your <strong>net</strong> profit: what's left after you subtract what you paid for the item, the platform and payment fees, shipping costs, and packing supplies. An item that sells for $30 but cost you $5, with $5 in fees and $12 in shipping you didn't charge the buyer, leaves you $8. That's not bad for a few minutes of work, but it's very different from $25.</p>
+<div class="note" data-block-id="gs7sbd" data-audio-id="gs7sbd">
+<p><strong>An illustrative example.</strong> <em>This is a composite example, not a real person.</em> Imagine a retiree named Harold who found a set of four mid-century drinking glasses with a gold leaf pattern at an estate sale for $8. Sold listings show matching sets of four selling for $45 to $60. He lists the set at $59 with offers allowed and charges the buyer for shipping. After a week, he accepts an offer of $50. Subtracting his $8 cost and about $8 in fees, and with shipping covered by the buyer, he nets about $34. More important, he learns that this pattern sells reliably, so he'll grab it the next time he sees it.</p>
+</div>
+<h2 data-number="11.3" id="photos-that-sell" data-block-id="ua7qdx" data-audio-id="ua7qdx"><span class="header-section-number">11.3</span> Photos that sell</h2>
+<p data-block-id="l33hbq" data-audio-id="l33hbq">Online buyers can't pick up your item, turn it over, or look at it under the light. Your photos have to do that for them. Good photos sell items faster and for more money. Poor ones make buyers suspicious, or make them scroll right past.</p>
+<p data-block-id="lg3n7o" data-audio-id="lg3n7o">You don't need fancy equipment. A modern smartphone takes excellent pictures. What matters most is light, background, and coverage.</p>
+<p data-block-id="ccjkx6" data-audio-id="ccjkx6"><strong>Use natural light.</strong> Set up near a large window on a bright day, but out of direct, harsh sunlight. Soft daylight shows true colors and avoids the yellow cast of indoor bulbs. Turn off your phone's flash, which creates glare and harsh shadows.</p>
+<p data-block-id="64n8kw" data-audio-id="64n8kw"><strong>Keep the background plain.</strong> A sheet of white poster board curved up against a wall makes a seamless, clean backdrop for small items. For larger items, a plain wall or a neutral sheet works. Clutter in the background distracts buyers and can make an item look less valuable.</p>
+<p data-block-id="dv37rz" data-audio-id="dv37rz"><strong>Show every angle.</strong> Take a photo from the front, back, both sides, top, and bottom. Include close-ups of:</p>
+<ul>
+<li data-block-id="ylucor" data-audio-id="ylucor">the maker's mark, label, or signature;</li>
+<li data-block-id="8pwsc0" data-audio-id="8pwsc0">any interesting details, such as patterns, hardware, or texture;</li>
+<li data-block-id="sqoenn" data-audio-id="sqoenn"><strong>every flaw</strong>: chips, cracks, stains, scratches, missing parts.</li>
+</ul>
+<p data-block-id="uyunbv" data-audio-id="uyunbv">Showing flaws clearly might feel like it will hurt your sale. In fact, it builds trust and prevents returns. Buyers who see a flaw in the photos and buy anyway won't be surprised when the item arrives.</p>
+<p data-block-id="4ebm3t" data-audio-id="4ebm3t"><strong>Show the size.</strong> Include a photo with a ruler or tape measure next to the item, or with a common object for scale, and list exact measurements in your description too.</p>
+<p data-block-id="yal050" data-audio-id="yal050">A few small props make life easier: a small phone tripod, a piece of white foam board to bounce light into shadows, and a bit of museum putty to hold round items still. All are inexpensive and last for years.</p>
+<h2 data-number="11.4" id="listings-that-get-found" data-block-id="6cvc8l" data-audio-id="6cvc8l"><span class="header-section-number">11.4</span> Listings that get found</h2>
+<p data-block-id="78fsbp" data-audio-id="78fsbp">The best photos in the world won't help if buyers can't find your listing. Most buyers search by typing words, so your title and description need to contain the words they're likely to type.</p>
+<p data-block-id="r2eg7p" data-audio-id="r2eg7p"><strong>Write a title full of searchable facts.</strong> A strong title usually includes:</p>
+<ul>
+<li data-block-id="4iv738" data-audio-id="4iv738">the <strong>maker</strong> or brand;</li>
+<li data-block-id="j5mz1b" data-audio-id="j5mz1b"><strong>what it is</strong>;</li>
+<li data-block-id="64qwzm" data-audio-id="64qwzm">the <strong>pattern, model, or style</strong> name;</li>
+<li data-block-id="5e2tih" data-audio-id="5e2tih"><strong>material</strong> and <strong>color</strong>;</li>
+<li data-block-id="w64jm3" data-audio-id="w64jm3">the <strong>era</strong> or approximate age, if you know it reliably;</li>
+<li data-block-id="oy10f2" data-audio-id="oy10f2"><strong>size</strong>, if it matters.</li>
+</ul>
+<p data-block-id="0f5nhm" data-audio-id="0f5nhm">Compare "Pretty Old Green Vase" with "Art Pottery Vase Matte Green Glaze Marked 8 Inch Arts and Crafts Style." The second tells a buyer exactly what it is, and gives the platform's search engine many more words to match. Avoid filler words like "wow," "look," or "L@<span class="citation" data-cites="K">@K</span>." They waste space and don't help anyone find you.</p>
+<p data-block-id="evh38n" data-audio-id="evh38n"><strong>Describe the item honestly and precisely.</strong> In the description, repeat the key facts, then add:</p>
+<ul>
+<li data-block-id="w8x6fd" data-audio-id="w8x6fd">exact measurements;</li>
+<li data-block-id="hgqwzj" data-audio-id="hgqwzj">a clear description of condition, using the grading terms from Chapter 4;</li>
+<li data-block-id="n8avpp" data-audio-id="n8avpp">every flaw, even small ones, matching what's in the photos;</li>
+<li data-block-id="pduq0q" data-audio-id="pduq0q">anything you <em>don't</em> know. "I'm not sure of the age" is much better than guessing.</li>
+</ul>
+<p data-block-id="qb40w9" data-audio-id="qb40w9">Never claim something you can't support. If an item looks old but you're not sure, say "appears to be vintage" or describe what you can see, such as "screws are slotted; label reads 'Made in Japan.'" Overstating age, maker, or condition leads to returns, bad feedback, and, on valuable items, real trouble.</p>
+<div class="note" data-block-id="tyfnak" data-audio-id="tyfnak">
+<p><strong>Author screenshot needed.</strong> A completed eBay listing for one of the author's own sold items, showing a strong title, the photo set, and the condition description, to serve as a model listing.</p>
+</div>
+<h2 data-number="11.5" id="packing-and-shipping" data-block-id="a59aqm" data-audio-id="a59aqm"><span class="header-section-number">11.5</span> Packing and shipping</h2>
+<p data-block-id="07j9wf" data-audio-id="07j9wf">Shipping is the step that worries new sellers most, especially with breakable items. With the right supplies and a few habits, it becomes routine.</p>
+<p data-block-id="nxz3na" data-audio-id="nxz3na"><strong>Gather supplies.</strong> Keep a stock of sturdy boxes in several sizes, bubble wrap, packing paper, packing peanuts or air pillows, strong packing tape, and a small digital scale. Many pickers reuse clean boxes and packing materials from their own deliveries, which saves money. A tape measure is essential, because carriers charge by both weight and box size.</p>
+<p data-block-id="0ju9of" data-audio-id="0ju9of"><strong>Pack fragile items like a pro.</strong> For glass, pottery, and china, use the double-box method:</p>
+<ol type="1">
+<li data-block-id="czys20" data-audio-id="czys20">Wrap the item in several layers of bubble wrap, paying extra attention to handles, spouts, and rims.</li>
+<li data-block-id="oytz8m" data-audio-id="oytz8m">Place it in a small box, cushioned so it can't move.</li>
+<li data-block-id="96igje" data-audio-id="96igje">Put that box inside a larger box with at least two inches of cushioning on every side.</li>
+<li data-block-id="k4dl4k" data-audio-id="k4dl4k">Shake the box gently. If you hear or feel movement, add more padding.</li>
+</ol>
+<p data-block-id="47gace" data-audio-id="47gace">It's more work, but it's far less work than dealing with a broken item and an unhappy buyer.</p>
+<p data-block-id="2gxp1c" data-audio-id="2gxp1c"><strong>Choose a carrier and service.</strong> The U.S. Postal Service, UPS, and FedEx all offer a range of services, and prices vary by size, weight, distance, and speed. Platforms like eBay usually let you buy discounted shipping labels directly from the listing and print them at home. Many sellers find that the post office can even pick up packages from your door. Compare a couple of options for each sale until you get a feel for which works best for your typical items.</p>
+<p data-block-id="ujgo5d" data-audio-id="ujgo5d"><strong>Charge for shipping fairly.</strong> You can charge the buyer the actual shipping cost, a flat rate, or offer "free shipping" with the cost built into your price. Weigh and measure the packed item before you list it, so your shipping charge covers the real cost.</p>
+<p data-block-id="c05dzo" data-audio-id="c05dzo"><strong>Handle questions and problems graciously.</strong> Buyers will ask questions: "Can you measure the base?" or "Is there any crazing?" Answer promptly and honestly. Occasionally something will go wrong: a package gets lost, an item arrives damaged, or a buyer changes their mind. Each platform has its own rules for returns and disputes, so read them before your first sale. A calm, polite response almost always resolves things, and good feedback from satisfied buyers will help every future sale.</p>
+<h2 data-number="11.6" id="where-ai-comes-in" data-block-id="f679g2" data-audio-id="f679g2"><span class="header-section-number">11.6</span> Where AI comes in</h2>
+<p data-block-id="vzrd3v" data-audio-id="vzrd3v">AI tools can save you real time on the selling side, as long as you keep a firm hand on the facts.</p>
+<p data-block-id="lplrjj" data-audio-id="lplrjj"><strong>Drafting titles and descriptions.</strong> You can give an AI chat tool such as ChatGPT, Gemini, or Claude the facts you've confirmed, and ask it to turn them into a listing. For example: "Write an eBay title of 80 characters or fewer and a short, friendly description for a matte green art pottery vase, 8 inches tall, marked on the base, with a small chip on the rim." The draft is often a good start, especially if writing descriptions feels like a chore.</p>
+<p data-block-id="ym9mhr" data-audio-id="ym9mhr"><strong>Checking your wording.</strong> AI tools can also suggest search terms you might have missed, or tidy up a description so it reads more clearly.</p>
+<p data-block-id="e9sl32" data-audio-id="e9sl32"><strong>Platform pricing suggestions.</strong> Some selling platforms now suggest a price or even draft parts of a listing for you based on your photos. These can be helpful starting points.</p>
+<p data-block-id="e6otc5" data-audio-id="e6otc5">But here's the essential rule: <strong>never let AI invent details.</strong> AI tools sometimes add a maker, an age, a material, or a condition that you never gave them, and they write it so smoothly that it's easy to miss. Read every AI-drafted listing word by word, and delete anything you can't confirm yourself. And treat any suggested price, whether from a chat tool or a platform, as a starting point only. Check it against real sold listings before you accept it, just as you would any other estimate.</p>
+<p data-block-id="bow4xl" data-audio-id="bow4xl">Used that way, AI is a helpful writing assistant. You remain the expert who knows what's in the box. In the next chapter, we'll look beyond the big marketplaces to the specialized buyers who can pay even more for the right item.</p>
+<script type="application/json" id="audio-manifest">[{"id":"343j62","src":"/audio/junk-collecting/343j62.mp3"},{"id":"shhbuu","src":"/audio/junk-collecting/shhbuu.mp3"},{"id":"kmq9zc","src":"/audio/junk-collecting/kmq9zc.mp3"},{"id":"h9lz3a","src":"/audio/junk-collecting/h9lz3a.mp3"},{"id":"t3rb7g","src":"/audio/junk-collecting/t3rb7g.mp3"},{"id":"3um29a","src":"/audio/junk-collecting/3um29a.mp3"},{"id":"r5aehh","src":"/audio/junk-collecting/r5aehh.mp3"},{"id":"fftrhd","src":"/audio/junk-collecting/fftrhd.mp3"},{"id":"ewjyw1","src":"/audio/junk-collecting/ewjyw1.mp3"},{"id":"6qu0oa","src":"/audio/junk-collecting/6qu0oa.mp3"},{"id":"wt2ac8","src":"/audio/junk-collecting/wt2ac8.mp3"},{"id":"5xi5ha","src":"/audio/junk-collecting/5xi5ha.mp3"},{"id":"surzjl","src":"/audio/junk-collecting/surzjl.mp3"},{"id":"62k999","src":"/audio/junk-collecting/62k999.mp3"},{"id":"nl2bcx","src":"/audio/junk-collecting/nl2bcx.mp3"},{"id":"zb30ma","src":"/audio/junk-collecting/zb30ma.mp3"},{"id":"rcsds7","src":"/audio/junk-collecting/rcsds7.mp3"},{"id":"k1lnh8","src":"/audio/junk-collecting/k1lnh8.mp3"},{"id":"5dgnzc","src":"/audio/junk-collecting/5dgnzc.mp3"},{"id":"6ojqk6","src":"/audio/junk-collecting/6ojqk6.mp3"},{"id":"0fnvgl","src":"/audio/junk-collecting/0fnvgl.mp3"},{"id":"k1u0vn","src":"/audio/junk-collecting/k1u0vn.mp3"},{"id":"qpm5ba","src":"/audio/junk-collecting/qpm5ba.mp3"},{"id":"qbq7vb","src":"/audio/junk-collecting/qbq7vb.mp3"},{"id":"vdfbg1","src":"/audio/junk-collecting/vdfbg1.mp3"},{"id":"07twf9","src":"/audio/junk-collecting/07twf9.mp3"},{"id":"6alpj3","src":"/audio/junk-collecting/6alpj3.mp3"},{"id":"2l283g","src":"/audio/junk-collecting/2l283g.mp3"},{"id":"a9rc38","src":"/audio/junk-collecting/a9rc38.mp3"},{"id":"u59cuk","src":"/audio/junk-collecting/u59cuk.mp3"},{"id":"uvs1b1","src":"/audio/junk-collecting/uvs1b1.mp3"},{"id":"gs7sbd","src":"/audio/junk-collecting/gs7sbd.mp3"},{"id":"ua7qdx","src":"/audio/junk-collecting/ua7qdx.mp3"},{"id":"l33hbq","src":"/audio/junk-collecting/l33hbq.mp3"},{"id":"lg3n7o","src":"/audio/junk-collecting/lg3n7o.mp3"},{"id":"ccjkx6","src":"/audio/junk-collecting/ccjkx6.mp3"},{"id":"64n8kw","src":"/audio/junk-collecting/64n8kw.mp3"},{"id":"dv37rz","src":"/audio/junk-collecting/dv37rz.mp3"},{"id":"ylucor","src":"/audio/junk-collecting/ylucor.mp3"},{"id":"8pwsc0","src":"/audio/junk-collecting/8pwsc0.mp3"},{"id":"sqoenn","src":"/audio/junk-collecting/sqoenn.mp3"},{"id":"uyunbv","src":"/audio/junk-collecting/uyunbv.mp3"},{"id":"4ebm3t","src":"/audio/junk-collecting/4ebm3t.mp3"},{"id":"yal050","src":"/audio/junk-collecting/yal050.mp3"},{"id":"6cvc8l","src":"/audio/junk-collecting/6cvc8l.mp3"},{"id":"78fsbp","src":"/audio/junk-collecting/78fsbp.mp3"},{"id":"r2eg7p","src":"/audio/junk-collecting/r2eg7p.mp3"},{"id":"4iv738","src":"/audio/junk-collecting/4iv738.mp3"},{"id":"j5mz1b","src":"/audio/junk-collecting/j5mz1b.mp3"},{"id":"64qwzm","src":"/audio/junk-collecting/64qwzm.mp3"},{"id":"5e2tih","src":"/audio/junk-collecting/5e2tih.mp3"},{"id":"w64jm3","src":"/audio/junk-collecting/w64jm3.mp3"},{"id":"oy10f2","src":"/audio/junk-collecting/oy10f2.mp3"},{"id":"0f5nhm","src":"/audio/junk-collecting/0f5nhm.mp3"},{"id":"evh38n","src":"/audio/junk-collecting/evh38n.mp3"},{"id":"w8x6fd","src":"/audio/junk-collecting/w8x6fd.mp3"},{"id":"hgqwzj","src":"/audio/junk-collecting/hgqwzj.mp3"},{"id":"n8avpp","src":"/audio/junk-collecting/n8avpp.mp3"},{"id":"pduq0q","src":"/audio/junk-collecting/pduq0q.mp3"},{"id":"qb40w9","src":"/audio/junk-collecting/qb40w9.mp3"},{"id":"tyfnak","src":"/audio/junk-collecting/tyfnak.mp3"},{"id":"a59aqm","src":"/audio/junk-collecting/a59aqm.mp3"},{"id":"07j9wf","src":"/audio/junk-collecting/07j9wf.mp3"},{"id":"nxz3na","src":"/audio/junk-collecting/nxz3na.mp3"},{"id":"0ju9of","src":"/audio/junk-collecting/0ju9of.mp3"},{"id":"czys20","src":"/audio/junk-collecting/czys20.mp3"},{"id":"oytz8m","src":"/audio/junk-collecting/oytz8m.mp3"},{"id":"96igje","src":"/audio/junk-collecting/96igje.mp3"},{"id":"k4dl4k","src":"/audio/junk-collecting/k4dl4k.mp3"},{"id":"47gace","src":"/audio/junk-collecting/47gace.mp3"},{"id":"2gxp1c","src":"/audio/junk-collecting/2gxp1c.mp3"},{"id":"ujgo5d","src":"/audio/junk-collecting/ujgo5d.mp3"},{"id":"c05dzo","src":"/audio/junk-collecting/c05dzo.mp3"},{"id":"f679g2","src":"/audio/junk-collecting/f679g2.mp3"},{"id":"vzrd3v","src":"/audio/junk-collecting/vzrd3v.mp3"},{"id":"lplrjj","src":"/audio/junk-collecting/lplrjj.mp3"},{"id":"ym9mhr","src":"/audio/junk-collecting/ym9mhr.mp3"},{"id":"e9sl32","src":"/audio/junk-collecting/e9sl32.mp3"},{"id":"e6otc5","src":"/audio/junk-collecting/e6otc5.mp3"},{"id":"bow4xl","src":"/audio/junk-collecting/bow4xl.mp3"}]</script></div>
+</div>
+</body>
+</html>

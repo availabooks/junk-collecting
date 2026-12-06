@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Second-Hand Second Act</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+<meta name="availabooks-clip-base" content="audio/">
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Keeping It Fun and Sustainable</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="nhqcvn" data-audio-id="nhqcvn">Chapter 15: Keeping It Fun and Sustainable</h1><p data-block-id="lljfr7" data-audio-id="lljfr7">You've come a long way since Chapter 1. You know how to spot an item worth a closer look, research it, find it at a dozen kinds of venues, sell it to the right buyer, choose a specialty, and keep the money side in order. That's a real set of skills, and you've earned the right to be proud of them.</p>
+<p data-block-id="0mgl7z" data-audio-id="0mgl7z">This last chapter is about something just as important: making sure picking stays a joy and doesn't become a burden. Any hobby you love can slowly take over, whether it's your schedule, your energy, your garage, or your dining room table. The pickers who enjoy it for decades are the ones who set it up to fit their lives. Here we'll look at pacing yourself, staying healthy, keeping your inventory under control, sharing the hobby with others, and deciding when to grow, shrink, or simply enjoy the hunt.</p>
+<div class="learning" data-block-id="z8bfrs" data-audio-id="z8bfrs">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Pace picking around their health, energy, and other commitments.</li>
+<li>Keep inventory under control so the hobby doesn't take over the home.</li>
+<li>Involve family, friends, and community in the hobby.</li>
+<li>Decide when to scale up, scale down, or step back.</li>
+</ol>
+</div>
+</div>
+<div class="note" data-block-id="dkbxd9" data-audio-id="dkbxd9">
+<p><strong>Image placeholder (AI-generated).</strong> Paste this prompt into Gemini:</p>
+<blockquote>
+<p>A retired grandmother and her teenage grandson laughing together while unpacking a box of vintage finds at a kitchen table, holding up an old toy truck and a vintage camera, sunlight streaming through the window. Warm natural light, realistic photographic style, joyful and heartwarming mood, no visible text, logos, or brand names.</p>
+</blockquote>
+</div>
+<h2 data-number="15.1" id="pacing-yourself" data-block-id="tq6pap" data-audio-id="tq6pap"><span class="header-section-number">15.1</span> Pacing yourself</h2>
+<p data-block-id="5atzy5" data-audio-id="5atzy5">One of the great freedoms of picking in retirement is that nobody sets your hours but you. Use that freedom wisely. A schedule that fits your life is the single best protection against burnout.</p>
+<p data-block-id="k09yl9" data-audio-id="k09yl9"><strong>Find your rhythm.</strong> Some pickers go out two mornings a week and spend one afternoon listing and shipping. Others save their energy for a big Saturday of garage sales and do nothing else all week. There's no right answer. Try a few patterns and notice which ones leave you energized and which leave you worn out. If you start dreading a picking day, that's a sign to slow down.</p>
+<p data-block-id="ib842x" data-audio-id="ib842x"><strong>Leave room for the rest of your life.</strong> Picking is a wonderful hobby, but it shouldn't crowd out family, friends, travel, volunteering, or rest. Put the things that matter most on your calendar first, and fit picking around them, not the other way around.</p>
+<p data-block-id="2lsuwq" data-audio-id="2lsuwq"><strong>Picking has seasons.</strong> In much of the country, garage and yard sale season peaks in spring and summer and fades in winter. Estate sales and auctions run year-round, and thrift stores never close. Many pickers lean into the seasons: lots of outdoor sales when the weather's fine, then thrift stores, online auctions, research, and catching up on listings during the colder months. It's also fine to take a whole season off.</p>
+<p data-block-id="vfv62x" data-audio-id="vfv62x"><strong>Celebrate the small wins.</strong> It's easy to measure picking only by profit, but that misses much of what makes it worthwhile. Notice the other wins too: the first time you identified a maker's mark without looking it up, the friendly conversation with an estate sale host, the item you rescued from the trash and sent to a collector who was thrilled to have it. Some pickers keep a short "favorite finds" list or a photo album of their best discoveries. On a slow week, flipping through it is a cheerful reminder of why you started.</p>
+<p data-block-id="wopspv" data-audio-id="wopspv"><strong>Set goals that match your reasons.</strong> If you pick mainly for enjoyment, your goals might be about learning, such as reading two reference books this season, or visiting a big regional flea market you've always wanted to see. If you pick for side income, a monthly profit target can help you stay focused. Either way, keep your goals gentle. They should add a sense of direction, not pressure. If a goal starts making the hobby feel like a job, change the goal.</p>
+<p data-block-id="m1kpm1" data-audio-id="m1kpm1"><strong>Keep it fresh.</strong> Even a hobby you love can start to feel routine. When that happens, shake things up. Try a venue you've never visited, drive to a town an hour away for its community-wide yard sale, attend a different kind of auction, or spend a month exploring a new category just for fun. A little novelty often brings back the spark.</p>
+<p data-block-id="h6zvsp" data-audio-id="h6zvsp"><strong>Take care of your body.</strong> Picking asks a lot of your hands, back, knees, and feet, often more than you notice in the excitement of the moment. A few habits make a big difference:</p>
+<ul>
+<li data-block-id="hbq7vs" data-audio-id="hbq7vs"><strong>Lift smart.</strong> Bend your knees, keep heavy items close to your body, and don't twist while carrying. Ask the seller or a friend for help with anything heavy, or simply pass it up.</li>
+<li data-block-id="e85ie1" data-audio-id="e85ie1"><strong>Protect your hands.</strong> Wear light gloves when digging through boxes at estate sales or in garages, where you may encounter sharp edges, broken glass, dust, or mouse droppings. Wash your hands afterward.</li>
+<li data-block-id="4tg9t8" data-audio-id="4tg9t8"><strong>Mind the heat and cold.</strong> Summer sales can be brutally hot. Carry water, wear a hat and sunscreen, and take breaks in the shade or the car. In winter, dress in layers.</li>
+<li data-block-id="7rpun2" data-audio-id="7rpun2"><strong>Drive rested.</strong> Long days of driving from sale to sale add up. Plan efficient routes, take breaks, and don't push on when you're tired.</li>
+<li data-block-id="dabaat" data-audio-id="dabaat"><strong>Know your limits.</strong> If you have health conditions, build them into your plans. Choose indoor venues, keep outings short, and specialize in lighter items if that helps.</li>
+</ul>
+<h2 data-number="15.2" id="keeping-inventory-under-control" data-block-id="ey4fz1" data-audio-id="ey4fz1"><span class="header-section-number">15.2</span> Keeping inventory under control</h2>
+<p data-block-id="n1c479" data-audio-id="n1c479">Ask experienced pickers about the biggest challenge of the hobby, and many will point to the same thing: stuff piling up. Every good deal feels like a reason to buy, but items that don't sell, or that you never get around to listing, quietly fill the spare room, then the garage, then the hallway. Before long, the hobby that was supposed to bring joy is causing stress.</p>
+<p data-block-id="6gl4ih" data-audio-id="6gl4ih">The good news is that a few simple rules prevent most of the trouble.</p>
+<p data-block-id="3jk5ws" data-audio-id="3jk5ws"><strong>Set a home for your inventory, and a limit.</strong> Decide exactly where inventory lives, such as a set of shelves, a corner of the garage, or a certain number of bins. When that space is full, you don't buy more until you've sold some. This one rule does more than any other to keep things manageable.</p>
+<p data-block-id="kks8o3" data-audio-id="kks8o3"><strong>Try an "in-and-out" habit.</strong> Some pickers aim to sell at least as many items each month as they buy. If your purchases keep outrunning your sales, it's time to buy less and list more.</p>
+<p data-block-id="t84i94" data-audio-id="t84i94"><strong>Give everything a deadline.</strong> Set a time limit for each item, such as six months. If something hasn't sold by then, lower the price, try a different platform, sell it in a bundle, or take it to a dealer. If that still doesn't work, donate it and move on. Holding onto unsold items "just in case" is how inventory quietly grows out of control.</p>
+<p data-block-id="8aq7fi" data-audio-id="8aq7fi"><strong>Organize what you keep.</strong> Label your bins, group items by category, and keep a simple list of what's where, even just in your spreadsheet. You'll find things faster when they sell, and you'll see at a glance when you're getting overstocked.</p>
+<p data-block-id="sl1w3g" data-audio-id="sl1w3g"><strong>Know the difference between picking and hoarding.</strong> Picking means things flow <em>through</em> your home. Hoarding means they accumulate and can't be let go. Warning signs include buying items you know you'll never list, being unable to part with things that aren't selling, rooms you can no longer use for their purpose, and family members expressing concern. If you recognize some of these signs, be kind to yourself, and take them seriously. Talking with your family, setting firmer limits, or speaking with your doctor or a counselor are all good steps.</p>
+<div class="note" data-block-id="ayt3tk" data-audio-id="ayt3tk">
+<p><strong>An illustrative example.</strong> <em>This is a composite example, not a real person.</em> Imagine Frank, two years into picking. He loves estate sales and buys something at nearly every one, but he's been slow to list. One day his wife points out that they haven't been able to park in the garage since spring. Frank counts his inventory and finds more than 300 items, many of which he's had for over a year. He sets a new rule: three shelves and nothing more. He spends a month listing his best items, bundles the rest into lots for a local dealer, and donates what's left. With the space back under control, he finds he enjoys picking more, because each purchase now feels like a real decision rather than another box on the pile.</p>
+</div>
+<h2 data-number="15.3" id="sharing-the-hobby" data-block-id="d0kf1b" data-audio-id="d0kf1b"><span class="header-section-number">15.3</span> Sharing the hobby</h2>
+<p data-block-id="h0ivcd" data-audio-id="h0ivcd">Picking is fun on your own, but it's often even better with company.</p>
+<p data-block-id="bc3r0e" data-audio-id="bc3r0e"><strong>Pick with a partner or friend.</strong> A spouse or friend makes the drive more enjoyable, helps carry heavy items, and brings a second pair of eyes. Different interests are a bonus. If one of you knows books and the other knows tools, together you'll spot more than either would alone.</p>
+<p data-block-id="yveh42" data-audio-id="yveh42"><strong>Bring the grandchildren.</strong> Many kids love a treasure hunt, and picking teaches lessons about history, money, research, and negotiation. Give them a few dollars and let them hunt for their own finds at a garage sale or thrift store. Teenagers can be a big help on the selling side, too, with photos, listings, and the technology that sometimes frustrates the rest of us. And picking gives you something wonderful to talk about together.</p>
+<p data-block-id="uqohu2" data-audio-id="uqohu2"><strong>Find local pickers and collectors.</strong> Collector clubs, antique societies, and picker meetups exist in many areas, and online groups connect you with people around the country. You'll swap tips, share finds, and make friends who understand why you just got excited about an old screwdriver.</p>
+<p data-block-id="iy2ntp"><span class="audio-chunk" data-audio-id="v03mg2"><strong>Give back to your community.</strong> Your new skills are useful to others. Many churches, libraries, and charities hold rummage sales and could use a volunteer who knows how to sort and price donations, or who can spot the valuable item that deserves a separate auction instead of a $1 sticker. Friends and neighbors who are downsizing, or clearing out a parent's home, may welcome your help figuring out what's worth selling and where. Be clear about your role, though. If you're helping someone else sell their belongings, it's usually best not to buy from them yourself, so no one ever wonders whether you were looking out for them or for your own profit. </span><span class="audio-chunk" data-audio-id="7kpzss">Giving your knowledge freely in situations like these is one of the most rewarding ways to use it, and it builds the kind of reputation that brings opportunities your way.</span></p>
+<p data-block-id="c28pyx" data-audio-id="c28pyx"><strong>Teach others.</strong> Once you've built some expertise, consider passing it on. Help a friend get started, give a talk at your library or senior center, or answer questions in an online group. Teaching is one of the best ways to deepen your own knowledge, and there's real satisfaction in helping someone else discover the hobby.</p>
+<h2 data-number="15.4" id="growing-shrinking-or-stepping-back" data-block-id="qxvkbq" data-audio-id="qxvkbq"><span class="header-section-number">15.4</span> Growing, shrinking, or stepping back</h2>
+<p data-block-id="9dt4uv" data-audio-id="9dt4uv">Over the years, your relationship with picking will probably change. That's natural. Check in with yourself now and then about whether the current size of your hobby still fits.</p>
+<p data-block-id="f3wvhr" data-audio-id="f3wvhr"><strong>Signs it might be time to grow.</strong> You're consistently selling everything you find, you have more energy and time than you're using, and you'd like more income. Growing might mean renting a booth at an antique mall, selling at shows, going deeper into your specialty, or simply picking more often. If you go this route, revisit Chapter 14, because a bigger operation may change how you handle taxes, permits, and records.</p>
+<p data-block-id="ytvws6" data-audio-id="ytvws6"><strong>Signs it might be time to scale down.</strong> Picking feels like a job you dread, your inventory is overwhelming, your health is making outings harder, or other parts of your life need more attention. Scaling down can mean fewer outings, focusing only on your favorite venues, switching to smaller and lighter items, or selling only locally to skip shipping. There's no shame in doing less. The goal is enjoyment, not volume.</p>
+<p data-block-id="9a1cwk" data-audio-id="9a1cwk"><strong>Taking a break.</strong> Sometimes life calls for stepping away entirely for a while, perhaps for travel, family, health, or simply a change. Picking will be waiting for you when you come back, and your knowledge won't disappear.</p>
+<p data-block-id="ci435g" data-audio-id="ci435g"><strong>Passing on knowledge and collections.</strong> Picking often makes people think about what happens to <em>their</em> things someday. You know better than most how estate sales work and how much can be lost when no one knows what an item is worth. Consider making a simple list of any valuable items you own, with notes on what they are and how to sell them. Share it with your family. If you have a personal collection, you might decide where you'd like it to go. It's a kind thing to do for the people who will one day sort through your home.</p>
+<h2 data-number="15.5" id="looking-back-on-the-journey" data-block-id="u3z41e" data-audio-id="u3z41e"><span class="header-section-number">15.5</span> Looking back on the journey</h2>
+<p data-block-id="z2ypda" data-audio-id="z2ypda">Think back to that box on the folding table from Chapter 1, the one marked "$1 each." When you started this book, it was just a box of old things. Now you know how to look through it.</p>
+<p data-block-id="gksjn7" data-audio-id="gksjn7">You know the loop that every picker follows:</p>
+<ol type="1">
+<li data-block-id="824ld0-2" data-audio-id="824ld0-2"><strong>Find:</strong> go where people sell things without knowing their true value.</li>
+<li data-block-id="43l5w1-2" data-audio-id="43l5w1-2"><strong>Check:</strong> quickly decide whether an item might be worth more than its price.</li>
+<li data-block-id="89gbcm-2" data-audio-id="89gbcm-2"><strong>Buy:</strong> pay a fair price, within a budget you've set.</li>
+<li data-block-id="9ux8e0-2" data-audio-id="9ux8e0-2"><strong>Research:</strong> at home, confirm what you have and what it's really worth.</li>
+<li data-block-id="zv5ufu-2" data-audio-id="zv5ufu-2"><strong>Sell:</strong> match the item with the buyer who will pay the most.</li>
+<li data-block-id="iv0czm-2" data-audio-id="iv0czm-2"><strong>Learn:</strong> notice what worked, what didn't, and get a little sharper each time.</li>
+</ol>
+<p data-block-id="y99jgc" data-audio-id="y99jgc">You know how to work thrift stores, garage sales, estate sales, antique malls, flea markets, auctions, and online classifieds. You know how to sell online and to specialized buyers. You've thought about your specialty, your records, and the rules. Most of all, you've learned that the real value of picking isn't only in the money. It's in the mornings out, the conversations, the puzzles solved, the history held in your hands, and the satisfaction of passing a forgotten object along to someone who will treasure it.</p>
+<p data-block-id="kab4q3" data-audio-id="kab4q3">[Author story? A closing reflection on what picking has meant to the author.]</p>
+<h2 data-number="15.6" id="where-ai-comes-in" data-block-id="zg6fu4" data-audio-id="zg6fu4"><span class="header-section-number">15.6</span> Where AI comes in</h2>
+<p data-block-id="us3cnu" data-audio-id="us3cnu">As your hobby grows, AI tools can help you stay organized and keep learning.</p>
+<ul>
+<li data-block-id="eakc2g" data-audio-id="eakc2g"><strong>Organize your inventory.</strong> Ask an AI chat tool such as ChatGPT, Gemini, or Claude to help you design an inventory list, or to turn your scribbled notes into a tidy spreadsheet with categories and locations.</li>
+<li data-block-id="9sogyo" data-audio-id="9sogyo"><strong>Plan your schedule.</strong> Describe your week, your energy levels, and your picking goals, and ask for help designing a sustainable routine.</li>
+<li data-block-id="4dq0cd" data-audio-id="4dq0cd"><strong>Keep learning.</strong> Use AI tools to stay curious about your specialty and to explore new areas that catch your eye.</li>
+<li data-block-id="jh8v63" data-audio-id="jh8v63"><strong>Prepare an inventory for your family.</strong> An AI tool can help you organize a list of your own valuable items with notes your family can understand.</li>
+</ul>
+<p data-block-id="714jbh" data-audio-id="714jbh">And one last time, the habit that runs through this whole book: <strong>AI tools can be confidently wrong.</strong> Treat what they tell you as a helpful starting point, and check anything that matters, especially prices and facts, against reliable sources and real sold listings.</p>
+<p data-block-id="8a1dvb" data-audio-id="8a1dvb">Now get out there and enjoy the hunt. Somewhere near you this weekend, there's a box on a folding table waiting for someone who knows how to look.</p>
+<script type="application/json" id="audio-manifest">[{"id":"nhqcvn","src":"/audio/junk-collecting/nhqcvn.mp3"},{"id":"lljfr7","src":"/audio/junk-collecting/lljfr7.mp3"},{"id":"0mgl7z","src":"/audio/junk-collecting/0mgl7z.mp3"},{"id":"z8bfrs","src":"/audio/junk-collecting/z8bfrs.mp3"},{"id":"dkbxd9","src":"/audio/junk-collecting/dkbxd9.mp3"},{"id":"tq6pap","src":"/audio/junk-collecting/tq6pap.mp3"},{"id":"5atzy5","src":"/audio/junk-collecting/5atzy5.mp3"},{"id":"k09yl9","src":"/audio/junk-collecting/k09yl9.mp3"},{"id":"ib842x","src":"/audio/junk-collecting/ib842x.mp3"},{"id":"2lsuwq","src":"/audio/junk-collecting/2lsuwq.mp3"},{"id":"vfv62x","src":"/audio/junk-collecting/vfv62x.mp3"},{"id":"wopspv","src":"/audio/junk-collecting/wopspv.mp3"},{"id":"m1kpm1","src":"/audio/junk-collecting/m1kpm1.mp3"},{"id":"h6zvsp","src":"/audio/junk-collecting/h6zvsp.mp3"},{"id":"hbq7vs","src":"/audio/junk-collecting/hbq7vs.mp3"},{"id":"e85ie1","src":"/audio/junk-collecting/e85ie1.mp3"},{"id":"4tg9t8","src":"/audio/junk-collecting/4tg9t8.mp3"},{"id":"7rpun2","src":"/audio/junk-collecting/7rpun2.mp3"},{"id":"dabaat","src":"/audio/junk-collecting/dabaat.mp3"},{"id":"ey4fz1","src":"/audio/junk-collecting/ey4fz1.mp3"},{"id":"n1c479","src":"/audio/junk-collecting/n1c479.mp3"},{"id":"6gl4ih","src":"/audio/junk-collecting/6gl4ih.mp3"},{"id":"3jk5ws","src":"/audio/junk-collecting/3jk5ws.mp3"},{"id":"kks8o3","src":"/audio/junk-collecting/kks8o3.mp3"},{"id":"t84i94","src":"/audio/junk-collecting/t84i94.mp3"},{"id":"8aq7fi","src":"/audio/junk-collecting/8aq7fi.mp3"},{"id":"sl1w3g","src":"/audio/junk-collecting/sl1w3g.mp3"},{"id":"ayt3tk","src":"/audio/junk-collecting/ayt3tk.mp3"},{"id":"d0kf1b","src":"/audio/junk-collecting/d0kf1b.mp3"},{"id":"h0ivcd","src":"/audio/junk-collecting/h0ivcd.mp3"},{"id":"bc3r0e","src":"/audio/junk-collecting/bc3r0e.mp3"},{"id":"yveh42","src":"/audio/junk-collecting/yveh42.mp3"},{"id":"uqohu2","src":"/audio/junk-collecting/uqohu2.mp3"},{"id":"v03mg2","src":"/audio/junk-collecting/v03mg2.mp3"},{"id":"7kpzss","src":"/audio/junk-collecting/7kpzss.mp3"},{"id":"c28pyx","src":"/audio/junk-collecting/c28pyx.mp3"},{"id":"qxvkbq","src":"/audio/junk-collecting/qxvkbq.mp3"},{"id":"9dt4uv","src":"/audio/junk-collecting/9dt4uv.mp3"},{"id":"f3wvhr","src":"/audio/junk-collecting/f3wvhr.mp3"},{"id":"ytvws6","src":"/audio/junk-collecting/ytvws6.mp3"},{"id":"9a1cwk","src":"/audio/junk-collecting/9a1cwk.mp3"},{"id":"ci435g","src":"/audio/junk-collecting/ci435g.mp3"},{"id":"u3z41e","src":"/audio/junk-collecting/u3z41e.mp3"},{"id":"z2ypda","src":"/audio/junk-collecting/z2ypda.mp3"},{"id":"gksjn7","src":"/audio/junk-collecting/gksjn7.mp3"},{"id":"824ld0-2","src":"/audio/junk-collecting/824ld0-2.mp3"},{"id":"43l5w1-2","src":"/audio/junk-collecting/43l5w1-2.mp3"},{"id":"89gbcm-2","src":"/audio/junk-collecting/89gbcm-2.mp3"},{"id":"9ux8e0-2","src":"/audio/junk-collecting/9ux8e0-2.mp3"},{"id":"zv5ufu-2","src":"/audio/junk-collecting/zv5ufu-2.mp3"},{"id":"iv0czm-2","src":"/audio/junk-collecting/iv0czm-2.mp3"},{"id":"y99jgc","src":"/audio/junk-collecting/y99jgc.mp3"},{"id":"kab4q3","src":"/audio/junk-collecting/kab4q3.mp3"},{"id":"zg6fu4","src":"/audio/junk-collecting/zg6fu4.mp3"},{"id":"us3cnu","src":"/audio/junk-collecting/us3cnu.mp3"},{"id":"eakc2g","src":"/audio/junk-collecting/eakc2g.mp3"},{"id":"9sogyo","src":"/audio/junk-collecting/9sogyo.mp3"},{"id":"4dq0cd","src":"/audio/junk-collecting/4dq0cd.mp3"},{"id":"jh8v63","src":"/audio/junk-collecting/jh8v63.mp3"},{"id":"714jbh","src":"/audio/junk-collecting/714jbh.mp3"},{"id":"8a1dvb","src":"/audio/junk-collecting/8a1dvb.mp3"}]</script></div>
+</div>
+</body>
+</html>

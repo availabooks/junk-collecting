@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Second-Hand Second Act</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+<meta name="availabooks-clip-base" content="audio/">
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Antique Stores, Antique Malls, and Flea Markets</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="3expi6" data-audio-id="3expi6">Chapter 8: Antique Stores, Antique Malls, and Flea Markets</h1><p data-block-id="k72vuw" data-audio-id="k72vuw">It's natural to assume that antique stores and flea markets are the last places to find a bargain. After all, the people selling there usually know what they have. They've been doing this for years, they read the price guides, and they check what things sell for online. Why would anyone leave money on the table?</p>
+<p data-block-id="r5lsgq" data-audio-id="r5lsgq">The answer is that nobody knows everything. A dealer who specializes in furniture may know little about fountain pens. A flea market vendor who buys whole households may not have time to research every box. A shop in one part of the country may price an item for its local customers, unaware that collectors elsewhere pay much more. Those gaps are where you come in.</p>
+<p data-block-id="0a6r1k" data-audio-id="0a6r1k">This chapter shows you why underpriced items still turn up in venues run by professionals, how to work an antique mall booth by booth, how to get the most out of flea markets and swap meets, and how to build friendly relationships with dealers that pay off for years.</p>
+<div class="learning" data-block-id="mtaxmx" data-audio-id="mtaxmx">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Explain why underpriced items still appear in venues run by professionals.</li>
+<li>Shop antique malls booth by booth, spotting items outside a dealer's specialty.</li>
+<li>Navigate flea markets and swap meets efficiently, early and late.</li>
+<li>Build relationships with dealers that lead to future buying and selling.</li>
+</ol>
+</div>
+</div>
+<div class="note" data-block-id="apotc7" data-audio-id="apotc7">
+<p><strong>Image placeholder (AI-generated).</strong> Paste this prompt into Gemini:</p>
+<blockquote>
+<p>A bustling outdoor flea market on a sunny weekend morning in rural America, rows of vendor tables under canopies with vintage signs, old tools, glass bottles, and crates of vinyl records, a retired man in a sun hat examining an old brass lantern while a vendor smiles. Bright daylight, realistic photographic style, lively and friendly mood, no readable text, signs, logos, or brand names.</p>
+</blockquote>
+</div>
+<h2 data-number="8.1" id="why-bargains-still-exist-here" data-block-id="4ixbk8" data-audio-id="4ixbk8"><span class="header-section-number">8.1</span> Why bargains still exist here</h2>
+<p data-block-id="u8xr9o" data-audio-id="u8xr9o">It helps to understand how dealers think, because their habits create your opportunities.</p>
+<p data-block-id="ex9sx2" data-audio-id="ex9sx2"><strong>Every dealer has a specialty, and blind spots.</strong> Most dealers start out loving one thing: furniture, glass, militaria, primitives, jewelry. Over time they learn that category deeply. But to fill a booth or a table, they buy whatever comes with the lot. When a furniture dealer buys out a house to get a dining set, the boxes of smalls that come along may be priced quickly, by feel, with little research. That's where a sharp-eyed picker finds the vintage camera priced like a paperweight, or the signed piece of costume jewelry tossed in a tray of "$5 each."</p>
+<p data-block-id="nswsc0" data-audio-id="nswsc0"><strong>Dealers price for their own customers.</strong> A dealer sets prices based on what sells in their shop or market. If local shoppers don't care about, say, old fishing lures, a dealer may price them low just to move them, even though lure collectors online pay well for the right maker. The reverse happens too: something that's popular locally may be priced higher than it would bring anywhere else. Your job is to notice the gap in the direction that favors you.</p>
+<p data-block-id="4hwn0j" data-audio-id="4hwn0j"><strong>Busy dealers don't research everything.</strong> A flea market vendor who buys several households a month simply can't look up every item. They price what they recognize carefully and guess at the rest. A guess can go either way, but some guesses land low.</p>
+<p data-block-id="k9j8oc" data-audio-id="k9j8oc"><strong>Tastes shift faster than price tags.</strong> Collecting trends change. Items that were overlooked ten years ago can become sought-after, and dealers who aren't watching the market closely may still be pricing them the old way. Mid-century household goods, certain 1980s and 1990s toys, and vintage clothing are examples of categories where interest has grown in recent years. Trends keep changing, so the specific categories will be different by the time you read this. The principle stays the same.</p>
+<p data-block-id="i5r72m" data-audio-id="i5r72m"><strong>Damage and dirt hide value.</strong> An item that's grimy, missing a small part, or displayed badly can be priced as junk. If you know that a gentle cleaning will reveal a clear mark, or that a replacement part is easy to find, you can see value the dealer didn't. Chapter 4 covers when cleaning helps and when it hurts.</p>
+<p data-block-id="jf8gyo" data-audio-id="jf8gyo">One thing to keep in mind: in these venues, your margins will often be smaller than at a garage sale. You're buying from people who know more than the average homeowner, so a "bargain" here might mean buying at half of the realistic sale price rather than a tenth. That's still worthwhile, especially when you know exactly who to sell to.</p>
+<h2 data-number="8.2" id="antique-stores-and-malls" data-block-id="gatd0b" data-audio-id="gatd0b"><span class="header-section-number">8.2</span> Antique stores and malls</h2>
+<p data-block-id="nbn4sc" data-audio-id="nbn4sc">There are two main kinds of antique shops. A traditional <strong>antique store</strong> is usually run by one owner who buys and prices everything. An <strong>antique mall</strong> is a large building divided into dozens or even hundreds of booths and display cases, each rented by a different dealer. Malls are especially good hunting grounds because they gather many dealers, each with different specialties and blind spots, under one roof.</p>
+<p data-block-id="1z668n" data-audio-id="1z668n"><strong>How malls work.</strong> Each dealer rents a booth, usually by the month, and stocks and prices it themselves. The mall's staff handle the checkout, so you'll take items to a central register. Items in locked glass cases usually require a staff member to open them. Many malls also take a commission on each sale, which is part of why dealers' prices vary so much: they each have different costs and goals. If you ever decide to rent a booth yourself, Chapter 12 explains what that involves.</p>
+<p data-block-id="8vgfbt" data-audio-id="8vgfbt"><strong>Work booth by booth.</strong> When you walk into a large mall, it's tempting to wander. Instead, try working methodically, row by row, so you don't miss anything. In each booth, take a moment to figure out the dealer's focus. Is it mostly furniture? Primitives? Glassware? Once you know what the dealer cares about, look hardest at the things that <em>don't</em> fit. A booth full of farmhouse decor with one shelf of old books is a booth where the books may be underpriced. A jewelry case run by someone who mainly sells silver might have a costume piece by a collectible designer that they didn't recognize.</p>
+<p data-block-id="bb2719" data-audio-id="bb2719"><strong>Look up, look down, look inside.</strong> The best items aren't always at eye level. Check the top shelves, the floor under tables, the inside of drawers and cabinets (when it's allowed), and the baskets of odds and ends. Dealers often put their quick-sale items, things they want to move cheaply, in a box on the floor.</p>
+<p data-block-id="aeev6y" data-audio-id="aeev6y"><strong>Read the tags.</strong> Price tags often carry more than a price. Many include a dealer number, a short description, and sometimes notes about condition or age. A tag that misidentifies an item, calling a piece by one maker "unmarked" or describing a valuable variation as the common one, is a signal worth investigating. Tags may also show discount codes or say whether the dealer is having a sale.</p>
+<p data-block-id="iiey8m" data-audio-id="iiey8m"><strong>Asking for the dealer's best price.</strong> At many malls, staff can call a dealer to ask whether they'll take less, or the dealer has given standing permission for a certain discount. It's perfectly polite to ask, "Is there any flexibility on this price?" or "Could you check whether the dealer would take a bit less?" Many dealers expect it, and a modest discount, often around ten percent, is common in many places. Practices vary from store to store, so take your cue from the staff. If the answer is no, smile and either pay or move on.</p>
+<p data-block-id="80xokl" data-audio-id="80xokl"><strong>Watch for sales.</strong> Malls often hold storewide sales on holidays or anniversaries, and individual dealers may run booth sales when they're clearing out stock or giving up their space. A booth marked "everything 30% off, moving out" can be a great opportunity. Getting on a mall's email list or following it on social media is an easy way to hear about these.</p>
+<p data-block-id="h3mvzo" data-audio-id="h3mvzo"><strong>Become a regular.</strong> The stock in an antique mall changes constantly as dealers sell and restock. Visiting the same mall every couple of weeks lets you notice new items as they arrive, before other pickers find them. Regulars also get to know the staff, who sometimes mention when a dealer has just brought in a fresh load.</p>
+<h2 data-number="8.3" id="flea-markets-and-swap-meets" data-block-id="r8atia" data-audio-id="r8atia"><span class="header-section-number">8.3</span> Flea markets and swap meets</h2>
+<p data-block-id="hallas" data-audio-id="hallas">Flea markets are a world of their own, and many pickers consider them the most fun venue of all. They range from small weekly gatherings in a parking lot to enormous events that draw buyers from across the country.</p>
+<p data-block-id="75a5jb" data-audio-id="75a5jb"><strong>Types of markets.</strong> You'll find:</p>
+<ul>
+<li data-block-id="m9a9tp" data-audio-id="m9a9tp"><strong>Weekly flea markets and swap meets</strong>, often outdoors on weekends, with a mix of regular vendors and occasional sellers clearing out their garages. Quality varies widely, from new socks and phone cases to genuine antiques.</li>
+<li data-block-id="3t0kj3" data-audio-id="3t0kj3"><strong>Monthly or seasonal antique shows and markets</strong>, with a higher share of antique and vintage dealers and generally higher prices, but also more interesting stock.</li>
+<li data-block-id="8knmcs" data-audio-id="8knmcs"><strong>Large regional events</strong>, such as the well-known shows in Brimfield, Massachusetts, and Round Top, Texas, which run for days, spread across fields, and draw thousands of dealers. These can be overwhelming, but they're an experience every serious picker should try at least once. Check the event's own website for current dates and layout, since schedules change from year to year.</li>
+</ul>
+<p data-block-id="rt2i8h" data-audio-id="rt2i8h"><strong>Early-morning strategy.</strong> At many markets, the best items go in the first hour, often bought by other dealers and pickers who arrive while vendors are still unpacking. If you want first choice, get there early, bring a flashlight if it's still dark, and be ready to make decisions quickly. Be respectful of vendors who are still setting up. Some welcome early buyers and some don't, and some markets charge a higher "early buyer" admission fee for the privilege of getting in before the general public.</p>
+<p data-block-id="xqrj27" data-audio-id="xqrj27"><strong>Closing-time strategy.</strong> The other good time is the last hour. Many vendors don't want to pack everything back into the truck, so they'll accept lower offers or bundle items together. You won't get first pick, but you can often get excellent prices. Some pickers make two passes: once early for selection and once late for deals.</p>
+<p data-block-id="9w32l1" data-audio-id="9w32l1"><strong>Working a big market.</strong> At a large event, it's easy to wander for hours and lose track of where you saw that interesting lamp. A few habits help:</p>
+<ul>
+<li data-block-id="vsrlei" data-audio-id="vsrlei">Get a map if one is offered, and work the rows in order.</li>
+<li data-block-id="unoyc9" data-audio-id="unoyc9">Take a quick photo of anything you're considering, along with the vendor's booth number or a landmark, so you can find it again.</li>
+<li data-block-id="n89sai" data-audio-id="n89sai">Don't put off buying something truly special. If it's a good price and you know it, buy it, because it may not be there when you come back.</li>
+<li data-block-id="t6xeeg" data-audio-id="t6xeeg">Keep a running tally of what you've spent against your budget.</li>
+</ul>
+<p data-block-id="j45t80" data-audio-id="j45t80"><strong>Cash, carts, and comfort.</strong> Many flea market vendors still prefer cash, though more accept card payments and payment apps every year. Carry small bills, since it's awkward to haggle over a $5 item with a $100 bill. Bring a folding cart or a sturdy bag on wheels for carrying purchases, and wear comfortable shoes, a hat, and sunscreen. Bring water and a snack. A long day on your feet in the sun is tiring at any age, so plan breaks, and know where the restrooms and shade are. Chapter 2 has more tips on staying comfortable.</p>
+<p data-block-id="n2j31h" data-audio-id="n2j31h"><strong>Negotiating at the flea market.</strong> Haggling is expected at most flea markets, more so than in antique malls. Be friendly and fair. Ask, "What's your best price on this?" or make a reasonable offer. Bundling several items from one vendor is one of the most effective ways to get a good price. And remember the ethical stance from Chapter 6: if a private seller clearly doesn't know what they have, think about what's fair. Professional dealers, on the other hand, are responsible for knowing their own stock.</p>
+<div class="note" data-block-id="78p4gp" data-audio-id="78p4gp">
+<p><strong>An illustrative example.</strong> <em>This is a composite example, not a real person.</em> Imagine a retired former printer named Walt at a weekly flea market. At a table run by a vendor who mostly sells tools and hardware, he spots a small wooden case of metal type and a few old printing blocks, priced together at $20. The vendor says they came out of a barn with a lot of tools. Walt recognizes them from his working years. He knows that letterpress hobbyists and printmakers look for this kind of equipment, and a quick search of sold listings on his phone suggests the lot could bring well over $100 if he sells the pieces separately. He offers $15, they settle at $18, and the vendor is happy to clear the space. Walt's career knowledge spotted what the vendor's specialty didn't.</p>
+</div>
+<h2 data-number="8.4" id="building-dealer-relationships" data-block-id="z3og4r" data-audio-id="z3og4r"><span class="header-section-number">8.4</span> Building dealer relationships</h2>
+<p data-block-id="1ji7ej" data-audio-id="1ji7ej">Some of the best opportunities in antique stores and flea markets don't come from what's on the table. They come from the people behind it.</p>
+<p data-block-id="dhai4j" data-audio-id="dhai4j"><strong>Be a regular and be pleasant.</strong> Dealers notice the people who come back week after week, chat, and treat them fairly. Over time, a friendly regular becomes someone a dealer wants to help. They may set things aside for you, give you a better price, or call you when something in your area of interest comes in.</p>
+<p data-block-id="gslob3" data-audio-id="gslob3"><strong>Tell dealers what you look for.</strong> Once you start to specialize (Chapter 13 helps you choose), let dealers know. "I'm always looking for old fountain pens" is a simple sentence that turns every dealer you know into a set of extra eyes. Many dealers would rather sell an item quickly to a picker they know than wait months for the right retail customer.</p>
+<p data-block-id="ywmdr3" data-audio-id="ywmdr3"><strong>Sell to dealers too.</strong> The relationship goes both ways. You'll often find items that are outside your own interests but squarely in a dealer's specialty. Offering those items to the right dealer, at a price that leaves them room to profit, builds goodwill and turns over your inventory quickly. Chapter 12 covers selling to specialized buyers in detail.</p>
+<p data-block-id="f5w19f" data-audio-id="f5w19f"><strong>Respect their business.</strong> Dealers have rent, travel, and time invested in what they sell. Avoid haggling hard over already fair prices, never disparage someone's merchandise to get a lower price, and don't openly look up prices in front of them in a way that suggests you're out to beat them. Discretion and courtesy go a long way.</p>
+<p data-block-id="7gnwom" data-audio-id="7gnwom"><strong>Learn from them.</strong> Experienced dealers are a walking encyclopedia. Most are happy to talk about what they love when the market is quiet. Ask questions, listen, and you'll learn things no book or website can teach you, like how a reproduction feels in the hand compared with the real thing.</p>
+<p data-block-id="6x1n5z" data-audio-id="6x1n5z">[Author story? A dealer friendship that paid off.]</p>
+<h2 data-number="8.5" id="where-ai-comes-in" data-block-id="zzd02p" data-audio-id="zzd02p"><span class="header-section-number">8.5</span> Where AI comes in</h2>
+<p data-block-id="2vctxc" data-audio-id="2vctxc">In antique stores and flea markets, AI tools are most useful for quick checks while you shop, and for research afterward.</p>
+<ul>
+<li data-block-id="v18noy" data-audio-id="v18noy"><strong>Photo identification in the aisle.</strong> If you see something unfamiliar, a quick photo with Google Lens can often give you a name, a maker, or at least a category to search. That's especially useful at a big flea market where you can't come back later.</li>
+<li data-block-id="tpjmgn" data-audio-id="tpjmgn"><strong>Asking quick questions.</strong> An AI chat tool such as ChatGPT, Gemini, or Claude can explain what a term on a price tag means ("What is 'carnival glass'?" or "What does 'sterling' versus 'coin silver' mean?") or suggest what to look for to tell an original from a reproduction.</li>
+<li data-block-id="kckx2s" data-audio-id="kckx2s"><strong>Comparing a dealer's price.</strong> Before you buy, check the dealer's price against real <em>sold</em> listings on eBay or another sales record. Do this quietly and politely. Stepping aside to check your phone is fine, but making a show of it in front of the dealer isn't.</li>
+</ul>
+<p data-block-id="s4b3gy" data-audio-id="s4b3gy">The same caution applies here as everywhere in this book: AI tools can be confidently wrong, especially about value and authenticity. A dealer's item that an AI tool calls "rare and valuable" may be a common piece or a reproduction. Use what AI tells you as a lead, then confirm it with sold listings and, for anything expensive, with a knowledgeable person. Never let an AI tool make an authenticity decision for you on a significant purchase.</p>
+<p data-block-id="ipue8j" data-audio-id="ipue8j">With practice, you'll find that the dealers' world is far more welcoming than it first appears. The next chapter takes you into a venue with its own special excitement and its own pitfalls: auctions.</p>
+<script type="application/json" id="audio-manifest">[{"id":"3expi6","src":"/audio/junk-collecting/3expi6.mp3"},{"id":"k72vuw","src":"/audio/junk-collecting/k72vuw.mp3"},{"id":"r5lsgq","src":"/audio/junk-collecting/r5lsgq.mp3"},{"id":"0a6r1k","src":"/audio/junk-collecting/0a6r1k.mp3"},{"id":"mtaxmx","src":"/audio/junk-collecting/mtaxmx.mp3"},{"id":"apotc7","src":"/audio/junk-collecting/apotc7.mp3"},{"id":"4ixbk8","src":"/audio/junk-collecting/4ixbk8.mp3"},{"id":"u8xr9o","src":"/audio/junk-collecting/u8xr9o.mp3"},{"id":"ex9sx2","src":"/audio/junk-collecting/ex9sx2.mp3"},{"id":"nswsc0","src":"/audio/junk-collecting/nswsc0.mp3"},{"id":"4hwn0j","src":"/audio/junk-collecting/4hwn0j.mp3"},{"id":"k9j8oc","src":"/audio/junk-collecting/k9j8oc.mp3"},{"id":"i5r72m","src":"/audio/junk-collecting/i5r72m.mp3"},{"id":"jf8gyo","src":"/audio/junk-collecting/jf8gyo.mp3"},{"id":"gatd0b","src":"/audio/junk-collecting/gatd0b.mp3"},{"id":"nbn4sc","src":"/audio/junk-collecting/nbn4sc.mp3"},{"id":"1z668n","src":"/audio/junk-collecting/1z668n.mp3"},{"id":"8vgfbt","src":"/audio/junk-collecting/8vgfbt.mp3"},{"id":"bb2719","src":"/audio/junk-collecting/bb2719.mp3"},{"id":"aeev6y","src":"/audio/junk-collecting/aeev6y.mp3"},{"id":"iiey8m","src":"/audio/junk-collecting/iiey8m.mp3"},{"id":"80xokl","src":"/audio/junk-collecting/80xokl.mp3"},{"id":"h3mvzo","src":"/audio/junk-collecting/h3mvzo.mp3"},{"id":"r8atia","src":"/audio/junk-collecting/r8atia.mp3"},{"id":"hallas","src":"/audio/junk-collecting/hallas.mp3"},{"id":"75a5jb","src":"/audio/junk-collecting/75a5jb.mp3"},{"id":"m9a9tp","src":"/audio/junk-collecting/m9a9tp.mp3"},{"id":"3t0kj3","src":"/audio/junk-collecting/3t0kj3.mp3"},{"id":"8knmcs","src":"/audio/junk-collecting/8knmcs.mp3"},{"id":"rt2i8h","src":"/audio/junk-collecting/rt2i8h.mp3"},{"id":"xqrj27","src":"/audio/junk-collecting/xqrj27.mp3"},{"id":"9w32l1","src":"/audio/junk-collecting/9w32l1.mp3"},{"id":"vsrlei","src":"/audio/junk-collecting/vsrlei.mp3"},{"id":"unoyc9","src":"/audio/junk-collecting/unoyc9.mp3"},{"id":"n89sai","src":"/audio/junk-collecting/n89sai.mp3"},{"id":"t6xeeg","src":"/audio/junk-collecting/t6xeeg.mp3"},{"id":"j45t80","src":"/audio/junk-collecting/j45t80.mp3"},{"id":"n2j31h","src":"/audio/junk-collecting/n2j31h.mp3"},{"id":"78p4gp","src":"/audio/junk-collecting/78p4gp.mp3"},{"id":"z3og4r","src":"/audio/junk-collecting/z3og4r.mp3"},{"id":"1ji7ej","src":"/audio/junk-collecting/1ji7ej.mp3"},{"id":"dhai4j","src":"/audio/junk-collecting/dhai4j.mp3"},{"id":"gslob3","src":"/audio/junk-collecting/gslob3.mp3"},{"id":"ywmdr3","src":"/audio/junk-collecting/ywmdr3.mp3"},{"id":"f5w19f","src":"/audio/junk-collecting/f5w19f.mp3"},{"id":"7gnwom","src":"/audio/junk-collecting/7gnwom.mp3"},{"id":"6x1n5z","src":"/audio/junk-collecting/6x1n5z.mp3"},{"id":"zzd02p","src":"/audio/junk-collecting/zzd02p.mp3"},{"id":"2vctxc","src":"/audio/junk-collecting/2vctxc.mp3"},{"id":"v18noy","src":"/audio/junk-collecting/v18noy.mp3"},{"id":"tpjmgn","src":"/audio/junk-collecting/tpjmgn.mp3"},{"id":"kckx2s","src":"/audio/junk-collecting/kckx2s.mp3"},{"id":"s4b3gy","src":"/audio/junk-collecting/s4b3gy.mp3"},{"id":"ipue8j","src":"/audio/junk-collecting/ipue8j.mp3"}]</script></div>
+</div>
+</body>
+</html>

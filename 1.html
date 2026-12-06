@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Second-Hand Second Act</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+<meta name="availabooks-clip-base" content="audio/">
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Why Picking? A Hobby for the Second Act</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="pyfhu7" data-audio-id="pyfhu7">Chapter 1: Why Picking? A Hobby for the Second Act</h1><p data-block-id="hrz66y" data-audio-id="hrz66y">Somewhere near you this weekend, someone will set a box on a folding table and write "$1 each" on a scrap of cardboard. Most of what's in that box really is worth a dollar, or less. But every so often, tucked between the chipped mugs and the paperback mysteries, there's something that a collector three states away would happily pay fifty or a hundred dollars for. The person selling it doesn't know that. With a little practice, you will.</p>
+<p data-block-id="3rl0gk" data-audio-id="3rl0gk">That's the heart of this book. It's about learning to spot those overlooked things, buying them for a fair price, and passing them along to the people who want them most. It's a hobby that gets you out of the house, keeps your mind busy, introduces you to interesting people and, if you do it well, pays for itself and then some.</p>
+<p data-block-id="o167nu" data-audio-id="o167nu">This first chapter explains what picking is, why retirement is such a good time to try it, and what you can realistically expect. By the end, you should have a good sense of whether this is for you, and a map of how the rest of the book will help you get started.</p>
+<div class="learning" data-block-id="uguakk" data-audio-id="uguakk">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Explain what "picking" is and how it differs from collecting and from running a full-time antiques business.</li>
+<li>Describe why retirement is a good time to start, and which life experience transfers.</li>
+<li>Decide whether to treat picking as a hobby that pays for itself or as a source of side income.</li>
+<li>Set realistic expectations about money, time, and physical effort.</li>
+</ol>
+</div>
+</div>
+<div class="note" data-block-id="iuzxqk" data-audio-id="iuzxqk">
+<p><strong>Image placeholder (AI-generated).</strong> Paste this prompt into Gemini:</p>
+<blockquote>
+<p>A cheerful retired couple in their late 60s browsing a sunny Saturday-morning yard sale in a tree-lined American suburb, the woman holding up a vintage teapot and smiling, the man looking at a box of old tools. Warm natural morning light, realistic photographic style, relaxed and inviting mood, everyday clothing, no visible text, logos, or brand names.</p>
+</blockquote>
+</div>
+<h2 data-number="1.1" id="what-picking-is-and-isnt" data-block-id="374thj" data-audio-id="374thj"><span class="header-section-number">1.1</span> What picking is (and isn't)</h2>
+<p data-block-id="ahnfxp" data-audio-id="ahnfxp">"Picking" is the old trade name for what this book teaches: finding items that are priced below what they're really worth, buying them, and reselling them to someone who values them more. The people who do it are called pickers. For generations, pickers have driven back roads, knocked on farmhouse doors, and worked the early hours of flea markets, then sold what they found to antique dealers and collectors. Television made the word familiar, but the basic idea is much older and much simpler than any TV show.</p>
+<p data-block-id="2jll8h" data-audio-id="2jll8h">The key phrase is <em>priced below what it's worth</em>. Value isn't fixed. The same object can be worth very different amounts depending on who's looking at it and where. A family clearing out a parent's house wants the garage empty by Sunday, so a box of old hand tools is worth a few dollars to them. A woodworker who restores antique planes might pay many times that for a single tool in the box. A picker's job is to stand between those two people, recognize the gap, and close it. The seller gets cash and an emptier garage, the buyer gets the thing they've been hunting for, and the picker earns something for the knowledge and legwork that connected them.</p>
+<p data-block-id="rwarvb" data-audio-id="rwarvb">It helps to be clear about what picking <em>isn't</em>:</p>
+<ul>
+<li data-block-id="28hf7n" data-audio-id="28hf7n"><strong>It isn't collecting.</strong> A collector buys things to keep. A picker buys things to pass along. Many pickers also collect, and that's fine, but the two goals pull in different directions. When you're picking, the question is always "Who would want this, and what would they pay?", not "Do I love this?"</li>
+<li data-block-id="1kmzqt" data-audio-id="1kmzqt"><strong>It isn't hoarding.</strong> A picker's house should have things moving <em>through</em> it, not piling up in it. We'll come back to this in <a href="15.html#keeping-it-fun-and-sustainable" class="book-link">Chapter 15. Keeping It Fun and Sustainable</a>, because it's a real risk worth planning for from the start.</li>
+<li data-block-id="flq4nm" data-audio-id="flq4nm"><strong>It isn't running an antiques business</strong>, at least not at first. A full-time dealer pays rent on a shop, keeps regular hours, manages inventory, and depends on the income. You don't have to do any of that. You can pick on the days you feel like it, buy only what excites you, and stop whenever you want.</li>
+</ul>
+<p data-block-id="0ehlde" data-audio-id="0ehlde">Throughout this book, picking follows the same simple loop:</p>
+<ol type="1">
+<li data-block-id="824ld0" data-audio-id="824ld0"><strong>Find:</strong> go where people sell things without knowing their true value.</li>
+<li data-block-id="43l5w1" data-audio-id="43l5w1"><strong>Check:</strong> quickly decide whether an item might be worth more than its price.</li>
+<li data-block-id="89gbcm" data-audio-id="89gbcm"><strong>Buy:</strong> pay a fair price, within a budget you've set.</li>
+<li data-block-id="9ux8e0" data-audio-id="9ux8e0"><strong>Research:</strong> at home, confirm what you have and what it's really worth.</li>
+<li data-block-id="zv5ufu" data-audio-id="zv5ufu"><strong>Sell:</strong> match the item with the buyer who will pay the most.</li>
+<li data-block-id="iv0czm" data-audio-id="iv0czm"><strong>Learn:</strong> notice what worked, what didn't, and get a little sharper each time.</li>
+</ol>
+<p data-block-id="9ovoqy" data-audio-id="9ovoqy">Every chapter that follows makes one or more of those steps easier.</p>
+<div class="note" data-block-id="fri1g3" data-audio-id="fri1g3">
+<p><strong>An illustrative example.</strong> <em>This is a composite example, not a real person.</em> Imagine a retiree named Carol stopping at a church thrift shop on a Tuesday morning. On a shelf of mismatched vases, she notices one with a soft matte green glaze and a stamped mark on the bottom. It's priced at $2. She doesn't recognize the mark, but it looks deliberate, the kind of thing a pottery company would put on its work. A quick search on her phone shows that the maker was a well-known American art pottery, and that vases like hers have recently <em>sold</em> (not just been listed) for between $70 and $100. She buys it, takes a few careful photos at home, and lists it online. Ten days later, a collector of that maker's work buys it for $85. After fees and shipping, Carol clears around $60, and she learns the name of a pottery she'll now notice everywhere.</p>
+</div>
+<p data-block-id="15t6mi" data-audio-id="15t6mi">Not every outing ends like Carol's. Many end with nothing at all. But examples like this one happen to ordinary people every week, and the skills behind them can be learned.</p>
+<h2 data-number="1.2" id="why-retirement-is-a-great-time-to-start" data-block-id="vz1z8o" data-audio-id="vz1z8o"><span class="header-section-number">1.2</span> Why retirement is a great time to start</h2>
+<p data-block-id="mw0acl" data-audio-id="mw0acl">People pick at every age, but retirees have some real advantages, and it's worth naming them, because they're easy to overlook.</p>
+<p data-block-id="3243s6" data-audio-id="3243s6"><strong>You have time when others don't.</strong> Most garage sales open on Friday and Saturday mornings, when working people are busy or worn out. Estate sales often start on a weekday. Thrift stores put out fresh stock throughout the week. If you can show up at nine on a Thursday, you'll often find the shelves fuller and the aisles emptier than they'll be all weekend. Time is also what research takes. Looking up an unfamiliar mark, reading about a maker, or comparing a dozen sold listings isn't hard, but it does take an unhurried hour, and you have those.</p>
+<p data-block-id="7a7hdb" data-audio-id="7a7hdb"><strong>You already know more than you think.</strong> If you've lived sixty or seventy years, you've handled an enormous variety of everyday objects. You remember what kitchens looked like in the 1960s, which toys were in the Christmas catalog, what your father kept on his workbench, and which brands were considered good quality and which weren't. A younger shopper may not recognize a mid-century coffee percolator or a 1970s board game. You might know it instantly, and remember roughly when it was made. That memory is genuinely valuable, and picking is one of the few hobbies that puts it to work.</p>
+<p data-block-id="fyucw6" data-audio-id="fyucw6"><strong>Your working life may help too.</strong> A retired nurse knows medical antiques when she sees them. A former machinist knows which tools were built to last. A retired teacher may have a sharp eye for old books, maps, and school memorabilia. A former office manager has the organizing habits that make record-keeping easy. Whatever you did, it probably gave you a head start in some corner of this hobby.</p>
+<p data-block-id="5708if" data-audio-id="5708if"><strong>It gets you out and among people.</strong> Picking is social in a quiet, low-pressure way. You'll chat with sellers in their driveways, swap stories with other regulars at the auction, and get to know the dealers at your local antique mall. Many pickers find that the conversations end up being as rewarding as the finds. For anyone who misses the daily contact that came with work, that matters.</p>
+<p data-block-id="yelvzd" data-audio-id="yelvzd"><strong>It keeps your mind busy.</strong> Every unfamiliar object is a small puzzle: What is it? Who made it? When? Is it real? Who would want it? Solving those puzzles means reading, comparing, and remembering, the kind of active learning that keeps the mind engaged. You'll never run out of new things to learn, because there's always another category, another maker, another era.</p>
+<p data-block-id="0rwnl4" data-audio-id="0rwnl4">[Author story? How the author got started, or a first memorable find.]</p>
+<h2 data-number="1.3" id="hobby-side-income-or-somewhere-in-between" data-block-id="zsv059" data-audio-id="zsv059"><span class="header-section-number">1.3</span> Hobby, side income, or somewhere in between</h2>
+<p data-block-id="jispus" data-audio-id="jispus">Before you buy your first item, it's worth thinking about what you want picking to be. There's no wrong answer, but your answer will shape how much you spend, how much time you put in, and how you keep track of things.</p>
+<p data-block-id="1fm3cb" data-audio-id="1fm3cb">Most people fall somewhere along these three paths:</p>
+<ul>
+<li data-block-id="bkg1dm" data-audio-id="bkg1dm"><strong>The self-funding hobby.</strong> You pick because you enjoy it. The goal is for the hobby to pay for itself: the money from what you sell covers what you buy, plus gas and a coffee along the way. You don't need to make a profit, and you can follow your curiosity wherever it leads. This is a great place for almost everyone to start.</li>
+<li data-block-id="cigv0d" data-audio-id="cigv0d"><strong>Steady side income.</strong> You want picking to add something reliable to your monthly budget. That means treating it a bit more seriously: regular outings, a consistent routine for listing and shipping, and paying closer attention to which items earn the most for the time they take. It's more work, but for many retirees, an extra few hundred dollars a month makes a real difference.</li>
+<li data-block-id="bsbp0w" data-audio-id="bsbp0w"><strong>The treasure hunter.</strong> You pick occasionally and mostly for the thrill, always hoping for the rare, important find. Treasure hunters often go deep into one area of knowledge so they can recognize something special when it appears. That's a valid approach, as long as you go in knowing that big finds are, by definition, rare.</li>
+</ul>
+<p data-block-id="d92uyj" data-audio-id="d92uyj">If you're not sure which path is yours, ask yourself a few questions:</p>
+<ul>
+<li data-block-id="0ejnxp" data-audio-id="0ejnxp">How many hours a week would I <em>enjoy</em> spending on this, not just tolerate?</li>
+<li data-block-id="zi38aw" data-audio-id="zi38aw">Do I want the money, or do I mainly want the activity?</li>
+<li data-block-id="aetzye" data-audio-id="aetzye">How much am I comfortable spending while I learn, knowing that some of it won't come back?</li>
+<li data-block-id="ec2ojc" data-audio-id="ec2ojc">Do I enjoy the selling side (photos, listings, shipping, talking with buyers), or would I rather keep that to a minimum?</li>
+</ul>
+<p data-block-id="th6mc8" data-audio-id="th6mc8">Your answers can change over time. Many people start with a hobby that pays for itself, discover they love it, and gradually move toward side income. Others try side income, find it too much like a job, and happily scale back.</p>
+<p data-block-id="xl321c" data-audio-id="xl321c">One practical note: how you approach picking can affect how your earnings are treated for taxes. A hobby and a business are generally treated differently, and the rules vary and change over time. You don't need to sort that out today, but it's a good reason to keep simple records from your very first purchase. We'll cover the basics in plain language in <a href="14.html#money,-taxes,-and-the-rules" class="book-link">Chapter 14. Money, Taxes, and the Rules</a>.</p>
+<h2 data-number="1.4" id="realistic-expectations" data-block-id="69b99y" data-audio-id="69b99y"><span class="header-section-number">1.4</span> Realistic expectations</h2>
+<p data-block-id="0p6pep" data-audio-id="0p6pep">It's easy to get excited about picking, especially after hearing stories of a painting bought for a few dollars that turned out to be worth a fortune. Those stories are fun, and occasionally true. But they get told precisely because they're so unusual. Going in with clear eyes will help you enjoy the hobby for the long run instead of feeling disappointed after a few weeks.</p>
+<p data-block-id="wssmxb" data-audio-id="wssmxb"><strong>Most finds are modest.</strong> The everyday reality of picking is lots of small wins: a $3 item that sells for $25, a $10 item that sells for $40. Those add up, and they're satisfying, but they're not life-changing. The occasional item that brings several hundred dollars is a wonderful bonus. Plan around the small wins, and let the big ones be a surprise.</p>
+<p data-block-id="iqx1j4" data-audio-id="iqx1j4"><strong>Some days you'll find nothing.</strong> You'll drive to a sale that sounded promising and find only baby clothes and exercise equipment. That's normal, and it happens to experienced pickers too. Think of those outings as part of the price of the good days, and enjoy the drive, the coffee, and the conversation.</p>
+<p data-block-id="i4jmzw" data-audio-id="i4jmzw"><strong>Time is a real cost.</strong> The minutes in the store are only part of it. There's driving, researching, cleaning, photographing, listing, answering questions, packing, and trips to the post office. When you start, it's worth noticing how long each step takes, so you can tell which items are worth the effort. An item that earns $15 profit but takes two hours to sell and ship may not be a bargain after all.</p>
+<p data-block-id="is4jof" data-audio-id="is4jof"><strong>It's physical.</strong> Picking involves standing, walking, bending, lifting, and carrying, sometimes in heat or cold. None of it has to be strenuous, and you can shape the hobby around your body. Some people focus on small, light items like jewelry, books, or postcards. Others stick to indoor venues, go out for shorter stretches, or bring a friend to help carry. Chapter 2 has practical tips for picking safely and comfortably.</p>
+<p data-block-id="1cuz8u" data-audio-id="1cuz8u"><strong>Expect a learning curve, and some mistakes.</strong> In your first months, you'll buy a few things that turn out to be worth less than you paid, or that sit unsold for a long time. Every experienced picker has a shelf of those. Keep your early purchases small, treat the misses as tuition, and write down what you learned from each one. Your judgment will improve faster than you expect.</p>
+<p data-block-id="klvjgh" data-audio-id="klvjgh"><strong>The money tends to follow the knowledge.</strong> The pickers who do best aren't the luckiest. They're the ones who keep learning, keep good records, and get a little better each month. That's encouraging, because learning is entirely within your control.</p>
+<h2 data-number="1.5" id="where-ai-fits-in" data-block-id="6fkj4c" data-audio-id="6fkj4c"><span class="header-section-number">1.5</span> Where AI fits in</h2>
+<p data-block-id="uctlpu" data-audio-id="uctlpu">You may have heard about artificial intelligence (AI) tools, and some of them are genuinely useful for picking. Throughout this book, most chapters end with a short section on how AI can help with that chapter's tasks. Here's a quick preview.</p>
+<ul>
+<li data-block-id="71lrn0" data-audio-id="71lrn0"><strong>Identifying things from a photo.</strong> Apps such as Google Lens let you point your phone's camera at an object and search for similar images. If you've found an odd gadget and have no idea what it is, a quick photo search often gives you a name to start with.</li>
+<li data-block-id="983vtm" data-audio-id="983vtm"><strong>Asking questions in plain English.</strong> AI chat tools such as ChatGPT, Gemini, and Claude let you type a question the way you'd ask a knowledgeable friend: "What does this mark on the bottom of a dish mean?" or "What should I search for to find prices on this kind of lamp?" They're especially good at explaining unfamiliar terms and suggesting where to look next.</li>
+<li data-block-id="a2ssad" data-audio-id="a2ssad"><strong>Help with the selling side.</strong> Later in the book, you'll see how AI tools can help draft listing descriptions and organize your records, which takes some of the tedium out of the work.</li>
+</ul>
+<p data-block-id="gh5t84" data-audio-id="gh5t84">There's one important caution, and you'll see it repeated throughout the book because it matters so much: <strong>AI tools can be confidently wrong.</strong> They sometimes misidentify objects, mix up makers, or make up details that sound convincing but aren't true. Their guesses about price are especially unreliable. So treat what an AI tool tells you as a lead, not an answer. Before you trust any price, check it against real <em>sold</em> listings, which show what buyers actually paid. Chapter 3 shows you how to do that quickly on your phone.</p>
+<p data-block-id="ywan3j" data-audio-id="ywan3j">Used that way, as a helpful assistant whose work you double-check, AI can make you faster and more confident, particularly while you're still learning.</p>
+<h2 data-number="1.6" id="how-this-book-is-organized" data-block-id="v21yh8" data-audio-id="v21yh8"><span class="header-section-number">1.6</span> How this book is organized</h2>
+<p data-block-id="9sfxz1" data-audio-id="9sfxz1">The book follows the picking loop and is divided into five parts.</p>
+<ul>
+<li data-block-id="4t29hn" data-audio-id="4t29hn"><strong>Part 1, Getting started (Chapters 1–2).</strong> This chapter, and then a practical look at your budget, a simple toolkit, good record-keeping habits, and staying safe.</li>
+<li data-block-id="5djsrs" data-audio-id="5djsrs"><strong>Part 2, Knowing what's valuable (Chapters 3–4).</strong> The core skill of the whole book: a quick check you can do in the aisle to decide whether something is worth a closer look, and then deeper research at home to confirm what you have, judge its condition, and avoid fakes.</li>
+<li data-block-id="h22vnn" data-audio-id="h22vnn"><strong>Part 3, Where to find it (Chapters 5–10).</strong> One chapter for each major kind of hunting ground: thrift stores, garage and yard sales, estate sales, antique stores and flea markets, auctions, and online classifieds and free finds. Each chapter explains how the venue works and how to get the most from it.</li>
+<li data-block-id="8fbfcp" data-audio-id="8fbfcp"><strong>Part 4, Selling it (Chapters 11–12).</strong> How to sell online, from photos to shipping, and how to find specialized buyers such as dealers, collectors, and specialty auction houses who will pay the most for the right item.</li>
+<li data-block-id="j80chm" data-audio-id="j80chm"><strong>Part 5, Making it yours (Chapters 13–15).</strong> Choosing an area to specialize in, handling the money and the rules, and keeping picking enjoyable and sustainable for years to come.</li>
+</ul>
+<p data-block-id="i871n2" data-audio-id="i871n2">You can read the book straight through, and if you're brand new, that's the best way, because the early chapters build skills you'll use everywhere. But the venue chapters in Part 3 also stand on their own. If there's an estate sale in your neighborhood this weekend, feel free to jump ahead to <a href="7.html#estate-sales" class="book-link">Chapter 7. Estate Sales</a> and come back.</p>
+<p data-block-id="hel2m6" data-audio-id="hel2m6">Wherever you start, the most important step is the first one: getting out the door and taking a look. In the next chapter, we'll make sure you're ready for that first outing, with a budget you're comfortable with and a few simple tools in your pocket.</p>
+<script type="application/json" id="audio-manifest">[{"id":"pyfhu7","src":"/audio/junk-collecting/pyfhu7.mp3"},{"id":"hrz66y","src":"/audio/junk-collecting/hrz66y.mp3"},{"id":"3rl0gk","src":"/audio/junk-collecting/3rl0gk.mp3"},{"id":"o167nu","src":"/audio/junk-collecting/o167nu.mp3"},{"id":"uguakk","src":"/audio/junk-collecting/uguakk.mp3"},{"id":"iuzxqk","src":"/audio/junk-collecting/iuzxqk.mp3"},{"id":"374thj","src":"/audio/junk-collecting/374thj.mp3"},{"id":"ahnfxp","src":"/audio/junk-collecting/ahnfxp.mp3"},{"id":"2jll8h","src":"/audio/junk-collecting/2jll8h.mp3"},{"id":"rwarvb","src":"/audio/junk-collecting/rwarvb.mp3"},{"id":"28hf7n","src":"/audio/junk-collecting/28hf7n.mp3"},{"id":"1kmzqt","src":"/audio/junk-collecting/1kmzqt.mp3"},{"id":"flq4nm","src":"/audio/junk-collecting/flq4nm.mp3"},{"id":"0ehlde","src":"/audio/junk-collecting/0ehlde.mp3"},{"id":"824ld0","src":"/audio/junk-collecting/824ld0.mp3"},{"id":"43l5w1","src":"/audio/junk-collecting/43l5w1.mp3"},{"id":"89gbcm","src":"/audio/junk-collecting/89gbcm.mp3"},{"id":"9ux8e0","src":"/audio/junk-collecting/9ux8e0.mp3"},{"id":"zv5ufu","src":"/audio/junk-collecting/zv5ufu.mp3"},{"id":"iv0czm","src":"/audio/junk-collecting/iv0czm.mp3"},{"id":"9ovoqy","src":"/audio/junk-collecting/9ovoqy.mp3"},{"id":"fri1g3","src":"/audio/junk-collecting/fri1g3.mp3"},{"id":"15t6mi","src":"/audio/junk-collecting/15t6mi.mp3"},{"id":"vz1z8o","src":"/audio/junk-collecting/vz1z8o.mp3"},{"id":"mw0acl","src":"/audio/junk-collecting/mw0acl.mp3"},{"id":"3243s6","src":"/audio/junk-collecting/3243s6.mp3"},{"id":"7a7hdb","src":"/audio/junk-collecting/7a7hdb.mp3"},{"id":"fyucw6","src":"/audio/junk-collecting/fyucw6.mp3"},{"id":"5708if","src":"/audio/junk-collecting/5708if.mp3"},{"id":"yelvzd","src":"/audio/junk-collecting/yelvzd.mp3"},{"id":"0rwnl4","src":"/audio/junk-collecting/0rwnl4.mp3"},{"id":"zsv059","src":"/audio/junk-collecting/zsv059.mp3"},{"id":"jispus","src":"/audio/junk-collecting/jispus.mp3"},{"id":"1fm3cb","src":"/audio/junk-collecting/1fm3cb.mp3"},{"id":"bkg1dm","src":"/audio/junk-collecting/bkg1dm.mp3"},{"id":"cigv0d","src":"/audio/junk-collecting/cigv0d.mp3"},{"id":"bsbp0w","src":"/audio/junk-collecting/bsbp0w.mp3"},{"id":"d92uyj","src":"/audio/junk-collecting/d92uyj.mp3"},{"id":"0ejnxp","src":"/audio/junk-collecting/0ejnxp.mp3"},{"id":"zi38aw","src":"/audio/junk-collecting/zi38aw.mp3"},{"id":"aetzye","src":"/audio/junk-collecting/aetzye.mp3"},{"id":"ec2ojc","src":"/audio/junk-collecting/ec2ojc.mp3"},{"id":"th6mc8","src":"/audio/junk-collecting/th6mc8.mp3"},{"id":"xl321c","src":"/audio/junk-collecting/xl321c.mp3"},{"id":"69b99y","src":"/audio/junk-collecting/69b99y.mp3"},{"id":"0p6pep","src":"/audio/junk-collecting/0p6pep.mp3"},{"id":"wssmxb","src":"/audio/junk-collecting/wssmxb.mp3"},{"id":"iqx1j4","src":"/audio/junk-collecting/iqx1j4.mp3"},{"id":"i4jmzw","src":"/audio/junk-collecting/i4jmzw.mp3"},{"id":"is4jof","src":"/audio/junk-collecting/is4jof.mp3"},{"id":"1cuz8u","src":"/audio/junk-collecting/1cuz8u.mp3"},{"id":"klvjgh","src":"/audio/junk-collecting/klvjgh.mp3"},{"id":"6fkj4c","src":"/audio/junk-collecting/6fkj4c.mp3"},{"id":"uctlpu","src":"/audio/junk-collecting/uctlpu.mp3"},{"id":"71lrn0","src":"/audio/junk-collecting/71lrn0.mp3"},{"id":"983vtm","src":"/audio/junk-collecting/983vtm.mp3"},{"id":"a2ssad","src":"/audio/junk-collecting/a2ssad.mp3"},{"id":"gh5t84","src":"/audio/junk-collecting/gh5t84.mp3"},{"id":"ywan3j","src":"/audio/junk-collecting/ywan3j.mp3"},{"id":"v21yh8","src":"/audio/junk-collecting/v21yh8.mp3"},{"id":"9sfxz1","src":"/audio/junk-collecting/9sfxz1.mp3"},{"id":"4t29hn","src":"/audio/junk-collecting/4t29hn.mp3"},{"id":"5djsrs","src":"/audio/junk-collecting/5djsrs.mp3"},{"id":"h22vnn","src":"/audio/junk-collecting/h22vnn.mp3"},{"id":"8fbfcp","src":"/audio/junk-collecting/8fbfcp.mp3"},{"id":"j80chm","src":"/audio/junk-collecting/j80chm.mp3"},{"id":"i871n2","src":"/audio/junk-collecting/i871n2.mp3"},{"id":"hel2m6","src":"/audio/junk-collecting/hel2m6.mp3"}]</script></div>
+</div>
+</body>
+</html>

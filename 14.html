@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Second-Hand Second Act</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+<meta name="availabooks-clip-base" content="audio/">
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Money, Taxes, and the Rules</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="959qbq" data-audio-id="959qbq">Chapter 14: Money, Taxes, and the Rules</h1><p data-block-id="l7ohsf" data-audio-id="l7ohsf">Nobody takes up picking because they love bookkeeping. You came for the hunt, the history, and the thrill of a good find. But a little attention to the money side goes a long way. It tells you whether your hobby is really paying for itself, keeps you on the right side of the tax rules, and protects you from selling something you shouldn't.</p>
+<p data-block-id="boltrf" data-audio-id="boltrf">This chapter covers the business side of picking in plain language, for readers anywhere in the United States. We'll look at simple ways to track your money, the general difference between a hobby and a business, why payment platforms send tax forms, how sales tax works, which items you shouldn't sell, and how to deal honestly with the people you buy from and sell to.</p>
+<div class="learning" data-block-id="i5dxhg" data-audio-id="i5dxhg">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Track costs, sales, and profit simply and accurately.</li>
+<li>Describe in general terms how hobby and business income are treated for federal taxes, and when to get professional advice.</li>
+<li>Explain why payment platforms may send tax forms, and what that does and doesn't mean.</li>
+<li>Recognize that sales tax and resale certificate rules vary by state.</li>
+<li>Identify items that are restricted or illegal to sell, and act ethically as a buyer and seller.</li>
+</ol>
+</div>
+</div>
+<div class="caution" data-block-id="n3zo8z" data-audio-id="n3zo8z">
+<p>This chapter gives general information only, not tax or legal advice. Tax rules, reporting thresholds, and platform policies change over time, and state and local rules differ. For decisions about your own situation, check current official guidance or talk with a tax professional.</p>
+</div>
+<h2 data-number="14.1" id="tracking-your-money" data-block-id="c4ykpw" data-audio-id="c4ykpw"><span class="header-section-number">14.1</span> Tracking your money</h2>
+<p data-block-id="e07o4n" data-audio-id="e07o4n">If you've been keeping the simple records suggested in Chapter 2, you're already most of the way there. Good records answer three questions: What did I pay? What did I sell it for? What did it cost me to sell it?</p>
+<p data-block-id="0b77hz" data-audio-id="0b77hz"><strong>Cost basis.</strong> This is a tax term for what you paid for an item, including any buyer's premium or sales tax at the time of purchase. If you buy a box lot for $20 and it contains four items you plan to sell, you can split that $20 among them in a reasonable way, such as $5 each, or more for the items you expect to bring the most.</p>
+<p data-block-id="c5fm6e" data-audio-id="c5fm6e"><strong>Selling expenses.</strong> These are the costs of turning an item into money: platform and payment fees, shipping and packing supplies, and so on.</p>
+<p data-block-id="hlyblx" data-audio-id="hlyblx"><strong>Other costs.</strong> Mileage driving to sales, booth rent, supplies like a loupe or a scale, and reference books all count too. Mileage in particular adds up fast. Jot down the miles for each picking trip.</p>
+<p data-block-id="6xb6cg" data-audio-id="6xb6cg"><strong>Profit.</strong> Put it together and you get a simple formula: <em>sale price minus cost basis minus selling expenses equals profit on that item</em>. Subtract your other costs from your total, and you can see whether the hobby is really paying for itself.</p>
+<p data-block-id="8apyp7" data-audio-id="8apyp7">You don't need fancy software. A simple spreadsheet with one row per item works well, with columns for date bought, where, description, cost, date sold, sale price, fees, shipping, and profit. Some pickers prefer a basic bookkeeping app. Either way, the key is consistency: record purchases the same day, and record sales when they happen.</p>
+<p data-block-id="6enpbf" data-audio-id="6enpbf"><strong>Save your receipts.</strong> Many garage sales and flea markets don't give receipts, so make your own. A quick note in your phone with the date, place, and price is far better than nothing. Platforms like eBay keep records of your sales and fees, and you can usually download them.</p>
+<div class="note" data-block-id="3q470x" data-audio-id="3q470x">
+<p><strong>An illustrative example.</strong> <em>This is a composite example, not a real person.</em> Imagine Linda, who keeps her records in a simple spreadsheet. In one month she sells eight items for a total of $410. Her records show she paid $62 for those items, spent $58 on fees and $71 on shipping, and drove about 120 miles to sales. Without the spreadsheet, she'd have guessed she made "around $400." In fact, after costs, her real profit was closer to $200, before mileage. That's still a good month, but knowing the real number helps her decide which items are worth her time.</p>
+</div>
+<h2 data-number="14.2" id="hobby-or-business-the-general-tax-picture" data-block-id="s3wy23" data-audio-id="s3wy23"><span class="header-section-number">14.2</span> Hobby or business: the general tax picture</h2>
+<p data-block-id="atjorp" data-audio-id="atjorp">Here's the most important idea in this chapter: <strong>for federal taxes, money you make from picking is generally income, whether you think of it as a hobby or a business.</strong> The question is <em>how</em> it's treated, and that depends largely on whether the IRS would consider your activity a hobby or a business.</p>
+<p data-block-id="snxzsc" data-audio-id="snxzsc">In general terms:</p>
+<ul>
+<li data-block-id="15jl4d" data-audio-id="15jl4d"><strong>A business</strong> is an activity you carry on mainly to make a profit, in a businesslike way. Signs include keeping good records, putting in regular time and effort, changing your methods to improve profits, and depending on the income. Business income and expenses are generally reported on their own tax schedule, business expenses can generally be deducted, and self-employment tax may apply to net earnings.</li>
+<li data-block-id="fdhvmn" data-audio-id="fdhvmn"><strong>A hobby</strong> is an activity you do mainly for enjoyment, without a real profit motive. Hobby income still generally has to be reported, but the rules for deducting hobby expenses are much more limited than for a business, and they have changed in recent years.</li>
+</ul>
+<p data-block-id="xcjb67" data-audio-id="xcjb67">The IRS looks at a number of factors to decide which category an activity falls into, and many pickers fall somewhere in the gray area between the two. That's one reason this chapter can't tell you which category you're in.</p>
+<p data-block-id="n2cphb" data-audio-id="n2cphb"><strong>Selling your own household items is different.</strong> If you clean out your own closets and sell old things for less than you originally paid, you generally haven't made a taxable profit. Items you <em>buy in order to resell</em> are a different matter, because there you're aiming for a gain.</p>
+<p data-block-id="u4kw87" data-audio-id="u4kw87"><strong>The rules change.</strong> Tax law, including the rules for hobbies, deductions, and reporting, has shifted several times in recent years and may shift again. Before tax season, check current IRS guidance (the IRS website has plain-language pages on hobby versus business activity) or ask a tax professional.</p>
+<p data-block-id="inoa6p" data-audio-id="inoa6p"><strong>Watch for effects on benefits.</strong> If you receive Social Security and haven't reached full retirement age, earnings from self-employment can affect your benefits. Picking income may also matter for other programs that depend on income. If this applies to you, check with the Social Security Administration or a qualified advisor before your picking grows into a significant source of income.</p>
+<p data-block-id="v90fnb" data-audio-id="v90fnb"><strong>When to get professional help.</strong> A tax professional is especially worth consulting if your sales are growing, if you're not sure whether you're a hobby or a business, if you've had a large sale, or if you receive benefits that depend on your income. An hour of professional advice can save you money and worry.</p>
+<h2 data-number="14.3" id="payment-platforms-and-tax-forms" data-block-id="pdcj02" data-audio-id="pdcj02"><span class="header-section-number">14.3</span> Payment platforms and tax forms</h2>
+<p data-block-id="889i8y" data-audio-id="889i8y">Many pickers are surprised the first time they receive a tax form from eBay, PayPal, Etsy, or a payment app. It's worth understanding what these forms are, so they don't cause alarm.</p>
+<p data-block-id="4sjqhr" data-audio-id="4sjqhr">Payment platforms and online marketplaces are required to report certain payments to the IRS, and they send a copy to you, usually on <strong>Form 1099-K</strong>. The reporting thresholds, meaning how much you have to sell before a form is issued, have changed several times in recent years, so check the current rules rather than relying on what a friend heard.</p>
+<p data-block-id="8vlyr9" data-audio-id="8vlyr9">What matters most is this:</p>
+<ul>
+<li data-block-id="21zokd" data-audio-id="21zokd"><strong>A 1099-K reports gross payments, not profit.</strong> It shows the total amount of money that passed through the platform, before fees, shipping, and the cost of the items you sold.</li>
+<li data-block-id="1xv9so" data-audio-id="1xv9so"><strong>Receiving one doesn't automatically mean you owe tax on the full amount.</strong> Your cost basis and selling expenses matter. This is exactly why your records are so valuable: they show what you actually paid and spent.</li>
+<li data-block-id="ogowez" data-audio-id="ogowez"><strong>Not receiving one doesn't mean the income isn't taxable.</strong> Whether you get a form or not, taxable income is generally supposed to be reported.</li>
+</ul>
+<p data-block-id="y95s7h" data-audio-id="y95s7h">If you get a 1099-K, keep it with your records and give it to whoever prepares your taxes. If it includes payments that weren't sales income, such as money a friend sent you to split a dinner bill, make a note of that too.</p>
+<h2 data-number="14.4" id="sales-tax-and-resale-certificates" data-block-id="iayvy6" data-audio-id="iayvy6"><span class="header-section-number">14.4</span> Sales tax and resale certificates</h2>
+<p data-block-id="2ltt55" data-audio-id="2ltt55">Sales tax is set by states and often by cities and counties, so the rules vary considerably from place to place. A few general points apply widely.</p>
+<p data-block-id="wo2o6j" data-audio-id="wo2o6j"><strong>Online marketplaces usually collect sales tax for you.</strong> Most states with a sales tax have "marketplace facilitator" laws that require large platforms such as eBay and Etsy to collect and pay sales tax on sales made through them. For most pickers selling on these platforms, that means you don't have to handle sales tax on those sales yourself. Still, confirm how it works for your state and platform.</p>
+<p data-block-id="09tujz" data-audio-id="09tujz"><strong>Selling in person can be different.</strong> If you sell at flea markets, antique shows, or from a booth in an antique mall, you may be responsible for collecting and paying sales tax yourself, and you may need a <strong>seller's permit</strong> (sometimes called a sales tax permit or license) from your state. Some antique malls handle sales tax for their dealers. Others don't. Ask the venue, and check your state's revenue department website.</p>
+<p data-block-id="bfwxbw" data-audio-id="bfwxbw"><strong>Resale certificates.</strong> Once you have a seller's permit, many states let you buy items <em>for resale</em> without paying sales tax, by giving the seller a resale certificate. This mostly comes up with dealers, wholesalers, and some auctions. Thrift stores and garage sales generally won't be set up for it. The rules for who can use a resale certificate, and how, vary by state.</p>
+<p data-block-id="plsnnj" data-audio-id="plsnnj"><strong>Local licenses.</strong> Some cities and counties require a business license for regular sellers, or a permit to hold frequent garage sales. Again, this varies widely. If picking becomes a regular business for you, a quick call to your city or county office is worth it.</p>
+<h2 data-number="14.5" id="items-you-shouldnt-sell" data-block-id="zumbya" data-audio-id="zumbya"><span class="header-section-number">14.5</span> Items you shouldn't sell</h2>
+<p data-block-id="9ca8iz" data-audio-id="9ca8iz">Some items are illegal to sell, or legal to sell only under strict conditions. Laws differ between federal, state, and local levels, and they change, so treat this as a list of warning signs rather than a complete legal guide. When in doubt, don't buy it for resale until you've checked.</p>
+<p data-block-id="8yvv3q" data-audio-id="8yvv3q"><strong>Ivory and certain wildlife products.</strong> Federal law sharply restricts buying and selling elephant ivory, with only narrow exceptions, and several states ban most ivory sales outright. Rules also restrict items made from many other protected species, such as certain sea turtle shell (sometimes sold as "tortoiseshell"), rhinoceros horn, some whale products, and the feathers and parts of most native wild birds. Old items are not automatically exempt.</p>
+<p data-block-id="x8wk0j" data-audio-id="x8wk0j"><strong>Native American cultural items.</strong> Federal law makes it illegal to traffic in Native American human remains, and in burial, sacred, and certain other cultural items obtained in violation of the law, as well as artifacts taken from federal or tribal lands. Federal law also makes it illegal to falsely market items as made by Native Americans. If you come across items that may be from graves or ceremonial use, don't sell them. Consider contacting a museum or the appropriate tribe for guidance.</p>
+<p data-block-id="q6haah" data-audio-id="q6haah"><strong>Recalled products.</strong> Selling products that have been officially recalled is generally illegal, and this applies to resellers, not just manufacturers. Be especially careful with children's products such as cribs, car seats, high chairs, and toys, which may have been recalled or may not meet current safety standards, and with older children's items that may contain lead paint. The Consumer Product Safety Commission's website lets you search for recalls.</p>
+<p data-block-id="bi8a83" data-audio-id="bi8a83"><strong>Firearms and ammunition.</strong> Federal, state, and local laws govern firearm sales, and most online marketplaces ban them entirely. If you find firearms at an estate sale or in a storage unit, don't treat them like any other item. Contact a licensed firearms dealer or local law enforcement for guidance.</p>
+<p data-block-id="2dx5ta" data-audio-id="2dx5ta"><strong>Alcohol.</strong> Selling alcohol usually requires a license. Sealed vintage bottles of liquor or wine can't simply be listed like other collectibles. Empty vintage bottles are generally fine.</p>
+<p data-block-id="ecjja4" data-audio-id="ecjja4"><strong>Prescription drugs and medical items.</strong> Never sell prescription medications, including those found in old medicine cabinets or apothecary bottles. Antique medicine bottles are popular collectibles, but empty them safely first. Some medical devices are also restricted.</p>
+<p data-block-id="87nvsr" data-audio-id="87nvsr"><strong>Counterfeits.</strong> Selling fake designer goods, such as handbags, watches, and jewelry, is illegal, even if you bought them in good faith. If something is "too good to be true," it may be a fake.</p>
+<p data-block-id="gwgx2r" data-audio-id="gwgx2r"><strong>Platform rules.</strong> Every selling platform has its own list of prohibited and restricted items, which can be stricter than the law. eBay, Etsy, Facebook Marketplace, and others publish their policies online. Read them before listing anything unusual, because breaking them can get your listing removed or your account suspended.</p>
+<h2 data-number="14.6" id="buying-and-selling-ethically" data-block-id="bw5cqn" data-audio-id="bw5cqn"><span class="header-section-number">14.6</span> Buying and selling ethically</h2>
+<p data-block-id="lqlq6c" data-audio-id="lqlq6c">Picking depends on trust. The garage sale host, the estate sale company, the auction house, and the buyer across the country all need to feel they've been treated fairly. Your reputation is one of your most valuable tools, and it's built one honest transaction at a time.</p>
+<p data-block-id="lgabo0" data-audio-id="lgabo0"><strong>Describe things honestly.</strong> When selling, disclose flaws, repairs, and reproductions clearly. If you're not sure about something, such as the maker or the age, say so. Buyers forgive honest uncertainty far more readily than an overconfident claim that turns out to be wrong.</p>
+<p data-block-id="nfwqo7" data-audio-id="nfwqo7"><strong>Deal fairly with private sellers.</strong> Haggling is a normal part of garage sales and flea markets, and paying a low price for something the seller has priced low isn't wrong. They chose the price, and you're taking on the risk and work of reselling it. But many pickers draw a line at actively misleading a seller, like telling someone an item is "junk" when you know it's valuable.</p>
+<p data-block-id="otb7ii" data-audio-id="otb7ii"><strong>When to speak up.</strong> Sometimes you'll come across an item that's worth far more than the seller realizes, perhaps hundreds or thousands of dollars more. Many pickers feel that in those cases, especially with an elderly seller or a grieving family, the right thing is to say, "I think this may be worth more than you're asking. You might want to have it looked at." It doesn't happen often, and it's a personal choice. But pickers who do it tend to earn goodwill that pays off for years.</p>
+<p data-block-id="3sn2h0" data-audio-id="3sn2h0"><strong>Handle family items with care.</strong> Estate sales and storage units often contain personal papers, photographs, letters, and military records. Treat them with respect. Consider returning personal documents and family photos to the family when you can, and shred anything with personal information, such as Social Security numbers or bank statements, rather than throwing it away or selling it.</p>
+<h2 data-number="14.7" id="where-ai-comes-in" data-block-id="yu07ki" data-audio-id="yu07ki"><span class="header-section-number">14.7</span> Where AI comes in</h2>
+<p data-block-id="c1jl6f" data-audio-id="c1jl6f">AI tools can help with the paperwork side of picking, as long as you remember their limits.</p>
+<ul>
+<li data-block-id="icys2z" data-audio-id="icys2z"><strong>Set up your tracking spreadsheet.</strong> Ask an AI chat tool such as ChatGPT, Gemini, or Claude to help you design a simple spreadsheet for tracking purchases, sales, fees, and mileage, including formulas to calculate profit automatically.</li>
+<li data-block-id="0cdmo0" data-audio-id="0cdmo0"><strong>Explain terms in plain language.</strong> If you run into an unfamiliar term, such as "cost basis," "marketplace facilitator," or "resale certificate," an AI tool can give you a quick, plain-English explanation.</li>
+<li data-block-id="ve7gbk" data-audio-id="ve7gbk"><strong>Prepare questions for a professional.</strong> Before meeting a tax advisor, ask an AI tool to help you list questions to bring, so you make the most of the appointment.</li>
+<li data-block-id="vgz81z" data-audio-id="vgz81z"><strong>Check for possible restrictions.</strong> If you're unsure whether an item might be restricted, an AI tool can suggest what to look into. Then confirm with official sources and the platform's own policies.</li>
+</ul>
+<p data-block-id="1hy1lf" data-audio-id="1hy1lf">But be very clear about this: <strong>AI tools are not tax advisors or lawyers.</strong> They can give outdated, incomplete, or simply wrong information about tax rules and laws, which change often and vary by state. Never make a tax or legal decision based only on what an AI tool tells you. Confirm with official sources such as the IRS, your state's revenue department, or the platform's own policies, or with a qualified professional.</p>
+<p data-block-id="nkfp8x" data-audio-id="nkfp8x">With the money and the rules taken care of, you're ready for the last piece of the puzzle: making sure picking stays something you enjoy. That's the subject of the final chapter.</p>
+<script type="application/json" id="audio-manifest">[{"id":"959qbq","src":"/audio/junk-collecting/959qbq.mp3"},{"id":"l7ohsf","src":"/audio/junk-collecting/l7ohsf.mp3"},{"id":"boltrf","src":"/audio/junk-collecting/boltrf.mp3"},{"id":"i5dxhg","src":"/audio/junk-collecting/i5dxhg.mp3"},{"id":"n3zo8z","src":"/audio/junk-collecting/n3zo8z.mp3"},{"id":"c4ykpw","src":"/audio/junk-collecting/c4ykpw.mp3"},{"id":"e07o4n","src":"/audio/junk-collecting/e07o4n.mp3"},{"id":"0b77hz","src":"/audio/junk-collecting/0b77hz.mp3"},{"id":"c5fm6e","src":"/audio/junk-collecting/c5fm6e.mp3"},{"id":"hlyblx","src":"/audio/junk-collecting/hlyblx.mp3"},{"id":"6xb6cg","src":"/audio/junk-collecting/6xb6cg.mp3"},{"id":"8apyp7","src":"/audio/junk-collecting/8apyp7.mp3"},{"id":"6enpbf","src":"/audio/junk-collecting/6enpbf.mp3"},{"id":"3q470x","src":"/audio/junk-collecting/3q470x.mp3"},{"id":"s3wy23","src":"/audio/junk-collecting/s3wy23.mp3"},{"id":"atjorp","src":"/audio/junk-collecting/atjorp.mp3"},{"id":"snxzsc","src":"/audio/junk-collecting/snxzsc.mp3"},{"id":"15jl4d","src":"/audio/junk-collecting/15jl4d.mp3"},{"id":"fdhvmn","src":"/audio/junk-collecting/fdhvmn.mp3"},{"id":"xcjb67","src":"/audio/junk-collecting/xcjb67.mp3"},{"id":"n2cphb","src":"/audio/junk-collecting/n2cphb.mp3"},{"id":"u4kw87","src":"/audio/junk-collecting/u4kw87.mp3"},{"id":"inoa6p","src":"/audio/junk-collecting/inoa6p.mp3"},{"id":"v90fnb","src":"/audio/junk-collecting/v90fnb.mp3"},{"id":"pdcj02","src":"/audio/junk-collecting/pdcj02.mp3"},{"id":"889i8y","src":"/audio/junk-collecting/889i8y.mp3"},{"id":"4sjqhr","src":"/audio/junk-collecting/4sjqhr.mp3"},{"id":"8vlyr9","src":"/audio/junk-collecting/8vlyr9.mp3"},{"id":"21zokd","src":"/audio/junk-collecting/21zokd.mp3"},{"id":"1xv9so","src":"/audio/junk-collecting/1xv9so.mp3"},{"id":"ogowez","src":"/audio/junk-collecting/ogowez.mp3"},{"id":"y95s7h","src":"/audio/junk-collecting/y95s7h.mp3"},{"id":"iayvy6","src":"/audio/junk-collecting/iayvy6.mp3"},{"id":"2ltt55","src":"/audio/junk-collecting/2ltt55.mp3"},{"id":"wo2o6j","src":"/audio/junk-collecting/wo2o6j.mp3"},{"id":"09tujz","src":"/audio/junk-collecting/09tujz.mp3"},{"id":"bfwxbw","src":"/audio/junk-collecting/bfwxbw.mp3"},{"id":"plsnnj","src":"/audio/junk-collecting/plsnnj.mp3"},{"id":"zumbya","src":"/audio/junk-collecting/zumbya.mp3"},{"id":"9ca8iz","src":"/audio/junk-collecting/9ca8iz.mp3"},{"id":"8yvv3q","src":"/audio/junk-collecting/8yvv3q.mp3"},{"id":"x8wk0j","src":"/audio/junk-collecting/x8wk0j.mp3"},{"id":"q6haah","src":"/audio/junk-collecting/q6haah.mp3"},{"id":"bi8a83","src":"/audio/junk-collecting/bi8a83.mp3"},{"id":"2dx5ta","src":"/audio/junk-collecting/2dx5ta.mp3"},{"id":"ecjja4","src":"/audio/junk-collecting/ecjja4.mp3"},{"id":"87nvsr","src":"/audio/junk-collecting/87nvsr.mp3"},{"id":"gwgx2r","src":"/audio/junk-collecting/gwgx2r.mp3"},{"id":"bw5cqn","src":"/audio/junk-collecting/bw5cqn.mp3"},{"id":"lqlq6c","src":"/audio/junk-collecting/lqlq6c.mp3"},{"id":"lgabo0","src":"/audio/junk-collecting/lgabo0.mp3"},{"id":"nfwqo7","src":"/audio/junk-collecting/nfwqo7.mp3"},{"id":"otb7ii","src":"/audio/junk-collecting/otb7ii.mp3"},{"id":"3sn2h0","src":"/audio/junk-collecting/3sn2h0.mp3"},{"id":"yu07ki","src":"/audio/junk-collecting/yu07ki.mp3"},{"id":"c1jl6f","src":"/audio/junk-collecting/c1jl6f.mp3"},{"id":"icys2z","src":"/audio/junk-collecting/icys2z.mp3"},{"id":"0cdmo0","src":"/audio/junk-collecting/0cdmo0.mp3"},{"id":"ve7gbk","src":"/audio/junk-collecting/ve7gbk.mp3"},{"id":"vgz81z","src":"/audio/junk-collecting/vgz81z.mp3"},{"id":"1hy1lf","src":"/audio/junk-collecting/1hy1lf.mp3"},{"id":"nkfp8x","src":"/audio/junk-collecting/nkfp8x.mp3"}]</script></div>
+</div>
+</body>
+</html>

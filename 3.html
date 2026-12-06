@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Second-Hand Second Act</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+<meta name="availabooks-clip-base" content="audio/">
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Does This Have Value? A Quick Research Method</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="e0s9wm" data-audio-id="e0s9wm">Chapter 3: Does This Have Value? A Quick Research Method</h1><p data-block-id="80gily" data-audio-id="80gily">Picture yourself standing in a thrift store aisle, holding a heavy little ceramic pitcher. It's priced at $4. It might be worth $4. It might be worth $40. Is it worth buying? You don't have an expert at your elbow, and you don't want to spend twenty minutes deciding. What you need is a quick, reliable way to sort the ordinary from the possibly special.</p>
+<p data-block-id="pq6mor" data-audio-id="pq6mor">That's what this chapter gives you. It's the core skill of the whole book: a simple check you can run on any unfamiliar item in a minute or two, ending with a look at what similar items have actually sold for, right there on your phone. You won't always get a definite answer. But you'll get a good enough answer to decide whether to buy, walk away, or take a closer look. And the more you do it, the faster and sharper you'll get.</p>
+<div class="learning" data-block-id="ifcjop" data-audio-id="ifcjop">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Apply a five-step in-the-aisle check to any unfamiliar item.</li>
+<li>Find and read maker's marks, labels, signatures, and patent or model numbers.</li>
+<li>Use materials, construction, and age clues to estimate how old and well made something is.</li>
+<li>Look up sold (not asking) prices on a phone before deciding to buy.</li>
+<li>Use photo-identification and AI tools as a starting point, and verify what they say.</li>
+</ol>
+</div>
+</div>
+<div class="note" data-block-id="ngfxbt" data-audio-id="ngfxbt">
+<p><strong>Author photo needed.</strong> A close-up of a real maker's mark on the underside of a piece of pottery or china, sharp enough to read, ideally next to a loupe for scale. AI-generated marks would be misleading for identification.</p>
+</div>
+<h2 data-number="3.1" id="the-one-minute-check" data-block-id="e12okp" data-audio-id="e12okp"><span class="header-section-number">3.1</span> The one-minute check</h2>
+<p data-block-id="jpbcqm" data-audio-id="jpbcqm">Experienced pickers often seem to have a sixth sense, reaching past a dozen ordinary objects to pick up the one that matters. It isn't magic. They're running a quick mental checklist, so often that it's become automatic. You can learn the same checklist. Here it is in five steps:</p>
+<ol type="1">
+<li data-block-id="8ijzwu" data-audio-id="8ijzwu"><strong>Look.</strong> Before you touch anything, take in the whole item. Does it look well made? Does the design, color, or style suggest a particular era? Does anything about it catch your eye as unusual?</li>
+<li data-block-id="6p6yjw" data-audio-id="6p6yjw"><strong>Flip.</strong> Turn it over, open it up, look inside and underneath. This is where makers put their names, and where the most useful clues hide.</li>
+<li data-block-id="dfpc1f" data-audio-id="dfpc1f"><strong>Feel.</strong> Pick it up. How heavy is it? Is it solid wood or particleboard, real metal or plastic painted to look like metal? Does the glass ring or thud? Your hands can tell you a lot about quality.</li>
+<li data-block-id="nhmztf" data-audio-id="nhmztf"><strong>Judge condition.</strong> Look for chips, cracks, stains, missing pieces, and repairs. Condition can make the difference between an item worth a lot and one worth very little.</li>
+<li data-block-id="7klyxx" data-audio-id="7klyxx"><strong>Look it up.</strong> If the first four steps make you curious, take out your phone and find out what similar items have actually <em>sold</em> for.</li>
+</ol>
+<p data-block-id="ajfc60" data-audio-id="ajfc60">The steps don't take long. For most items, you'll know after "look" and "flip" that it's not worth pursuing, and you'll put it back and move on. That's the point. The check is a filter, letting you spend your time and attention on the small number of items that deserve it.</p>
+<p data-block-id="6tmvrm" data-audio-id="6tmvrm">The single most important habit is step two. <strong>Turn everything over.</strong> Beginners often glance at the front of an object and walk on. Experienced pickers flip every plate, open every jewelry box, and look at the back of every picture frame. Much of what makes an item valuable is invisible until you look underneath.</p>
+<h2 data-number="3.2" id="marks-labels-and-signatures" data-block-id="i38ntm" data-audio-id="i38ntm"><span class="header-section-number">3.2</span> Marks, labels, and signatures</h2>
+<p data-block-id="2a4tcz" data-audio-id="2a4tcz">Most manufacturers and many craftspeople have marked their work in some way, with a name, a logo, a number, or a symbol. Those marks are your best clue to what an item is and who made it.</p>
+<p data-block-id="v1txkb" data-audio-id="v1txkb"><strong>Where to look:</strong></p>
+<ul>
+<li data-block-id="yrurg7" data-audio-id="yrurg7"><strong>Pottery, china, and glass:</strong> on the bottom. Look for stamps, painted marks, impressed (pressed-in) marks, paper labels, or etched signatures. Some glass marks are very faint, so tilt the piece under good light or use your flashlight.</li>
+<li data-block-id="8mh1we" data-audio-id="8mh1we"><strong>Silver and other metals:</strong> on the back or underside, often in small stamped letters. Use your loupe.</li>
+<li data-block-id="8srvdk" data-audio-id="8srvdk"><strong>Jewelry:</strong> on clasps, the backs of brooches, and the inside of rings and bracelets.</li>
+<li data-block-id="9qkx6r" data-audio-id="9qkx6r"><strong>Furniture:</strong> inside drawers, on the back panel, and underneath. Look for paper labels, stamped names, and stenciled numbers.</li>
+<li data-block-id="4681b5" data-audio-id="4681b5"><strong>Tools:</strong> on handles, blades, and metal bodies.</li>
+<li data-block-id="txmtid" data-audio-id="txmtid"><strong>Pictures and prints:</strong> in the lower corners of the image, and on the back of the frame, where there may be gallery labels, framer's stickers, or handwritten notes.</li>
+<li data-block-id="9w81hc" data-audio-id="9w81hc"><strong>Records, books, and paper items:</strong> on labels, title pages, and copyright pages.</li>
+<li data-block-id="xugg61" data-audio-id="xugg61"><strong>Clothing and textiles:</strong> on labels sewn into collars and seams.</li>
+</ul>
+<p data-block-id="d1k8jg" data-audio-id="d1k8jg"><strong>What kinds of marks you'll find:</strong></p>
+<ul>
+<li data-block-id="opmohe" data-audio-id="opmohe"><strong>Maker's marks:</strong> the name or logo of the company or artist. These are the most valuable clue of all, because once you know the maker, you can research everything else.</li>
+<li data-block-id="h4aili" data-audio-id="h4aili"><strong>Hallmarks and purity marks:</strong> on silver and gold, letters or numbers that indicate the metal's content. In American silver, you'll often see the word "Sterling" or the number "925." Other countries use different systems, and reference guides can help you decode them.</li>
+<li data-block-id="aml4zj" data-audio-id="aml4zj"><strong>Patent dates and numbers:</strong> phrases like "Pat. Pending" or "Patented" followed by a date or number. A patent date tells you roughly the earliest the item could have been made, though some products carried the same patent date for many years after.</li>
+<li data-block-id="puksgc" data-audio-id="puksgc"><strong>Model and pattern numbers:</strong> common on tools, appliances, pottery, and glass. A model number can help you find an exact match when you search.</li>
+<li data-block-id="bf0nnp" data-audio-id="bf0nnp"><strong>Country of origin:</strong> "Made in USA," "Made in England," "Japan," and so on. These can also help with dating, as you'll see below.</li>
+<li data-block-id="m6yr7k" data-audio-id="m6yr7k"><strong>Signatures:</strong> on artwork, handmade pottery, and studio glass. A signature can mean a lot or very little, depending on whose it is.</li>
+</ul>
+<p data-block-id="f0omi5" data-audio-id="f0omi5">When you find a mark you don't recognize, photograph it clearly before you do anything else. A good photo lets you research it on your phone right away, or later at home.</p>
+<p data-block-id="5dy6ao" data-audio-id="5dy6ao">What if there's no mark at all? That doesn't mean an item is worthless. Many fine pieces were never marked, paper labels fall off over time, and some makers only marked some of their work. But an unmarked item is harder to identify and harder to sell, so you'll need to rely more heavily on the other clues: style, materials, construction, and quality.</p>
+<h2 data-number="3.3" id="materials-and-construction" data-block-id="dppm7u" data-audio-id="dppm7u"><span class="header-section-number">3.3</span> Materials and construction</h2>
+<p data-block-id="pqltwn" data-audio-id="pqltwn">Your hands and a few simple tools can tell you a great deal about how something was made, and quality usually tracks with value.</p>
+<p data-block-id="t086wh" data-audio-id="t086wh">A few quick tests:</p>
+<ul>
+<li data-block-id="2vvlyk" data-audio-id="2vvlyk"><strong>The magnet test.</strong> As Chapter 2 explained, gold, silver, brass, and copper are not magnetic, but steel and iron are. A "brass" lamp or a "silver" tray that grabs your magnet is plated over steel.</li>
+<li data-block-id="nntv94" data-audio-id="nntv94"><strong>Weight.</strong> Solid materials tend to be heavier than they look. Sterling silver feels heavier than silver plate. Good-quality old cast iron, pottery, and glass often have a satisfying heft. Very light "wood" may be veneer or composite board.</li>
+<li data-block-id="shc9vw" data-audio-id="shc9vw"><strong>The ring test.</strong> Gently tap the rim of a glass with your fingernail. Fine crystal often gives a clear, lingering ring; ordinary glass makes a duller sound. A crack can also dull the ring of glass, china, or pottery, so this little test checks condition too.</li>
+<li data-block-id="whufta" data-audio-id="whufta"><strong>Real wood versus composite.</strong> Look at the edges and the back. Solid wood shows grain that continues around corners. Particleboard and fiberboard look like compressed crumbs or have a uniform, papery surface under a thin veneer.</li>
+</ul>
+<p data-block-id="i83dga" data-audio-id="i83dga">Construction offers more clues:</p>
+<ul>
+<li data-block-id="33bojb" data-audio-id="33bojb"><strong>Joints in furniture and boxes.</strong> Dovetail joints (interlocking, fan-shaped fingers where two pieces of wood meet) signal careful construction. Hand-cut dovetails tend to be slightly uneven and few in number; machine-cut ones are perfectly regular. Staples and glue alone usually indicate cheaper, more recent work.</li>
+<li data-block-id="sg1s3a" data-audio-id="sg1s3a"><strong>Stitching.</strong> Hand-sewn seams are slightly irregular; machine stitching is perfectly even.</li>
+<li data-block-id="i18zzx" data-audio-id="i18zzx"><strong>Screws and nails.</strong> Older furniture tends to use slotted screws, and very old pieces may have handmade nails or screws with slightly irregular threads. Phillips-head screws (with a cross-shaped slot) became common later in the twentieth century. A piece claimed to be very old that is held together with modern screws has either been repaired or isn't as old as claimed.</li>
+<li data-block-id="wh6kkv" data-audio-id="wh6kkv"><strong>Mold seams.</strong> Many glass and plastic items show faint lines where the pieces of a mold met. That's normal for pressed glass and molded items, but it can help you tell a molded reproduction from a hand-blown or hand-carved original.</li>
+</ul>
+<p data-block-id="s4x2lr" data-audio-id="s4x2lr">You don't need to memorize all of this today. Just start noticing. Over time, you'll develop a feel for what quality looks and feels like.</p>
+<h2 data-number="3.4" id="age-clues" data-block-id="ngvftd" data-audio-id="ngvftd"><span class="header-section-number">3.4</span> Age clues</h2>
+<p data-block-id="k2zvyv" data-audio-id="k2zvyv">Older isn't automatically more valuable. Plenty of 1970s items sell for more than things from the 1870s. But knowing roughly how old something is helps you research it and spot pieces that aren't what they claim to be.</p>
+<p data-block-id="eayjvu" data-audio-id="eayjvu"><strong>Honest wear versus faked aging.</strong> Real age leaves wear in logical places: the bottoms of feet, the edges of handles, the areas people touch. Wear on a chair is heaviest on the arms and the front edge of the seat. Wear on a pot is on the base where it sat on shelves. Fakers often add "aging" evenly all over, or in places that wouldn't naturally get worn. If the wear doesn't make sense, be suspicious.</p>
+<p data-block-id="1d7syj" data-audio-id="1d7syj"><strong>Clues in the marks and labels themselves:</strong></p>
+<ul>
+<li data-block-id="y0t5cd" data-audio-id="y0t5cd"><strong>Country names.</strong> Items imported into the United States have long been required to show their country of origin, and the exact wording has changed over the years. For example, Japanese pieces marked "Occupied Japan" were generally made during the American occupation after World War II, roughly 1945 to 1952, and some collectors seek them out specifically. Reference guides can tell you more about how marks from particular countries changed over time.</li>
+<li data-block-id="jq4rjv" data-audio-id="jq4rjv"><strong>ZIP codes.</strong> The United States introduced ZIP codes in 1963. A label or box that includes a ZIP code in the address was printed in 1963 or later.</li>
+<li data-block-id="uhz6ar" data-audio-id="uhz6ar"><strong>Telephone numbers.</strong> Older advertising and labels sometimes show short phone numbers or exchange names, which can hint at an earlier date.</li>
+<li data-block-id="vjzznd" data-audio-id="vjzznd"><strong>Barcodes.</strong> Product barcodes started appearing on packaging in the mid-1970s. A box with a barcode isn't older than that.</li>
+<li data-block-id="zae8g6" data-audio-id="zae8g6"><strong>Copyright dates.</strong> On toys, games, books, and printed items, a copyright date gives you the earliest possible year, though items were often produced for years after the date shown.</li>
+</ul>
+<p data-block-id="r2nqss" data-audio-id="r2nqss">These clues give you a range, not an exact year, and that's usually plenty for researching and pricing.</p>
+<h2 data-number="3.5" id="condition-at-a-glance" data-block-id="ovgg43" data-audio-id="ovgg43"><span class="header-section-number">3.5</span> Condition at a glance</h2>
+<p data-block-id="82nr8h" data-audio-id="82nr8h">Condition is often the biggest single factor in value after identity. Two identical items can sell for wildly different prices because one is perfect and the other is chipped.</p>
+<p data-block-id="dk9umy" data-audio-id="dk9umy">As part of your quick check, look for:</p>
+<ul>
+<li data-block-id="wia7mh" data-audio-id="wia7mh"><strong>Chips and cracks,</strong> especially on the rims, spouts, handles, and bases of pottery, china, and glass. Run a fingertip gently around the rim; your finger will often find a chip your eyes missed.</li>
+<li data-block-id="q0ovok" data-audio-id="q0ovok"><strong>Crazing,</strong> the fine network of cracks in the glaze of some pottery and china. Light crazing is common on older pieces and sometimes acceptable, but heavy crazing or staining in the crazing lowers value.</li>
+<li data-block-id="0y1wcl" data-audio-id="0y1wcl"><strong>Missing parts,</strong> like lids, stoppers, knobs, game pieces, instructions, or original boxes. For many collectibles, a missing part or box cuts the value dramatically.</li>
+<li data-block-id="eupuet" data-audio-id="eupuet"><strong>Replaced parts and repairs.</strong> Mismatched hardware, a lid that doesn't quite fit, glue lines, or areas where the color or finish doesn't match.</li>
+<li data-block-id="fjt4uf" data-audio-id="fjt4uf"><strong>Stains, fading, rust, and water damage,</strong> particularly on paper, fabric, and metal.</li>
+</ul>
+<p data-block-id="zg4rrs" data-audio-id="zg4rrs">How much condition matters varies by category. Collectors of toys, coins, comic books, and records can be extremely particular, and small flaws can cut the value in half or more. For rustic tools or primitive furniture, some honest wear is expected and even welcome. You'll learn the standards for your favorite categories as you go. Chapter 4 explains condition grading in more detail.</p>
+<h2 data-number="3.6" id="looking-up-sold-prices-on-your-phone" data-block-id="rwvrk9" data-audio-id="rwvrk9"><span class="header-section-number">3.6</span> Looking up sold prices on your phone</h2>
+<p data-block-id="dv7i96" data-audio-id="dv7i96">This is the step that turns guesses into decisions. And it comes with the single most important lesson in this chapter: <strong>asking prices mislead; sold prices tell the truth.</strong></p>
+<p data-block-id="6m5eow" data-audio-id="6m5eow">Anyone can list anything at any price. If you search an online marketplace for a vase like yours, you might see listings at $300. That doesn't mean the vase is worth $300. It means someone <em>hopes</em> to get $300. Those listings may sit unsold for years. What matters is what buyers have actually paid. That's what sold prices show you.</p>
+<p data-block-id="0z4kjd" data-audio-id="0z4kjd"><strong>How to find sold prices:</strong></p>
+<ul>
+<li data-block-id="8zfdfk" data-audio-id="8zfdfk"><strong>eBay sold listings.</strong> eBay is the largest source of sold-price information for most everyday collectibles. Search for your item in the eBay app or website, then use the filter options to show only "Sold items" (the exact menu wording may change over time). Sold prices typically appear in green. You can see what similar items actually sold for, when, and in what condition.</li>
+<li data-block-id="91sr0y" data-audio-id="91sr0y"><strong>WorthPoint.</strong> This subscription service collects past sales from eBay and many auction houses, going back many years. It's especially useful for less common items that don't sell often. Some libraries offer access, so it's worth asking.</li>
+<li data-block-id="nhqu10" data-audio-id="nhqu10"><strong>Auction archives.</strong> Sites such as LiveAuctioneers and Invaluable show results from past auction-house sales, which is helpful for higher-end antiques, art, and furniture.</li>
+</ul>
+<div class="note" data-block-id="g88dkn" data-audio-id="g88dkn">
+<p><strong>Author screenshot needed.</strong> An eBay search results page filtered to "Sold items," showing several sold prices for one common collectible, with the filter setting visible. Capture it on a phone so it matches what readers will see in the aisle.</p>
+</div>
+<p data-block-id="3ch3v6" data-audio-id="3ch3v6"><strong>Match carefully.</strong> A good comparison is the <em>same</em> item, not a similar one. Check the maker, model or pattern, size, color, and condition. A vase by a famous pottery may sell for $200 in one glaze and $30 in another. A tool from one maker may be prized, while a nearly identical one from another maker sells for a few dollars. Look at several sold examples, not just one, and pay attention to the condition of each. A pristine example that sold for a high price doesn't tell you much about your chipped one.</p>
+<p data-block-id="a703x2" data-audio-id="a703x2"><strong>Decide with a margin.</strong> Once you have a rough sense of the typical sold price, ask yourself one question: <strong>is the likely sale price several times what I'd pay, after selling fees and shipping?</strong> Selling online involves platform fees, payment fees, and shipping costs, and those can eat a surprising share of a modest sale. Many pickers use a simple rule of thumb, aiming for items that are likely to sell for at least three to five times their cost, so there's room for fees, the occasional mistake, and a reasonable profit for your time. If you'd pay $4 and similar items sell for $40, that's an easy yes. If you'd pay $15 and similar items sell for $20, it's probably a pass, unless you simply love it.</p>
+<p data-block-id="rpnoy8" data-audio-id="rpnoy8">You won't always find an exact match. When you don't, you're making a judgment call. Early on, when in doubt and the price is low, it's often worth buying to learn. When in doubt and the price is high, walk away.</p>
+<h2 data-number="3.7" id="using-photo-identification-and-ai-tools" data-block-id="m4s1zd" data-audio-id="m4s1zd"><span class="header-section-number">3.7</span> Using photo identification and AI tools</h2>
+<p data-block-id="3tuos4" data-audio-id="3tuos4">Sometimes you won't even know what an item <em>is</em>, let alone what to search for. That's where photo identification and AI tools can help.</p>
+<p data-block-id="drpisv" data-audio-id="drpisv"><strong>Photo search.</strong> Tools like Google Lens let you point your phone's camera at an object, or at a photo you've just taken, and search the web for similar images. It's remarkably good at recognizing common objects and well-known designs, and it often gives you the name or category you need to start a proper search. Try photographing the item from the side, and then photographing the mark on its own. Sometimes the mark gets you further than the whole object.</p>
+<p data-block-id="tpmmpl" data-audio-id="tpmmpl"><strong>AI chat tools.</strong> ChatGPT, Gemini, and Claude can be useful research partners. You can describe what you're holding, or upload a photo, and ask questions like:</p>
+<ul>
+<li data-block-id="0eflir" data-audio-id="0eflir">"What does this mark on the bottom of a ceramic bowl mean?"</li>
+<li data-block-id="lg83qi" data-audio-id="lg83qi">"What is this tool used for?"</li>
+<li data-block-id="hp4v02" data-audio-id="hp4v02">"What words should I search for to find sold prices on this kind of lamp?"</li>
+</ul>
+<p data-block-id="e3ekea" data-audio-id="e3ekea">They're especially good at explaining unfamiliar terms and suggesting what to search next.</p>
+<p data-block-id="xnp528" data-audio-id="xnp528"><strong>But be careful.</strong> AI tools can be wrong, and they rarely sound unsure when they are. They may misidentify an object, confuse one maker with another, or invent details like dates and history that sound convincing but aren't true. Their price estimates are especially unreliable, because they're not looking at today's actual sales. So use AI to get a <em>lead</em>, a name, a maker, a search term, and then confirm it with real sold listings and reliable sources.</p>
+<div class="note" data-block-id="6uchkg" data-audio-id="6uchkg">
+<p><strong>An illustrative example.</strong> <em>This is a composite example, not a real person.</em> Imagine a picker named Dorothy at a flea market, holding a cast-iron mechanical bank shaped like a little building. She snaps a photo and asks an AI tool what it is. The tool confidently tells her it's an antique bank from the late 1800s, possibly worth hundreds of dollars. Excited, Dorothy checks sold listings before handing over her money. She finds that originals of that design have indeed sold for high prices, but she also finds many sold listings for nearly identical <em>reproductions</em> selling for $15 to $25. Looking more closely, she notices the bank's paint is too bright, the casting is rough, and the screws are modern. She puts it back. The AI tool gave her a useful starting point, the name of the design, but the sold listings and her own careful look saved her from an expensive mistake.</p>
+</div>
+<p data-block-id="yo9jnh" data-audio-id="yo9jnh">That's the right relationship with AI: a helpful assistant that points you in a direction, while your own eyes, hands, and research make the final call.</p>
+<p data-block-id="yixs06" data-audio-id="yixs06">Once you've practiced the one-minute check a few dozen times, you'll find yourself doing it without thinking. But the quick check is only the first step. In Chapter 4, you'll take your finds home and learn how to research them more deeply, grade their condition properly, decide whether to clean or repair them, and protect yourself from fakes.</p>
+<script type="application/json" id="audio-manifest">[{"id":"e0s9wm","src":"/audio/junk-collecting/e0s9wm.mp3"},{"id":"80gily","src":"/audio/junk-collecting/80gily.mp3"},{"id":"pq6mor","src":"/audio/junk-collecting/pq6mor.mp3"},{"id":"ifcjop","src":"/audio/junk-collecting/ifcjop.mp3"},{"id":"ngfxbt","src":"/audio/junk-collecting/ngfxbt.mp3"},{"id":"e12okp","src":"/audio/junk-collecting/e12okp.mp3"},{"id":"jpbcqm","src":"/audio/junk-collecting/jpbcqm.mp3"},{"id":"8ijzwu","src":"/audio/junk-collecting/8ijzwu.mp3"},{"id":"6p6yjw","src":"/audio/junk-collecting/6p6yjw.mp3"},{"id":"dfpc1f","src":"/audio/junk-collecting/dfpc1f.mp3"},{"id":"nhmztf","src":"/audio/junk-collecting/nhmztf.mp3"},{"id":"7klyxx","src":"/audio/junk-collecting/7klyxx.mp3"},{"id":"ajfc60","src":"/audio/junk-collecting/ajfc60.mp3"},{"id":"6tmvrm","src":"/audio/junk-collecting/6tmvrm.mp3"},{"id":"i38ntm","src":"/audio/junk-collecting/i38ntm.mp3"},{"id":"2a4tcz","src":"/audio/junk-collecting/2a4tcz.mp3"},{"id":"v1txkb","src":"/audio/junk-collecting/v1txkb.mp3"},{"id":"yrurg7","src":"/audio/junk-collecting/yrurg7.mp3"},{"id":"8mh1we","src":"/audio/junk-collecting/8mh1we.mp3"},{"id":"8srvdk","src":"/audio/junk-collecting/8srvdk.mp3"},{"id":"9qkx6r","src":"/audio/junk-collecting/9qkx6r.mp3"},{"id":"4681b5","src":"/audio/junk-collecting/4681b5.mp3"},{"id":"txmtid","src":"/audio/junk-collecting/txmtid.mp3"},{"id":"9w81hc","src":"/audio/junk-collecting/9w81hc.mp3"},{"id":"xugg61","src":"/audio/junk-collecting/xugg61.mp3"},{"id":"d1k8jg","src":"/audio/junk-collecting/d1k8jg.mp3"},{"id":"opmohe","src":"/audio/junk-collecting/opmohe.mp3"},{"id":"h4aili","src":"/audio/junk-collecting/h4aili.mp3"},{"id":"aml4zj","src":"/audio/junk-collecting/aml4zj.mp3"},{"id":"puksgc","src":"/audio/junk-collecting/puksgc.mp3"},{"id":"bf0nnp","src":"/audio/junk-collecting/bf0nnp.mp3"},{"id":"m6yr7k","src":"/audio/junk-collecting/m6yr7k.mp3"},{"id":"f0omi5","src":"/audio/junk-collecting/f0omi5.mp3"},{"id":"5dy6ao","src":"/audio/junk-collecting/5dy6ao.mp3"},{"id":"dppm7u","src":"/audio/junk-collecting/dppm7u.mp3"},{"id":"pqltwn","src":"/audio/junk-collecting/pqltwn.mp3"},{"id":"t086wh","src":"/audio/junk-collecting/t086wh.mp3"},{"id":"2vvlyk","src":"/audio/junk-collecting/2vvlyk.mp3"},{"id":"nntv94","src":"/audio/junk-collecting/nntv94.mp3"},{"id":"shc9vw","src":"/audio/junk-collecting/shc9vw.mp3"},{"id":"whufta","src":"/audio/junk-collecting/whufta.mp3"},{"id":"i83dga","src":"/audio/junk-collecting/i83dga.mp3"},{"id":"33bojb","src":"/audio/junk-collecting/33bojb.mp3"},{"id":"sg1s3a","src":"/audio/junk-collecting/sg1s3a.mp3"},{"id":"i18zzx","src":"/audio/junk-collecting/i18zzx.mp3"},{"id":"wh6kkv","src":"/audio/junk-collecting/wh6kkv.mp3"},{"id":"s4x2lr","src":"/audio/junk-collecting/s4x2lr.mp3"},{"id":"ngvftd","src":"/audio/junk-collecting/ngvftd.mp3"},{"id":"k2zvyv","src":"/audio/junk-collecting/k2zvyv.mp3"},{"id":"eayjvu","src":"/audio/junk-collecting/eayjvu.mp3"},{"id":"1d7syj","src":"/audio/junk-collecting/1d7syj.mp3"},{"id":"y0t5cd","src":"/audio/junk-collecting/y0t5cd.mp3"},{"id":"jq4rjv","src":"/audio/junk-collecting/jq4rjv.mp3"},{"id":"uhz6ar","src":"/audio/junk-collecting/uhz6ar.mp3"},{"id":"vjzznd","src":"/audio/junk-collecting/vjzznd.mp3"},{"id":"zae8g6","src":"/audio/junk-collecting/zae8g6.mp3"},{"id":"r2nqss","src":"/audio/junk-collecting/r2nqss.mp3"},{"id":"ovgg43","src":"/audio/junk-collecting/ovgg43.mp3"},{"id":"82nr8h","src":"/audio/junk-collecting/82nr8h.mp3"},{"id":"dk9umy","src":"/audio/junk-collecting/dk9umy.mp3"},{"id":"wia7mh","src":"/audio/junk-collecting/wia7mh.mp3"},{"id":"q0ovok","src":"/audio/junk-collecting/q0ovok.mp3"},{"id":"0y1wcl","src":"/audio/junk-collecting/0y1wcl.mp3"},{"id":"eupuet","src":"/audio/junk-collecting/eupuet.mp3"},{"id":"fjt4uf","src":"/audio/junk-collecting/fjt4uf.mp3"},{"id":"zg4rrs","src":"/audio/junk-collecting/zg4rrs.mp3"},{"id":"rwvrk9","src":"/audio/junk-collecting/rwvrk9.mp3"},{"id":"dv7i96","src":"/audio/junk-collecting/dv7i96.mp3"},{"id":"6m5eow","src":"/audio/junk-collecting/6m5eow.mp3"},{"id":"0z4kjd","src":"/audio/junk-collecting/0z4kjd.mp3"},{"id":"8zfdfk","src":"/audio/junk-collecting/8zfdfk.mp3"},{"id":"91sr0y","src":"/audio/junk-collecting/91sr0y.mp3"},{"id":"nhqu10","src":"/audio/junk-collecting/nhqu10.mp3"},{"id":"g88dkn","src":"/audio/junk-collecting/g88dkn.mp3"},{"id":"3ch3v6","src":"/audio/junk-collecting/3ch3v6.mp3"},{"id":"a703x2","src":"/audio/junk-collecting/a703x2.mp3"},{"id":"rpnoy8","src":"/audio/junk-collecting/rpnoy8.mp3"},{"id":"m4s1zd","src":"/audio/junk-collecting/m4s1zd.mp3"},{"id":"3tuos4","src":"/audio/junk-collecting/3tuos4.mp3"},{"id":"drpisv","src":"/audio/junk-collecting/drpisv.mp3"},{"id":"tpmmpl","src":"/audio/junk-collecting/tpmmpl.mp3"},{"id":"0eflir","src":"/audio/junk-collecting/0eflir.mp3"},{"id":"lg83qi","src":"/audio/junk-collecting/lg83qi.mp3"},{"id":"hp4v02","src":"/audio/junk-collecting/hp4v02.mp3"},{"id":"e3ekea","src":"/audio/junk-collecting/e3ekea.mp3"},{"id":"xnp528","src":"/audio/junk-collecting/xnp528.mp3"},{"id":"6uchkg","src":"/audio/junk-collecting/6uchkg.mp3"},{"id":"yo9jnh","src":"/audio/junk-collecting/yo9jnh.mp3"},{"id":"yixs06","src":"/audio/junk-collecting/yixs06.mp3"}]</script></div>
+</div>
+</body>
+</html>

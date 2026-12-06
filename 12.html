@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Second-Hand Second Act</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+<meta name="availabooks-clip-base" content="audio/">
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Selling to Specialized Buyers</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="2uodl7" data-audio-id="2uodl7">Chapter 12: Selling to Specialized Buyers</h1><p data-block-id="jet2qk" data-audio-id="jet2qk">Some of the things you find will sell perfectly well on eBay or Facebook Marketplace. But some are worth far more to a particular kind of buyer: a collector who has spent thirty years building a collection of one maker's work, a dealer who sells nothing but antique tools, or an auction house whose bidders come specifically for vintage advertising. Put the right item in front of the right buyer, and the price can multiply.</p>
+<p data-block-id="lh92n6" data-audio-id="lh92n6">This chapter is about finding those buyers. You'll learn why specialists pay more, where to find dealers, collectors, and specialty auction houses, how consignment and booth rental work, and how to decide which route makes sense for a particular item.</p>
+<div class="learning" data-block-id="u5u7pt" data-audio-id="u5u7pt">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Explain why specialized buyers often pay more than general marketplaces.</li>
+<li>Find specialist dealers, collector clubs, and specialty auction houses for an item.</li>
+<li>Compare consignment, auction, and direct sale for a valuable item.</li>
+<li>Decide whether renting an antique-mall booth or selling at shows suits them.</li>
+</ol>
+</div>
+</div>
+<div class="note" data-block-id="lhwtoo" data-audio-id="lhwtoo">
+<p><strong>Image placeholder (AI-generated).</strong> Paste this prompt into Gemini:</p>
+<blockquote>
+<p>A retired woman showing a small box of vintage costume jewelry to a friendly specialist dealer across a glass display counter in a tidy antique shop, the dealer examining a brooch with a loupe. Warm shop lighting, realistic photographic style, respectful and trusting mood, no readable signs, text, logos, or brand names.</p>
+</blockquote>
+</div>
+<h2 data-number="12.1" id="why-the-right-buyer-matters" data-block-id="iunus8" data-audio-id="iunus8"><span class="header-section-number">12.1</span> Why the right buyer matters</h2>
+<p data-block-id="5lzafy" data-audio-id="5lzafy">On a general marketplace, your item competes for the attention of everyday shoppers. Many of them are looking for something useful or attractive at a good price, and they may not recognize what makes your item special. A specialist is different. They know exactly what they're looking at, they know how rare it is, and they may have been searching for it for years.</p>
+<p data-block-id="w8h9wb" data-audio-id="w8h9wb">Specialists pay more for a few reasons:</p>
+<ul>
+<li data-block-id="urcgj7" data-audio-id="urcgj7"><strong>They recognize value others miss.</strong> A general buyer sees an old fishing reel. A collector of that maker sees a scarce model in an uncommon variation.</li>
+<li data-block-id="cmeb48" data-audio-id="cmeb48"><strong>They need it to complete something.</strong> Collectors often want one particular piece to fill a gap, and the last piece is worth more to them than the first.</li>
+<li data-block-id="osvsmd" data-audio-id="osvsmd"><strong>They have their own buyers.</strong> A specialist dealer may already know a customer who wants your item, so they can pay a fair price and still make a profit.</li>
+<li data-block-id="92k5rz" data-audio-id="92k5rz"><strong>They trust the right venues.</strong> Serious collectors often spend their money at specialist auctions, shows, and dealers, where items are expertly described, rather than browsing general listings.</li>
+</ul>
+<div class="note" data-block-id="b0qqz1" data-audio-id="b0qqz1">
+<p><strong>An illustrative example.</strong> <em>This is a composite example, not a real person.</em> Imagine a retiree named Frank who buys a box of old advertising tins at a farm auction for $15. Most are common and sell locally for a few dollars each. But one, a small tin from a regional company that went out of business long ago, gets almost no attention on a local listing at $40. Frank emails a photo to an auction house that holds regular advertising sales. The specialist tells him the tin is scarce in good condition and includes it in their next sale, where two collectors bid it up to $400. After the auction house's commission, Frank receives considerably more than he would have gotten locally, and he's learned the name of a specialist he'll call again.</p>
+</div>
+<p data-block-id="2rsh0t" data-audio-id="2rsh0t">Not every item deserves this extra effort. Most of your finds will sell perfectly well on general marketplaces. The specialist route makes sense for items that are rare, in demand among a particular group of collectors, or likely to be worth more than a hundred dollars or so. Your research from Chapters 3 and 4 will usually tell you which items those are.</p>
+<h2 data-number="12.2" id="specialist-dealers" data-block-id="di3zwj" data-audio-id="di3zwj"><span class="header-section-number">12.2</span> Specialist dealers</h2>
+<p data-block-id="lwkshx" data-audio-id="lwkshx">A specialist dealer focuses on one category or a few related ones: antique tools, vintage jewelry, militaria, early toys, rare books, and so on. They know their field deeply and buy regularly to stock their shops, websites, and show booths.</p>
+<p data-block-id="m15bhv" data-audio-id="m15bhv"><strong>Finding them.</strong> Specialist dealers are easy to find once you start looking:</p>
+<ul>
+<li data-block-id="yvgsen" data-audio-id="yvgsen">at antique shows and large flea markets, where many dealers set up booths for their specialty;</li>
+<li data-block-id="sapd8e" data-audio-id="sapd8e">online, through their own websites, eBay stores, or listings on specialty sites;</li>
+<li data-block-id="q6ipfo" data-audio-id="q6ipfo">in the dealer directories of collector clubs and trade associations;</li>
+<li data-block-id="7i84v5" data-audio-id="7i84v5">through referrals, by asking a dealer in your local antique mall, "Do you know anyone who buys this kind of thing?"</li>
+</ul>
+<p data-block-id="t58npd" data-audio-id="t58npd"><strong>Selling outright.</strong> The simplest way to sell to a dealer is outright: they make an offer, you accept or decline, and you walk away with cash. It's fast and easy, and there's no waiting for a buyer, no shipping, and no returns.</p>
+<p data-block-id="kev58e" data-audio-id="kev58e">The trade-off is that a dealer has to leave room for profit. They'll be paying rent, travel, and show fees, holding inventory that may take months to sell, and taking the risk that it won't. So a dealer's offer will usually be well below what the item might eventually sell for at retail. That's fair, and it's worth remembering when you hear an offer. A good dealer relationship can be valuable for years, because a dealer who knows you bring good things will make your next sale easy.</p>
+<p data-block-id="dnt16i" data-audio-id="dnt16i">Before you approach a dealer, know your item's approximate value from sold listings. You'll recognize a fair offer, and you'll be able to talk knowledgeably, which dealers respect. If you'd like an offer, it's polite to let the dealer name a price first, but be ready with a number of your own if they ask.</p>
+<h2 data-number="12.3" id="collectors-and-their-clubs" data-block-id="vdqeaf" data-audio-id="vdqeaf"><span class="header-section-number">12.3</span> Collectors and their clubs</h2>
+<p data-block-id="5fux27" data-audio-id="5fux27">For almost every kind of collectible, there's a group of people who love it: pottery collectors, toy train enthusiasts, fountain pen fans, Depression glass clubs, and countless others. These collectors gather in clubs, at conventions, in newsletters and magazines, and in online groups and forums. They can be wonderful buyers, and the best ones become friends.</p>
+<p data-block-id="56g3c1" data-audio-id="56g3c1"><strong>Finding collectors.</strong> Search online for the item's category and the word "club," "society," "association," or "collectors." Many clubs have websites, member directories, and annual conventions with buying and selling rooms. Facebook groups and online forums devoted to specific collectibles are also very active, and many allow members to post items for sale.</p>
+<p data-block-id="tmw64r" data-audio-id="tmw64r"><strong>Selling respectfully.</strong> Collector communities often have their own rules and customs. Before you post anything for sale:</p>
+<ul>
+<li data-block-id="zlibg5" data-audio-id="zlibg5">read the group's rules, since some groups don't allow selling at all, or only on certain days;</li>
+<li data-block-id="ddp0b5" data-audio-id="ddp0b5">spend some time reading and learning before you start selling;</li>
+<li data-block-id="810sic" data-audio-id="810sic">describe your items accurately and in the group's own terms;</li>
+<li data-block-id="08zrw8" data-audio-id="08zrw8">be patient with questions, since collectors may ask very specific ones.</li>
+</ul>
+<p data-block-id="5n8axd" data-audio-id="5n8axd"><strong>Keeping a want list.</strong> As you get to know collectors, you'll learn what each one is hunting for. Keep a simple list: the person's name, how to contact them, and what they collect or are trying to find. Then, when you spot one of those things at a sale, you'll already have a buyer waiting. Many pickers find that a handful of reliable collectors account for some of their best and easiest sales. It's also simply a pleasure to call someone and say, "I found that piece you've been looking for."</p>
+<p data-block-id="q6313a" data-audio-id="q6313a">Many collectors are generous with their knowledge. If you approach a group as a curious learner rather than just a seller, you'll often get valuable information about your item, and you may find a buyer in the same conversation.</p>
+<h2 data-number="12.4" id="specialty-and-regional-auction-houses" data-block-id="lrc45w" data-audio-id="lrc45w"><span class="header-section-number">12.4</span> Specialty and regional auction houses</h2>
+<p data-block-id="m1xhgf" data-audio-id="m1xhgf">For truly valuable items, a specialty or well-established regional auction house can bring the highest prices. These auction houses market their sales to collectors across the country and around the world, often through online bidding platforms such as LiveAuctioneers and Invaluable. When several serious collectors want the same item, an auction is the best way to find out what it's really worth.</p>
+<p data-block-id="xq38ut" data-audio-id="xq38ut"><strong>When an item merits an auction.</strong> Auction houses typically want items that are valuable enough to justify the work of photographing, describing, and selling them. Many have a minimum value for individual items, and they may group lesser items into lots. Generally, consider an auction house when your research suggests an item is worth several hundred dollars or more, or when it's so unusual that you can't find good comparables.</p>
+<p data-block-id="kgtr6m" data-audio-id="kgtr6m"><strong>How consignment works.</strong> When you consign an item to an auction, the auction house sells it for you and takes a commission. Terms vary a great deal from one auction house to another. You may be charged a seller's commission (a percentage of the selling price), plus fees for photography, insurance, or shipping. Buyers also typically pay a buyer's premium on top of their winning bid. Before you sign anything, ask:</p>
+<ul>
+<li data-block-id="71cps9" data-audio-id="71cps9">What commission and fees will I pay?</li>
+<li data-block-id="464vr8" data-audio-id="464vr8">When is the next appropriate sale, and how long until I'm paid?</li>
+<li data-block-id="w53syg" data-audio-id="w53syg">Can I set a reserve, a minimum price below which the item won't sell?</li>
+<li data-block-id="fsdspd" data-audio-id="fsdspd">What happens if it doesn't sell?</li>
+</ul>
+<p data-block-id="is1io4" data-audio-id="is1io4">Auctions take time. It can be weeks or months between consigning an item and receiving a check. For valuable items, that wait is often worth it.</p>
+<p data-block-id="g531ww" data-audio-id="g531ww"><strong>Getting an auction estimate.</strong> Most auction houses will give you a free estimate if you email clear photos and a description. Include photos of all sides, marks, and any damage, along with measurements. A specialist will usually reply with an estimate range and whether they'd like to sell it. This is also a free and easy way to learn what experts think of your item.</p>
+<h2 data-number="12.5" id="consignment-shops-and-antique-mall-booths" data-block-id="dl8yi5" data-audio-id="dl8yi5"><span class="header-section-number">12.5</span> Consignment shops and antique-mall booths</h2>
+<p data-block-id="dbvukj" data-audio-id="dbvukj">There are a few other ways to sell, where someone else handles part of the work.</p>
+<p data-block-id="2ea3hi" data-audio-id="2ea3hi"><strong>Consignment shops.</strong> A consignment shop displays and sells your item, then pays you a share of the sale price. The split varies, so ask before you agree. Consignment works well for furniture, decor, and clothing, particularly in shops that specialize in a style or price range. The downside is that you wait until the item sells, and it may be marked down over time.</p>
+<p data-block-id="0jweez" data-audio-id="0jweez"><strong>Antique-mall booths.</strong> Many pickers eventually rent a booth or display case in an antique mall. The mall staff handle sales while you're elsewhere, and you restock the booth as items sell. You'll typically pay monthly rent and sometimes a commission on each sale, and some malls ask booth holders to work occasional shifts. Terms vary widely, so compare a few malls.</p>
+<p data-block-id="1dg2n2" data-audio-id="1dg2n2">A booth can be a good fit if you find a steady supply of items that are bulky, inexpensive to moderately priced, or hard to ship, such as furniture, decor, and kitchenware. It's also a pleasant way to stay connected with the local antiques community. But be honest about the costs. Rent comes due every month whether things sell or not, and keeping a booth fresh and well stocked takes time and energy. Many pickers start with a small case before committing to a full booth.</p>
+<h3 data-number="12.5.1" id="choosing-the-right-route-for-an-item" data-block-id="gthe3o" data-audio-id="gthe3o"><span class="header-section-number">12.5.1</span> Choosing the right route for an item</h3>
+<p data-block-id="9n3yat" data-audio-id="9n3yat">With so many options, how do you decide? For any item worth some extra thought, ask yourself a few questions:</p>
+<ul>
+<li data-block-id="rql830" data-audio-id="rql830"><strong>How much is it likely worth?</strong> For items worth less than a hundred dollars or so, a general marketplace or your booth is usually the most practical choice. For items your research suggests are worth several hundred dollars or more, it's worth contacting a specialist dealer or auction house, even if you end up selling it yourself.</li>
+<li data-block-id="9e5qfs" data-audio-id="9e5qfs"><strong>How quickly do you want the money?</strong> Selling outright to a dealer is fastest. Selling online yourself takes days or weeks. Consignment and auction can take months.</li>
+<li data-block-id="jajnrg" data-audio-id="jajnrg"><strong>How much work do you want to do?</strong> Selling to a dealer or consigning to an auction house means someone else handles photos, descriptions, buyers, and shipping. Selling it yourself keeps more of the money but takes more of your time.</li>
+<li data-block-id="ypjjp6" data-audio-id="ypjjp6"><strong>How sure are you of what it is?</strong> If you can't find good comparables, or you suspect an item is more important than it looks, let an expert see it before you sell. An auction specialist's opinion costs nothing and might save you from selling a valuable piece for a fraction of its worth.</li>
+</ul>
+<p data-block-id="ya0sba" data-audio-id="ya0sba">There's no shame in taking the simpler route. A quick, fair sale to a dealer you trust often beats a slightly higher price that takes months and a lot of effort. The goal is to make a sensible choice for each item, not to squeeze out every last dollar.</p>
+<h2 data-number="12.6" id="shows-and-markets-as-a-seller" data-block-id="r34ztp" data-audio-id="r34ztp"><span class="header-section-number">12.6</span> Shows and markets as a seller</h2>
+<p data-block-id="1i8572" data-audio-id="1i8572">Selling at flea markets and antique shows is the most social way to sell. You rent a space, set up a table or booth, and meet buyers face to face. It's a great way to move a lot of items in one day, learn what people respond to, and meet other dealers and collectors.</p>
+<p data-block-id="7s3uz2" data-audio-id="7s3uz2"><strong>Getting started.</strong> Begin with a local flea market or community sale where spaces are inexpensive. Visit as a shopper first to see what sells, what other sellers charge, and how they display their goods. Bring tables, cloths, price tags, a cash box with plenty of small bills, a way to take card or app payments, bags and wrapping paper, and a chair. You'll be on your feet for hours, so plan for comfort, shade, and water.</p>
+<p data-block-id="vgmbqc" data-audio-id="vgmbqc"><strong>Pricing for shows.</strong> Price everything clearly, and expect buyers to negotiate. Many sellers price slightly above what they'll accept, so there's room for a friendly bargain. Bundle deals help move smaller items.</p>
+<p data-block-id="px3s5u" data-audio-id="px3s5u"><strong>The social side.</strong> Some of your best connections will come from shows: dealers who want first look at your future finds, collectors who leave their phone number and ask you to keep an eye out for something specific. Those relationships can make future sales much easier.</p>
+<p data-block-id="tv27od" data-audio-id="tv27od">[Author story? Selling to a specialist for far more than expected.]</p>
+<h2 data-number="12.7" id="where-ai-comes-in" data-block-id="ertu4f" data-audio-id="ertu4f"><span class="header-section-number">12.7</span> Where AI comes in</h2>
+<p data-block-id="qp6d4v" data-audio-id="qp6d4v">AI tools can be particularly helpful for the hardest part of this chapter: figuring out <em>who</em> might want an unusual item.</p>
+<p data-block-id="k2nslo" data-audio-id="k2nslo">If you've found something odd, such as a piece of old scientific equipment, a regional advertising sign, or a tool you've never seen before, you can describe it to an AI chat tool such as ChatGPT, Gemini, or Claude and ask: "Who collects items like this? Are there collector clubs, specialist dealers, or auction houses that focus on this category?" AI tools are often good at suggesting categories and search terms you wouldn't have thought of, and that can point you in a promising direction.</p>
+<p data-block-id="828ume" data-audio-id="828ume">You can also use AI to help draft a polite email to an auction house or dealer, or a clear introduction to post in a collector group.</p>
+<p data-block-id="0y45ff" data-audio-id="0y45ff">But be careful: <strong>AI tools sometimes invent organizations, websites, and people that sound real but don't exist.</strong> Before you contact anyone an AI tool suggests, confirm that the club, dealer, or auction house is real by finding its own website, recent sale results, or reviews. And, as always, don't rely on an AI tool's opinion of what your item is worth or whether it's authentic. For valuable items, that judgment belongs to sold listings and to real experts.</p>
+<p data-block-id="9awxx4" data-audio-id="9awxx4">Once you know who your best buyers are, a natural next question follows: which kinds of items do <em>you</em> most enjoy finding and selling? That's the subject of the next chapter, <a href="13.html#choosing-a-specialty" class="book-link">Chapter 13. Choosing a Specialty</a>.</p>
+<script type="application/json" id="audio-manifest">[{"id":"2uodl7","src":"/audio/junk-collecting/2uodl7.mp3"},{"id":"jet2qk","src":"/audio/junk-collecting/jet2qk.mp3"},{"id":"lh92n6","src":"/audio/junk-collecting/lh92n6.mp3"},{"id":"u5u7pt","src":"/audio/junk-collecting/u5u7pt.mp3"},{"id":"lhwtoo","src":"/audio/junk-collecting/lhwtoo.mp3"},{"id":"iunus8","src":"/audio/junk-collecting/iunus8.mp3"},{"id":"5lzafy","src":"/audio/junk-collecting/5lzafy.mp3"},{"id":"w8h9wb","src":"/audio/junk-collecting/w8h9wb.mp3"},{"id":"urcgj7","src":"/audio/junk-collecting/urcgj7.mp3"},{"id":"cmeb48","src":"/audio/junk-collecting/cmeb48.mp3"},{"id":"osvsmd","src":"/audio/junk-collecting/osvsmd.mp3"},{"id":"92k5rz","src":"/audio/junk-collecting/92k5rz.mp3"},{"id":"b0qqz1","src":"/audio/junk-collecting/b0qqz1.mp3"},{"id":"2rsh0t","src":"/audio/junk-collecting/2rsh0t.mp3"},{"id":"di3zwj","src":"/audio/junk-collecting/di3zwj.mp3"},{"id":"lwkshx","src":"/audio/junk-collecting/lwkshx.mp3"},{"id":"m15bhv","src":"/audio/junk-collecting/m15bhv.mp3"},{"id":"yvgsen","src":"/audio/junk-collecting/yvgsen.mp3"},{"id":"sapd8e","src":"/audio/junk-collecting/sapd8e.mp3"},{"id":"q6ipfo","src":"/audio/junk-collecting/q6ipfo.mp3"},{"id":"7i84v5","src":"/audio/junk-collecting/7i84v5.mp3"},{"id":"t58npd","src":"/audio/junk-collecting/t58npd.mp3"},{"id":"kev58e","src":"/audio/junk-collecting/kev58e.mp3"},{"id":"dnt16i","src":"/audio/junk-collecting/dnt16i.mp3"},{"id":"vdqeaf","src":"/audio/junk-collecting/vdqeaf.mp3"},{"id":"5fux27","src":"/audio/junk-collecting/5fux27.mp3"},{"id":"56g3c1","src":"/audio/junk-collecting/56g3c1.mp3"},{"id":"tmw64r","src":"/audio/junk-collecting/tmw64r.mp3"},{"id":"zlibg5","src":"/audio/junk-collecting/zlibg5.mp3"},{"id":"ddp0b5","src":"/audio/junk-collecting/ddp0b5.mp3"},{"id":"810sic","src":"/audio/junk-collecting/810sic.mp3"},{"id":"08zrw8","src":"/audio/junk-collecting/08zrw8.mp3"},{"id":"5n8axd","src":"/audio/junk-collecting/5n8axd.mp3"},{"id":"q6313a","src":"/audio/junk-collecting/q6313a.mp3"},{"id":"lrc45w","src":"/audio/junk-collecting/lrc45w.mp3"},{"id":"m1xhgf","src":"/audio/junk-collecting/m1xhgf.mp3"},{"id":"xq38ut","src":"/audio/junk-collecting/xq38ut.mp3"},{"id":"kgtr6m","src":"/audio/junk-collecting/kgtr6m.mp3"},{"id":"71cps9","src":"/audio/junk-collecting/71cps9.mp3"},{"id":"464vr8","src":"/audio/junk-collecting/464vr8.mp3"},{"id":"w53syg","src":"/audio/junk-collecting/w53syg.mp3"},{"id":"fsdspd","src":"/audio/junk-collecting/fsdspd.mp3"},{"id":"is1io4","src":"/audio/junk-collecting/is1io4.mp3"},{"id":"g531ww","src":"/audio/junk-collecting/g531ww.mp3"},{"id":"dl8yi5","src":"/audio/junk-collecting/dl8yi5.mp3"},{"id":"dbvukj","src":"/audio/junk-collecting/dbvukj.mp3"},{"id":"2ea3hi","src":"/audio/junk-collecting/2ea3hi.mp3"},{"id":"0jweez","src":"/audio/junk-collecting/0jweez.mp3"},{"id":"1dg2n2","src":"/audio/junk-collecting/1dg2n2.mp3"},{"id":"gthe3o","src":"/audio/junk-collecting/gthe3o.mp3"},{"id":"9n3yat","src":"/audio/junk-collecting/9n3yat.mp3"},{"id":"rql830","src":"/audio/junk-collecting/rql830.mp3"},{"id":"9e5qfs","src":"/audio/junk-collecting/9e5qfs.mp3"},{"id":"jajnrg","src":"/audio/junk-collecting/jajnrg.mp3"},{"id":"ypjjp6","src":"/audio/junk-collecting/ypjjp6.mp3"},{"id":"ya0sba","src":"/audio/junk-collecting/ya0sba.mp3"},{"id":"r34ztp","src":"/audio/junk-collecting/r34ztp.mp3"},{"id":"1i8572","src":"/audio/junk-collecting/1i8572.mp3"},{"id":"7s3uz2","src":"/audio/junk-collecting/7s3uz2.mp3"},{"id":"vgmbqc","src":"/audio/junk-collecting/vgmbqc.mp3"},{"id":"px3s5u","src":"/audio/junk-collecting/px3s5u.mp3"},{"id":"tv27od","src":"/audio/junk-collecting/tv27od.mp3"},{"id":"ertu4f","src":"/audio/junk-collecting/ertu4f.mp3"},{"id":"qp6d4v","src":"/audio/junk-collecting/qp6d4v.mp3"},{"id":"k2nslo","src":"/audio/junk-collecting/k2nslo.mp3"},{"id":"828ume","src":"/audio/junk-collecting/828ume.mp3"},{"id":"0y45ff","src":"/audio/junk-collecting/0y45ff.mp3"},{"id":"9awxx4","src":"/audio/junk-collecting/9awxx4.mp3"}]</script></div>
+</div>
+</body>
+</html>

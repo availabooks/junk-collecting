@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Second-Hand Second Act</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+<meta name="availabooks-clip-base" content="audio/">
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Online Classifieds, Free Stuff, and Curb Finds</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="gw00ke" data-audio-id="gw00ke">Chapter 10: Online Classifieds, Free Stuff, and Curb Finds</h1><p data-block-id="sdk29b" data-audio-id="sdk29b">Not so long ago, if you wanted to sell an old dresser or a box of records, you put an ad in the newspaper or held a garage sale. Today, millions of people simply snap a photo with their phone and post it online. They're clearing out a parent's house, getting ready to move, or just tired of tripping over something in the basement, and they want it gone quickly. Many never check what it's worth. Some give things away for free.</p>
+<p data-block-id="q3i57d" data-audio-id="q3i57d">That makes online classifieds one of the richest hunting grounds available to a picker, and one you can browse from your favorite chair with a cup of coffee. It also means meeting strangers, moving fast, and watching out for scams.</p>
+<p data-block-id="gdobg5" data-audio-id="gdobg5">This chapter covers the main classified platforms, how to search them cleverly, how to message sellers and negotiate, how to meet people safely, and how to find free items through giveaway groups and curbside finds.</p>
+<div class="learning" data-block-id="6xej3s" data-audio-id="6xej3s">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Search online classifieds effectively, using saved searches and alerts.</li>
+<li>Write short, polite messages that get quick replies from sellers.</li>
+<li>Meet sellers and pick up items safely.</li>
+<li>Recognize and avoid common scams.</li>
+<li>Find free items through "buy nothing" groups and curbside finds, legally and courteously.</li>
+</ol>
+</div>
+</div>
+<div class="note" data-block-id="u2h0og" data-audio-id="u2h0og">
+<p><strong>Image placeholder (AI-generated).</strong> Paste this prompt into Gemini:</p>
+<blockquote>
+<p>A retired couple sitting together on a living room sofa looking at a smartphone and smiling, a cup of coffee on the side table, as if they've just spotted a great deal online. Warm afternoon light, realistic photographic style, cozy and pleased mood, phone screen not visible, no text, logos, or brand names.</p>
+</blockquote>
+</div>
+<h2 data-number="10.1" id="the-main-platforms" data-block-id="oao6x5" data-audio-id="oao6x5"><span class="header-section-number">10.1</span> The main platforms</h2>
+<p data-block-id="b9f5c8" data-audio-id="b9f5c8">Several websites and apps dominate local online selling. Each has its own feel.</p>
+<ul>
+<li data-block-id="lcfs44" data-audio-id="lcfs44"><strong>Facebook Marketplace</strong> is, for many areas, the busiest place to buy and sell locally. It's built into Facebook, so you'll need a Facebook account. Because so many people already use Facebook, it attracts a huge range of everyday sellers, which is exactly what a picker wants.</li>
+<li data-block-id="n0rml0" data-audio-id="n0rml0"><strong>Craigslist</strong> is one of the oldest classified sites. It's plain-looking and doesn't require an account to browse. Its popularity varies by region. In some places it's still very active, while in others most local selling has moved elsewhere. Its "free" and "garage sale" sections can be especially useful.</li>
+<li data-block-id="s66itr" data-audio-id="s66itr"><strong>Nextdoor</strong> is a neighborhood-based network. Its "For Sale &amp; Free" section shows items from people close by, which makes pickups easy and tends to feel more neighborly.</li>
+<li data-block-id="zdqnkx" data-audio-id="zdqnkx"><strong>OfferUp</strong> is an app-focused marketplace that's popular in many areas, especially for furniture and household goods.</li>
+<li data-block-id="mtpclc" data-audio-id="mtpclc"><strong>Local swap and selling groups</strong> on Facebook and other sites, often organized by town or by interest ("Vintage Finds of [Your County]," for example), can be very active.</li>
+</ul>
+<p data-block-id="imwnug" data-audio-id="imwnug"><strong>Who sells there, and why.</strong> Understanding the sellers helps you find the opportunities. The most promising listings tend to come from:</p>
+<ul>
+<li data-block-id="96t43w" data-audio-id="96t43w"><strong>Families clearing out a parent's or grandparent's home</strong>, often from a distance and on a deadline. They may list a whole roomful of items with quick photos and low prices.</li>
+<li data-block-id="iesyv3" data-audio-id="iesyv3"><strong>People moving</strong>, who would rather sell cheaply than pay to move something.</li>
+<li data-block-id="tb5tuf" data-audio-id="tb5tuf"><strong>Declutterers</strong>, who just want the space back.</li>
+</ul>
+<p data-block-id="rzysx4" data-audio-id="rzysx4">These sellers are often more interested in speed and convenience than in getting top dollar. That's your opening. As with garage sales (Chapter 6), think about what's fair: if a grieving family clearly doesn't realize something is valuable, kindness and honesty matter more than a bargain.</p>
+<h2 data-number="10.2" id="searching-smart" data-block-id="10s485" data-audio-id="10s485"><span class="header-section-number">10.2</span> Searching smart</h2>
+<p data-block-id="51byhm" data-audio-id="51byhm">The trick to online classifieds is that you're competing with everyone else who's searching. A few techniques give you an edge.</p>
+<p data-block-id="umn0x8" data-audio-id="umn0x8"><strong>Search the way sellers describe things.</strong> Sellers who don't know what they have rarely use the collector's name for it. A seller won't list "Mid-Century Modern teak credenza by a Danish maker." They'll list "old wooden cabinet." So try searches built from everyday words:</p>
+<ul>
+<li data-block-id="yewwh5" data-audio-id="yewwh5">"old," "vintage," "antique," "retro"</li>
+<li data-block-id="1z04h8" data-audio-id="1z04h8">"grandma's," "grandpa's," "estate," "moving sale," "must go"</li>
+<li data-block-id="mdrppr" data-audio-id="mdrppr">"box of," "lot of," "collection"</li>
+<li data-block-id="jj91ta" data-audio-id="jj91ta">general words for categories you know, like "old tools," "records," "costume jewelry," "pottery," "old books"</li>
+</ul>
+<p data-block-id="m920x9" data-audio-id="m920x9"><strong>Try misspellings.</strong> A listing for "antiqe dresser" or "vintige lamp" may be invisible to most searchers. Some pickers keep a list of common misspellings of words and brand names in their specialty. These listings often get fewer views and less competition.</p>
+<p data-block-id="w7nmof" data-audio-id="w7nmof"><strong>Look at the pictures, not just the words.</strong> Sellers often photograph one item with other things in the background. A listing for a bookcase may show a shelf of interesting pottery, or a picture of a table may include a box of old cameras underneath. It's fine to ask, "Are any of the items in the background for sale too?"</p>
+<p data-block-id="hgyv9r" data-audio-id="hgyv9r"><strong>Save your searches and turn on alerts.</strong> Most platforms let you save a search and get a notification when new items match. Set up a handful of saved searches for your favorite terms, and keep them up to date as you learn what works.</p>
+<div class="note" data-block-id="f5kdcl" data-audio-id="f5kdcl">
+<p><strong>Author screenshot needed.</strong> A Facebook Marketplace search showing a saved search or notification setting, with sellers' names and photos blurred.</p>
+</div>
+<p data-block-id="98yw53" data-audio-id="98yw53"><strong>Widen your area, carefully.</strong> Platforms let you choose how far from home to search. A wider radius means more listings, but also more driving. A good item 40 miles away can still be worth the trip. A modest one usually isn't. Some pickers search widely but only drive far for items that are truly worth it, or plan several pickups in the same direction on one trip.</p>
+<p data-block-id="j77dlk" data-audio-id="j77dlk"><strong>Speed matters.</strong> Underpriced items on online classifieds can disappear within minutes. When an alert comes in for something promising, move quickly: check it out, do a fast sold-price check (Chapter 3), and message the seller right away if it looks good. This is one area of picking where being retired and available during the day is a real advantage.</p>
+<h2 data-number="10.3" id="messaging-and-negotiating" data-block-id="hj03ji" data-audio-id="hj03ji"><span class="header-section-number">10.3</span> Messaging and negotiating</h2>
+<p data-block-id="q2b24u" data-audio-id="q2b24u">Your first message matters. Sellers who get many replies often respond to whoever is clearest, friendliest, and most likely to show up.</p>
+<p data-block-id="ysp9jx" data-audio-id="ysp9jx"><strong>Keep the first message short and specific.</strong> Something like:</p>
+<blockquote data-block-id="jb3pwx" data-audio-id="jb3pwx">
+<p>Hi! Is the vintage lamp still available? I could pick it up this afternoon or tomorrow morning. Thanks!</p>
+</blockquote>
+<p data-block-id="u4fesz" data-audio-id="u4fesz">That tells the seller you're serious, available, and polite. Many platforms suggest an automatic "Is this still available?" message. That works, but adding a personal touch and a pickup time helps you stand out.</p>
+<p data-block-id="18mfeu" data-audio-id="18mfeu"><strong>Confirm the details.</strong> Before you drive anywhere, ask any questions that matter. Does it work? Are there any chips or cracks? Can you send a photo of the bottom (to see a maker's mark)? What are the measurements? It's much better to learn about a problem by message than after a long drive.</p>
+<p data-block-id="ghn2t3" data-audio-id="ghn2t3"><strong>Make reasonable offers.</strong> Many sellers expect some negotiation, and listings that say "or best offer" invite it. Make an offer that's fair and polite, not insulting. "Would you take $40?" on a $50 listing is reasonable. Offering $10 on a $50 item often gets no reply at all. If the price is already low, it's often better to just pay it and secure the item before someone else does.</p>
+<p data-block-id="oao07y" data-audio-id="oao07y"><strong>Follow through.</strong> Show up when you said you would, with the agreed amount. If something comes up, let the seller know right away. Reliability builds a good reputation, and on some platforms, sellers can see your ratings and history.</p>
+<p data-block-id="pwik2e" data-audio-id="pwik2e"><strong>Ask about other items.</strong> Just as at a garage sale, it's worth asking, politely, "Do you have anything else you're looking to sell? I'm always interested in older things." Families clearing a house often have far more than they've listed.</p>
+<h2 data-number="10.4" id="meeting-safely" data-block-id="eeck72" data-audio-id="eeck72"><span class="header-section-number">10.4</span> Meeting safely</h2>
+<p data-block-id="sisa1r" data-audio-id="sisa1r">Buying from strangers is usually perfectly fine, and most sellers are ordinary, honest people. But a few sensible precautions make it safer.</p>
+<p data-block-id="hb0dl0" data-audio-id="hb0dl0"><strong>Choose public meeting places when you can.</strong> For small items, meet somewhere public and busy, such as a store parking lot or a coffee shop. Many police stations have designated "safe exchange" areas, often well-lit and under video surveillance, specifically for online transactions. Your local police department's website may list one.</p>
+<p data-block-id="m39sas" data-audio-id="m39sas"><strong>For larger items, take precautions at a home pickup.</strong> Furniture and big items often require going to the seller's house. When you do:</p>
+<ul>
+<li data-block-id="s6l22t" data-audio-id="s6l22t">Go during the day.</li>
+<li data-block-id="lus0g0" data-audio-id="lus0g0">Bring a friend or family member, and ask for help carrying heavy items.</li>
+<li data-block-id="7s81nt" data-audio-id="7s81nt">Tell someone where you're going and when you expect to be back.</li>
+<li data-block-id="gnl1bc" data-audio-id="gnl1bc">Keep your phone charged and with you.</li>
+<li data-block-id="9b3v9v" data-audio-id="9b3v9v">Trust your instincts. If something feels wrong, it's fine to leave.</li>
+</ul>
+<p data-block-id="54rvgg" data-audio-id="54rvgg"><strong>Payment.</strong> Cash is still common for local sales. Bring the exact amount if you can, and keep extra money out of sight. Payment apps are convenient, but be careful: some apps offer little protection if something goes wrong, and you should only send money to someone you're meeting in person, at the time of the exchange, never in advance.</p>
+<p data-block-id="o4r911" data-audio-id="o4r911"><strong>Check before you hand over the money.</strong> Take a minute to look the item over before you pay, just as you would at a garage sale. Turn it over, look for the mark, check for chips or missing pieces, and make sure it's the item in the listing photos. A friendly seller won't mind. If it isn't as described, it's perfectly fine to politely decline or ask whether they'd take less.</p>
+<h2 data-number="10.5" id="avoiding-scams" data-block-id="rf20iw" data-audio-id="rf20iw"><span class="header-section-number">10.5</span> Avoiding scams</h2>
+<p data-block-id="tro7y0" data-audio-id="tro7y0">Most listings are honest, but scammers do use these platforms. A few patterns show up again and again:</p>
+<ul>
+<li data-block-id="or1k25" data-audio-id="or1k25"><strong>Requests for payment in advance.</strong> A seller asks you to pay a deposit or the full price before you've seen the item, often with a story about being out of town or having many interested buyers. Don't pay for local items you haven't seen.</li>
+<li data-block-id="mfkjzn" data-audio-id="mfkjzn"><strong>Verification-code tricks.</strong> Someone asks you to send them a code that was texted to your phone, claiming it's to "verify you're real." That code may let them take over your account or set up services in your name. Never share a verification code with anyone.</li>
+<li data-block-id="n166ah" data-audio-id="n166ah"><strong>Overpayment schemes.</strong> These mostly target sellers: a "buyer" sends more than the asking price and asks for the difference back, and the original payment later turns out to be fake. Keep it in mind for when you start selling locally.</li>
+<li data-block-id="cwvoeg" data-audio-id="cwvoeg"><strong>Prices too good to be true.</strong> A rare, valuable item listed at a tiny fraction of its value, with a seller who won't meet in person, is often bait.</li>
+<li data-block-id="v8dpkn" data-audio-id="v8dpkn"><strong>Moving the conversation elsewhere.</strong> A seller who quickly asks to move to email or a different messaging app may be trying to get away from the platform's protections.</li>
+</ul>
+<p data-block-id="2ho25r" data-audio-id="2ho25r">The best defense is simple: deal locally, in person, see the item before you pay, and walk away from anything that feels pushy or strange.</p>
+<h2 data-number="10.6" id="free-finds" data-block-id="u7rxef" data-audio-id="u7rxef"><span class="header-section-number">10.6</span> Free finds</h2>
+<p data-block-id="me3gu7" data-audio-id="me3gu7">Some of the most satisfying finds cost nothing at all.</p>
+<p data-block-id="5g6iaq" data-audio-id="5g6iaq"><strong>"Buy nothing" and free groups.</strong> Many neighborhoods have "Buy Nothing" groups and similar gifting communities where people give away items they no longer need. Craigslist and Nextdoor have free sections, and Facebook Marketplace lets you filter for free items. Be thoughtful about how you use these. Many gifting groups are meant for neighbors to share with neighbors, and some ask members not to take items just to resell them. Read each group's rules and respect them. A group that's clearly for gifting isn't the place to pick for profit. The "free" sections of general classified sites, where people simply want an item hauled away, are usually a better fit.</p>
+<p data-block-id="14k7cc" data-audio-id="14k7cc"><strong>Curbside finds.</strong> Many towns have bulk-trash days, when residents put out large items for collection, and in college towns, end-of-semester move-outs leave piles of furniture and household goods on the curb. Pickers have long cruised these streets, and you can find real gems, from solid-wood furniture to vintage lamps.</p>
+<p data-block-id="gtqbw6" data-audio-id="gtqbw6"><strong>Know the local rules and be courteous.</strong> Whether you can legally take items left at the curb varies by city and town, and some places have rules about it, so check your local regulations if you're not sure. Some simple guidelines:</p>
+<ul>
+<li data-block-id="k3ypri" data-audio-id="k3ypri">Never take anything from private property, such as a porch, driveway, or garage, unless you've been told it's free to take.</li>
+<li data-block-id="jw9xy5" data-audio-id="jw9xy5">If someone's home, it's friendly and wise to ask first.</li>
+<li data-block-id="ooxect" data-audio-id="ooxect">Don't make a mess. Leave the pile neater than you found it.</li>
+<li data-block-id="ulvhty" data-audio-id="ulvhty">Watch for hazards such as broken glass, nails, and heavy items. Use gloves and lift carefully.</li>
+</ul>
+<p data-block-id="p9ks4w" data-audio-id="p9ks4w"><strong>Inspect free items carefully.</strong> Free can still cost you if an item has pests, mold, or damage that makes it unsellable. Upholstered furniture and mattresses are especially risky for bedbugs, so many pickers avoid them entirely.</p>
+<div class="note" data-block-id="4jttzq" data-audio-id="4jttzq">
+<p><strong>An illustrative example.</strong> <em>This is a composite example, not a real person.</em> Imagine a retired couple named Ruth and Harold who keep a saved search on Facebook Marketplace for "old records." One morning, an alert pops up: "box of old records, $20, must go today, cleaning out Dad's house." The photo shows a cardboard box with a few album covers visible. Ruth messages within minutes, asks whether they can see the box this morning, and offers to pick it up at ten. Harold brings along his phone to check a few titles. Most of the records turn out to be common, but a handful are early pressings by jazz artists that, judging by sold listings, collectors pay good money for. They pay the $20 asking price without haggling, thank the seller, and mention that they'd be happy to look at anything else from the house. The seller texts them a week later about a box of old cameras.</p>
+</div>
+<p data-block-id="hc9alu" data-audio-id="hc9alu">[Author story? A favorite online or curbside find.]</p>
+<h2 data-number="10.7" id="where-ai-comes-in" data-block-id="fh9vnb" data-audio-id="fh9vnb"><span class="header-section-number">10.7</span> Where AI comes in</h2>
+<p data-block-id="yt2wbb" data-audio-id="yt2wbb">Online classifieds are a natural fit for AI tools, since everything is already on your phone or computer.</p>
+<ul>
+<li data-block-id="869nf2" data-audio-id="869nf2"><strong>Drafting messages.</strong> If you're not sure how to word a first message or a polite offer, an AI chat tool such as ChatGPT, Gemini, or Claude can help you draft one. Ask for something short and friendly, then read it over and put it in your own words.</li>
+<li data-block-id="zs3iek" data-audio-id="zs3iek"><strong>Spotting possible scams.</strong> You can describe a seller's message or listing to an AI tool and ask whether it shows signs of a common scam. It can point out red flags you might miss, but use your own judgment too, and when in doubt, walk away.</li>
+<li data-block-id="obzlbk" data-audio-id="obzlbk"><strong>Identifying items from listing photos.</strong> Before you drive across town, you can run a seller's photo through Google Lens or ask an AI tool what an item might be. It can save you from a wasted trip, or tell you to hurry.</li>
+<li data-block-id="paik0p" data-audio-id="paik0p"><strong>Brainstorming search terms.</strong> Ask an AI tool for everyday words, nicknames, and common misspellings that sellers might use for items in your specialty, then add the useful ones to your saved searches.</li>
+</ul>
+<p data-block-id="86bcia" data-audio-id="86bcia">And the usual caution: AI tools can be confidently wrong. They can misidentify an item from a blurry photo, and their price guesses are often far off. Treat what they tell you as a lead, and confirm value with real <em>sold</em> listings before you buy.</p>
+<p data-block-id="n9hltt" data-audio-id="n9hltt">With saved searches set up and a few safety habits in place, online classifieds can bring a steady stream of finds right to your phone. That wraps up Part 3 and the places to find treasure. In the next part of the book, we turn to the other half of picking: selling what you find, starting with selling online.</p>
+<script type="application/json" id="audio-manifest">[{"id":"gw00ke","src":"/audio/junk-collecting/gw00ke.mp3"},{"id":"sdk29b","src":"/audio/junk-collecting/sdk29b.mp3"},{"id":"q3i57d","src":"/audio/junk-collecting/q3i57d.mp3"},{"id":"gdobg5","src":"/audio/junk-collecting/gdobg5.mp3"},{"id":"6xej3s","src":"/audio/junk-collecting/6xej3s.mp3"},{"id":"u2h0og","src":"/audio/junk-collecting/u2h0og.mp3"},{"id":"oao6x5","src":"/audio/junk-collecting/oao6x5.mp3"},{"id":"b9f5c8","src":"/audio/junk-collecting/b9f5c8.mp3"},{"id":"lcfs44","src":"/audio/junk-collecting/lcfs44.mp3"},{"id":"n0rml0","src":"/audio/junk-collecting/n0rml0.mp3"},{"id":"s66itr","src":"/audio/junk-collecting/s66itr.mp3"},{"id":"zdqnkx","src":"/audio/junk-collecting/zdqnkx.mp3"},{"id":"mtpclc","src":"/audio/junk-collecting/mtpclc.mp3"},{"id":"imwnug","src":"/audio/junk-collecting/imwnug.mp3"},{"id":"96t43w","src":"/audio/junk-collecting/96t43w.mp3"},{"id":"iesyv3","src":"/audio/junk-collecting/iesyv3.mp3"},{"id":"tb5tuf","src":"/audio/junk-collecting/tb5tuf.mp3"},{"id":"rzysx4","src":"/audio/junk-collecting/rzysx4.mp3"},{"id":"10s485","src":"/audio/junk-collecting/10s485.mp3"},{"id":"51byhm","src":"/audio/junk-collecting/51byhm.mp3"},{"id":"umn0x8","src":"/audio/junk-collecting/umn0x8.mp3"},{"id":"yewwh5","src":"/audio/junk-collecting/yewwh5.mp3"},{"id":"1z04h8","src":"/audio/junk-collecting/1z04h8.mp3"},{"id":"mdrppr","src":"/audio/junk-collecting/mdrppr.mp3"},{"id":"jj91ta","src":"/audio/junk-collecting/jj91ta.mp3"},{"id":"m920x9","src":"/audio/junk-collecting/m920x9.mp3"},{"id":"w7nmof","src":"/audio/junk-collecting/w7nmof.mp3"},{"id":"hgyv9r","src":"/audio/junk-collecting/hgyv9r.mp3"},{"id":"f5kdcl","src":"/audio/junk-collecting/f5kdcl.mp3"},{"id":"98yw53","src":"/audio/junk-collecting/98yw53.mp3"},{"id":"j77dlk","src":"/audio/junk-collecting/j77dlk.mp3"},{"id":"hj03ji","src":"/audio/junk-collecting/hj03ji.mp3"},{"id":"q2b24u","src":"/audio/junk-collecting/q2b24u.mp3"},{"id":"ysp9jx","src":"/audio/junk-collecting/ysp9jx.mp3"},{"id":"jb3pwx","src":"/audio/junk-collecting/jb3pwx.mp3"},{"id":"u4fesz","src":"/audio/junk-collecting/u4fesz.mp3"},{"id":"18mfeu","src":"/audio/junk-collecting/18mfeu.mp3"},{"id":"ghn2t3","src":"/audio/junk-collecting/ghn2t3.mp3"},{"id":"oao07y","src":"/audio/junk-collecting/oao07y.mp3"},{"id":"pwik2e","src":"/audio/junk-collecting/pwik2e.mp3"},{"id":"eeck72","src":"/audio/junk-collecting/eeck72.mp3"},{"id":"sisa1r","src":"/audio/junk-collecting/sisa1r.mp3"},{"id":"hb0dl0","src":"/audio/junk-collecting/hb0dl0.mp3"},{"id":"m39sas","src":"/audio/junk-collecting/m39sas.mp3"},{"id":"s6l22t","src":"/audio/junk-collecting/s6l22t.mp3"},{"id":"lus0g0","src":"/audio/junk-collecting/lus0g0.mp3"},{"id":"7s81nt","src":"/audio/junk-collecting/7s81nt.mp3"},{"id":"gnl1bc","src":"/audio/junk-collecting/gnl1bc.mp3"},{"id":"9b3v9v","src":"/audio/junk-collecting/9b3v9v.mp3"},{"id":"54rvgg","src":"/audio/junk-collecting/54rvgg.mp3"},{"id":"o4r911","src":"/audio/junk-collecting/o4r911.mp3"},{"id":"rf20iw","src":"/audio/junk-collecting/rf20iw.mp3"},{"id":"tro7y0","src":"/audio/junk-collecting/tro7y0.mp3"},{"id":"or1k25","src":"/audio/junk-collecting/or1k25.mp3"},{"id":"mfkjzn","src":"/audio/junk-collecting/mfkjzn.mp3"},{"id":"n166ah","src":"/audio/junk-collecting/n166ah.mp3"},{"id":"cwvoeg","src":"/audio/junk-collecting/cwvoeg.mp3"},{"id":"v8dpkn","src":"/audio/junk-collecting/v8dpkn.mp3"},{"id":"2ho25r","src":"/audio/junk-collecting/2ho25r.mp3"},{"id":"u7rxef","src":"/audio/junk-collecting/u7rxef.mp3"},{"id":"me3gu7","src":"/audio/junk-collecting/me3gu7.mp3"},{"id":"5g6iaq","src":"/audio/junk-collecting/5g6iaq.mp3"},{"id":"14k7cc","src":"/audio/junk-collecting/14k7cc.mp3"},{"id":"gtqbw6","src":"/audio/junk-collecting/gtqbw6.mp3"},{"id":"k3ypri","src":"/audio/junk-collecting/k3ypri.mp3"},{"id":"jw9xy5","src":"/audio/junk-collecting/jw9xy5.mp3"},{"id":"ooxect","src":"/audio/junk-collecting/ooxect.mp3"},{"id":"ulvhty","src":"/audio/junk-collecting/ulvhty.mp3"},{"id":"p9ks4w","src":"/audio/junk-collecting/p9ks4w.mp3"},{"id":"4jttzq","src":"/audio/junk-collecting/4jttzq.mp3"},{"id":"hc9alu","src":"/audio/junk-collecting/hc9alu.mp3"},{"id":"fh9vnb","src":"/audio/junk-collecting/fh9vnb.mp3"},{"id":"yt2wbb","src":"/audio/junk-collecting/yt2wbb.mp3"},{"id":"869nf2","src":"/audio/junk-collecting/869nf2.mp3"},{"id":"zs3iek","src":"/audio/junk-collecting/zs3iek.mp3"},{"id":"obzlbk","src":"/audio/junk-collecting/obzlbk.mp3"},{"id":"paik0p","src":"/audio/junk-collecting/paik0p.mp3"},{"id":"86bcia","src":"/audio/junk-collecting/86bcia.mp3"},{"id":"n9hltt","src":"/audio/junk-collecting/n9hltt.mp3"}]</script></div>
+</div>
+</body>
+</html>

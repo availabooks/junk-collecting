@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Second-Hand Second Act</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+<meta name="availabooks-clip-base" content="audio/">
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>The Picker's Toolkit and Habits</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="6z923d" data-audio-id="6z923d">Chapter 2: The Picker's Toolkit and Habits</h1><p data-block-id="xi7pzu" data-audio-id="xi7pzu">You don't need much to start picking. There's no expensive equipment to buy, no license to apply for, and no shop to set up. But a little preparation makes a big difference. A sensible budget keeps the hobby fun instead of stressful. A handful of inexpensive tools lets you check things in the aisle that other shoppers can only guess at. A simple record-keeping habit, started on day one, will teach you more about what sells than any book can. And a few safety habits mean you'll still be enjoying this years from now.</p>
+<p data-block-id="y3ivcy" data-audio-id="y3ivcy">This chapter gets you ready for your first outing. By the end, you'll have a starting budget, a small kit that fits in a tote bag, a plan for your car, a way to track what you buy and sell, and some practical tips for picking safely and comfortably.</p>
+<div class="learning" data-block-id="5z88oc" data-audio-id="5z88oc">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Set a starting budget and a per-item spending limit.</li>
+<li>Assemble a basic picker's kit and explain what each tool is for.</li>
+<li>Keep simple records of purchases and sales from day one.</li>
+<li>Plan outings that are safe and comfortable for their own physical needs.</li>
+</ol>
+</div>
+</div>
+<div class="note" data-block-id="s1fuzh" data-audio-id="s1fuzh">
+<p><strong>Image placeholder (AI-generated).</strong> Paste this prompt into Gemini:</p>
+<blockquote>
+<p>An overhead flat-lay photograph of a picker's toolkit arranged neatly on a wooden kitchen table: a smartphone, a jeweler's loupe, a small magnet, a compact flashlight, a small UV blacklight, a cloth tape measure, a small notebook and pen, a canvas tote bag, and a few folded dollar bills. Warm natural window light, realistic photographic style, tidy and inviting, no visible text, logos, or brand names.</p>
+</blockquote>
+</div>
+<h2 data-number="2.1" id="your-starting-budget" data-block-id="14836l" data-audio-id="14836l"><span class="header-section-number">2.1</span> Your starting budget</h2>
+<p data-block-id="2jz30h" data-audio-id="2jz30h">The first rule of picking money is simple: <strong>start with an amount you'd be comfortable losing.</strong> Not because you're likely to lose it all, but because the first few months are a learning period. Some of what you buy won't sell, or will sell for less than you hoped. That's normal, and if the money involved is small, those misses feel like lessons instead of disasters.</p>
+<p data-block-id="w8k3f4" data-audio-id="w8k3f4">A good way to do this is to set aside a "picking fund." Pick a monthly amount that fits comfortably in your budget, perhaps the kind of money you might otherwise spend on a hobby class, a few dinners out, or a round of golf. Keep it separate in your mind, or even in a separate envelope or bank account. When the fund is used up for the month, you're done buying until next month. That one rule protects you from the most common beginner mistake: getting caught up in the excitement and spending more than you meant to.</p>
+<p data-block-id="bkv5sb" data-audio-id="bkv5sb">Next, set a <strong>per-item limit</strong>. In your first months, a limit of $10 or $20 per item is plenty. That might sound low, but most of the best learning happens with inexpensive things. If you buy ten $5 items, you'll learn about ten different categories, ten different buyers, and ten different selling experiences. If you spend $50 on one item, you'll learn about one. Small bets teach faster. As your knowledge grows and you have a track record of good decisions, you can raise your limit.</p>
+<p data-block-id="mw4gic" data-audio-id="mw4gic">A few practical points about paying:</p>
+<ul>
+<li data-block-id="201ida" data-audio-id="201ida"><strong>Carry cash, in small bills.</strong> Many garage sales, estate sales, and flea market vendors prefer cash, and some take nothing else. Bring plenty of ones and fives. Handing over exact change makes everything easier, and it's hard to negotiate a $4 item down to $3 if all you have is a twenty.</li>
+<li data-block-id="j5tng3" data-audio-id="j5tng3"><strong>Set up a payment app, too.</strong> More and more private sellers accept payment apps such as Venmo, Zelle, or PayPal. Get comfortable with at least one before you need it. Be careful to send money only to people you're dealing with face to face, after you have the item in hand.</li>
+<li data-block-id="or46c2" data-audio-id="or46c2"><strong>Thrift stores, antique malls, and most auctions</strong> take cards, but some auctions add a fee for card payments. Check before you bid.</li>
+</ul>
+<p data-block-id="3xetud" data-audio-id="3xetud">Finally, think about where your profits go. Many successful pickers follow a simple principle: <strong>reinvest the profits, don't add new money.</strong> Once your first items sell, put that money back into your picking fund. If the fund grows, it's because the hobby is working. If it shrinks, that's a signal to slow down and look at what's going wrong before spending more. Whenever you like, you can take some profit out and enjoy it. That's the point, after all.</p>
+<h2 data-number="2.2" id="the-basic-kit" data-block-id="aok7mc" data-audio-id="aok7mc"><span class="header-section-number">2.2</span> The basic kit</h2>
+<p data-block-id="es83pd" data-audio-id="es83pd">Most of what you need fits in a small bag or a jacket pocket. None of it is expensive, and most of it is available at a hardware store or online for a few dollars each.</p>
+<p data-block-id="o8tmh9" data-audio-id="o8tmh9"><strong>Your smartphone.</strong> This is by far your most important tool. Its camera lets you photograph marks, labels, and whole items to look at later. Its web browser and apps let you look up what similar items have actually sold for, right there in the aisle. Its photo-search tools can help you figure out what an unfamiliar object is. Chapter 3 walks you through using your phone this way. For now, make sure it's charged before every outing, and consider carrying a small portable battery pack. Looking things up uses battery faster than you'd expect.</p>
+<p data-block-id="nat1h1" data-audio-id="nat1h1"><strong>A jeweler's loupe.</strong> This is a small folding magnifier, usually 10x, that jewelers use to look closely at stones and metal. You'll use it to read tiny marks on jewelry, silver, pottery, and glass, and to look for signs of repair or wear. Hold it close to your eye, then bring the object up toward it until it's in focus. It takes a minute to get used to, but once you do, you'll wonder how you managed without one. If you wear reading glasses, keep those handy too.</p>
+<p data-block-id="12uo0l" data-audio-id="12uo0l"><strong>A small magnet.</strong> A simple refrigerator-strength magnet, or a stronger small one on a key ring, answers a surprising number of questions. Gold, silver, brass, copper, and aluminum are not magnetic. Steel and iron are. So if a "solid brass" candlestick snaps to your magnet, it's probably plated steel, worth much less. If a silver-colored spoon or chain grabs the magnet, it isn't sterling. The magnet can't prove that something <em>is</em> valuable, but it quickly tells you when something isn't what it appears to be.</p>
+<p data-block-id="vn00rr" data-audio-id="vn00rr"><strong>A small flashlight.</strong> Lighting in garages, basements, estate-sale back rooms, and dim antique-mall corners is often poor. A small bright flashlight helps you read marks, spot cracks in glass and china, and look inside drawers and cabinets. Shining a light through glass or thin porcelain can reveal hairline cracks that are invisible from the outside.</p>
+<p data-block-id="bhggru" data-audio-id="bhggru"><strong>A small UV blacklight.</strong> These inexpensive lights, often sold as keychain flashlights, make certain materials glow. Some old glass made with uranium glows a vivid green under UV light, which collectors love. More practically, many modern glues, paints, and repairs glow differently from the original surface, so a blacklight can reveal a restored crack or a touched-up spot on a piece of pottery. You'll learn more about this in Chapter 4.</p>
+<p data-block-id="g45xqj" data-audio-id="g45xqj"><strong>A tape measure.</strong> Size matters, both for identifying items (many collectibles were made in specific sizes) and for selling them (buyers always ask). A small cloth or retractable tape measure that shows both inches and centimeters is ideal. It also helps you decide whether that wonderful old cabinet will actually fit in your car.</p>
+<p data-block-id="n91mqm" data-audio-id="n91mqm"><strong>A small notebook and pen.</strong> Even if you keep your records on your phone, a notebook is handy for jotting down names, prices, addresses, and things to look up later.</p>
+<p data-block-id="m27var" data-audio-id="m27var"><strong>Bags and padding.</strong> A couple of sturdy reusable tote bags and some old newspaper, bubble wrap, or small towels for wrapping fragile items. Many sellers don't have bags, and the drive home is where good finds get broken.</p>
+<p data-block-id="4rwy7i" data-audio-id="4rwy7i">Later, as you settle into an area of interest, you may add a few specialized tools: a small digital scale for weighing jewelry or silver, a gold-testing kit, a set of reference books, or a particular price guide. But don't buy any of those until you know you'll use them. The basic kit above will carry you a long way.</p>
+<h2 data-number="2.3" id="your-car-as-a-mobile-office" data-block-id="vidph5" data-audio-id="vidph5"><span class="header-section-number">2.3</span> Your car as a mobile office</h2>
+<p data-block-id="icovcs" data-audio-id="icovcs">For most pickers, the car becomes a kind of rolling workshop. A little organization makes outings smoother and protects what you buy.</p>
+<p data-block-id="17i2z7" data-audio-id="17i2z7">Keep a few things in the trunk at all times:</p>
+<ul>
+<li data-block-id="g6uvlq" data-audio-id="g6uvlq"><strong>A couple of sturdy boxes</strong> or plastic bins to keep purchases from sliding around.</li>
+<li data-block-id="hqwi54" data-audio-id="hqwi54"><strong>An old blanket or moving pad</strong> for wrapping furniture, framed pictures, and anything with a finish that could scratch.</li>
+<li data-block-id="7xfblo" data-audio-id="7xfblo"><strong>Bungee cords or a couple of ratchet straps</strong> to keep larger items from shifting.</li>
+<li data-block-id="6bwcsa" data-audio-id="6bwcsa"><strong>Your bags and padding</strong>, so you never get caught without them.</li>
+<li data-block-id="gvudhx" data-audio-id="gvudhx"><strong>Water and a snack</strong>, especially on longer outings.</li>
+</ul>
+<p data-block-id="cst8kb" data-audio-id="cst8kb">Think about large items before you buy them, not after. That beautiful dresser at the estate sale is only a bargain if you can get it home, get it into your house, and eventually get it to a buyer. Ask yourself: Will it fit in my car? Who will help me lift it? Where will I store it? How will the buyer pick it up? Many experienced pickers simply avoid large furniture, at least at first, and focus on things they can carry easily. If you do want to buy bigger items, find out whether the seller can hold an item while you come back with a larger vehicle or a helper, and make sure you understand the pickup deadline.</p>
+<p data-block-id="30j2vk" data-audio-id="30j2vk">Finally, be careful about heat. A closed car on a summer afternoon gets hot enough to damage many things you'll be buying: vinyl records can warp, candles and wax items melt, old adhesives let go, and some plastics soften. Electronics and batteries don't like extreme heat either. If you're making several stops on a hot day, bring purchases into the air conditioning with you, or plan your route so you're not leaving finds to bake for hours.</p>
+<h2 data-number="2.4" id="keeping-records-from-day-one" data-block-id="pivid4" data-audio-id="pivid4"><span class="header-section-number">2.4</span> Keeping records from day one</h2>
+<p data-block-id="7arso4" data-audio-id="7arso4">This is the habit beginners skip and experienced pickers wish they had started sooner. Good records do two big jobs. First, they show you what's actually working: which venues give you the best finds, which kinds of items sell quickly, and which sit for months. Your own records will be the best teacher you'll ever have. Second, if your picking starts to bring in real money, records make taxes far simpler and less stressful. We'll cover that in <a href="14.html#money,-taxes,-and-the-rules" class="book-link">Chapter 14. Money, Taxes, and the Rules</a>.</p>
+<p data-block-id="1rgy8e" data-audio-id="1rgy8e">For each item you buy, record:</p>
+<ul>
+<li data-block-id="e9rgx2" data-audio-id="e9rgx2"><strong>The date</strong> you bought it.</li>
+<li data-block-id="7szt8i" data-audio-id="7szt8i"><strong>Where</strong> you bought it (the venue, and maybe the town).</li>
+<li data-block-id="rem840" data-audio-id="rem840"><strong>What you paid</strong>, including any fees or tax.</li>
+<li data-block-id="mnvod8" data-audio-id="mnvod8"><strong>A short description</strong>, such as "green art pottery vase, 8 inches, marked on bottom."</li>
+<li data-block-id="7sebso" data-audio-id="7sebso"><strong>A photo</strong> or two, if you can.</li>
+</ul>
+<p data-block-id="4p246c" data-audio-id="4p246c">When you sell it, add:</p>
+<ul>
+<li data-block-id="1wz2ri" data-audio-id="1wz2ri"><strong>The date</strong> it sold.</li>
+<li data-block-id="7z3715" data-audio-id="7z3715"><strong>Where</strong> it sold (which website, which buyer, which show).</li>
+<li data-block-id="izdwlk" data-audio-id="izdwlk"><strong>The sale price.</strong></li>
+<li data-block-id="tj6aa4" data-audio-id="tj6aa4"><strong>Your selling costs</strong>, such as platform fees and shipping.</li>
+</ul>
+<p data-block-id="kmul2p" data-audio-id="kmul2p">That's it. You don't need anything fancy. Three simple options work well:</p>
+<ul>
+<li data-block-id="dagi4i" data-audio-id="dagi4i"><strong>A paper notebook</strong>, with one line per item. Old-fashioned, reliable, and easy to carry.</li>
+<li data-block-id="6mi4zr" data-audio-id="6mi4zr"><strong>A spreadsheet</strong> on your computer or tablet, with one column for each piece of information above. Spreadsheets make it easy to add up totals and sort by venue or category later.</li>
+<li data-block-id="jupow2" data-audio-id="jupow2"><strong>A notes app on your phone</strong>, which is handy because your phone is always with you and can hold photos alongside the details.</li>
+</ul>
+<p data-block-id="stv866" data-audio-id="stv866">Choose whichever you'll actually keep up with. The best record-keeping system is the one you use every time.</p>
+<p data-block-id="yshv1v" data-audio-id="yshv1v">A helpful trick is to give each item a simple number when you buy it, and write that number on a small sticky label or tag on the item, or on the bag it's stored in. Then, when it sells months later, you can match it to your record without any guesswork.</p>
+<p data-block-id="hsdm26" data-audio-id="hsdm26">Save your receipts, too, when you get them. A large envelope or a shoebox for each year is perfectly fine. Thrift stores and antique malls usually provide receipts; garage sale sellers usually don't, which is another reason to write things down as you go.</p>
+<div class="note" data-block-id="kbqbyv" data-audio-id="kbqbyv">
+<p><strong>An illustrative example.</strong> <em>This is a composite example, not a real person.</em> Imagine a retiree named Frank who kept a simple spreadsheet for his first six months of picking. When he finally sat down and sorted it, two patterns jumped out. Almost everything he'd bought at one particular church rummage sale had sold quickly and at a good profit. And nearly all the small kitchen appliances he'd bought were still sitting in his garage. Without his records, Frank would have kept buying appliances because they <em>felt</em> like bargains, and might have skipped the rummage sale because it was a longer drive. With them, he knew exactly where to spend his time.</p>
+</div>
+<h2 data-number="2.5" id="staying-safe-and-comfortable" data-block-id="x2ab2h" data-audio-id="x2ab2h"><span class="header-section-number">2.5</span> Staying safe and comfortable</h2>
+<p data-block-id="9ld1wq" data-audio-id="9ld1wq">Picking should leave you energized, not worn out or hurt. A few habits help a lot.</p>
+<p data-block-id="iqi84b" data-audio-id="iqi84b"><strong>Dress for it.</strong> Wear comfortable, supportive shoes with good grip. You'll be on your feet more than you think, often on driveways, gravel, wet grass, and uneven floors. Dress in layers, since garages and barns can be cold in the morning and hot by noon. A hat and sunscreen are a must for outdoor sales and flea markets.</p>
+<p data-block-id="epwf0l" data-audio-id="epwf0l"><strong>Pace yourself.</strong> Bring water, take breaks, and don't try to hit fifteen sales in one morning. It's better to visit a few places with a fresh mind than many places while tired and distracted. Fatigue leads to poor decisions, missed finds, and overspending.</p>
+<p data-block-id="h7lfo1" data-audio-id="h7lfo1"><strong>Lift smart.</strong> Bend your knees, keep heavy things close to your body, and don't twist while carrying. Before you buy something heavy, think about whether you can move it safely. It's perfectly fine, and very common, to ask a seller or another shopper for help carrying something to your car. Most people are happy to help. Some pickers keep a small folding cart or wagon in the car for flea markets and auctions, which saves a lot of strain.</p>
+<p data-block-id="p020au" data-audio-id="p020au"><strong>Mind your hands.</strong> Old things can have sharp edges, rusty nails, broken glass, and splinters. A pair of light work gloves is useful for digging through boxes of tools or hardware. Wash your hands after handling dusty or dirty items, and be cautious with anything that might contain old paint, chemicals, or mold.</p>
+<p data-block-id="9nz10p" data-audio-id="9nz10p"><strong>Stay aware.</strong> Most sellers are friendly, honest people, and most picking happens in ordinary neighborhoods in daylight. Still, use the same common sense you'd use anywhere:</p>
+<ul>
+<li data-block-id="k55s6i" data-audio-id="k55s6i">Let someone know where you're going, especially when visiting a private home or meeting a stranger from an online listing.</li>
+<li data-block-id="p82erc" data-audio-id="p82erc">Trust your instincts. If a situation feels wrong, it's fine to leave.</li>
+<li data-block-id="09tkpx" data-audio-id="09tkpx">Keep your cash in a few different pockets rather than flashing a big roll of bills.</li>
+<li data-block-id="n7mjzj" data-audio-id="n7mjzj">Lock your car, and keep purchases out of sight when you leave it.</li>
+</ul>
+<p data-block-id="tqt90x" data-audio-id="tqt90x"><strong>Bring a friend.</strong> Picking with a spouse, a friend, or a grown child is safer and often more fun. Two sets of eyes find more, two people can carry more, and someone else can hold your place in line or keep an eye on the car. Many lasting picking partnerships start this way.</p>
+<p data-block-id="w63qjp" data-audio-id="w63qjp">If you have health conditions or physical limits, shape the hobby around them. Focus on small, light items. Choose indoor venues like thrift stores and antique malls on hot or cold days. Plan shorter outings. Picking is flexible enough to fit almost any situation, so make it fit yours.</p>
+<h2 data-number="2.6" id="where-ai-comes-in" data-block-id="u540ho" data-audio-id="u540ho"><span class="header-section-number">2.6</span> Where AI comes in</h2>
+<p data-block-id="w81ohy" data-audio-id="w81ohy">A little setup before your first outing will save time later.</p>
+<ul>
+<li data-block-id="n9h58l" data-audio-id="n9h58l"><strong>Install a photo-search tool.</strong> Google Lens is built into many Android phones and is available in the Google app on iPhones. Try it at home on a few objects around the house so you're comfortable with it before you need it in a busy aisle. Chapter 3 explains how to use it as part of your in-store check.</li>
+<li data-block-id="jtxm8e" data-audio-id="jtxm8e"><strong>Try an AI chat tool.</strong> Install one or two of the AI chat apps, such as ChatGPT, Gemini, or Claude, and practice asking simple questions, like "What is a jeweler's loupe and how do I use one?" Getting comfortable now means you'll actually reach for it when you need it.</li>
+<li data-block-id="ew9uwi" data-audio-id="ew9uwi"><strong>Let AI help build your records.</strong> If spreadsheets feel intimidating, you can ask an AI chat tool to help. Try something like: "Help me set up a simple spreadsheet to track items I buy at thrift stores and garage sales and later resell. Include columns for date, venue, cost, description, sale date, sale price, fees, and profit." Most tools will lay out the columns and explain how to add a formula that calculates profit for you.</li>
+</ul>
+<p data-block-id="9ep2dp" data-audio-id="9ep2dp">As always, treat AI as a helpful assistant, not an authority. If it gives you a spreadsheet formula, test it on a couple of made-up rows to make sure the numbers come out right. And remember the book's golden rule: when it comes to what something is <em>worth</em>, trust real sold listings over any AI estimate.</p>
+<p data-block-id="iigftz" data-audio-id="iigftz">With your budget set, your kit packed, your car organized, and your records ready, you're prepared for the most important skill in this book: figuring out, in a minute or two, whether something in front of you might be worth more than its price. That's where Chapter 3 begins.</p>
+<script type="application/json" id="audio-manifest">[{"id":"6z923d","src":"/audio/junk-collecting/6z923d.mp3"},{"id":"xi7pzu","src":"/audio/junk-collecting/xi7pzu.mp3"},{"id":"y3ivcy","src":"/audio/junk-collecting/y3ivcy.mp3"},{"id":"5z88oc","src":"/audio/junk-collecting/5z88oc.mp3"},{"id":"s1fuzh","src":"/audio/junk-collecting/s1fuzh.mp3"},{"id":"14836l","src":"/audio/junk-collecting/14836l.mp3"},{"id":"2jz30h","src":"/audio/junk-collecting/2jz30h.mp3"},{"id":"w8k3f4","src":"/audio/junk-collecting/w8k3f4.mp3"},{"id":"bkv5sb","src":"/audio/junk-collecting/bkv5sb.mp3"},{"id":"mw4gic","src":"/audio/junk-collecting/mw4gic.mp3"},{"id":"201ida","src":"/audio/junk-collecting/201ida.mp3"},{"id":"j5tng3","src":"/audio/junk-collecting/j5tng3.mp3"},{"id":"or46c2","src":"/audio/junk-collecting/or46c2.mp3"},{"id":"3xetud","src":"/audio/junk-collecting/3xetud.mp3"},{"id":"aok7mc","src":"/audio/junk-collecting/aok7mc.mp3"},{"id":"es83pd","src":"/audio/junk-collecting/es83pd.mp3"},{"id":"o8tmh9","src":"/audio/junk-collecting/o8tmh9.mp3"},{"id":"nat1h1","src":"/audio/junk-collecting/nat1h1.mp3"},{"id":"12uo0l","src":"/audio/junk-collecting/12uo0l.mp3"},{"id":"vn00rr","src":"/audio/junk-collecting/vn00rr.mp3"},{"id":"bhggru","src":"/audio/junk-collecting/bhggru.mp3"},{"id":"g45xqj","src":"/audio/junk-collecting/g45xqj.mp3"},{"id":"n91mqm","src":"/audio/junk-collecting/n91mqm.mp3"},{"id":"m27var","src":"/audio/junk-collecting/m27var.mp3"},{"id":"4rwy7i","src":"/audio/junk-collecting/4rwy7i.mp3"},{"id":"vidph5","src":"/audio/junk-collecting/vidph5.mp3"},{"id":"icovcs","src":"/audio/junk-collecting/icovcs.mp3"},{"id":"17i2z7","src":"/audio/junk-collecting/17i2z7.mp3"},{"id":"g6uvlq","src":"/audio/junk-collecting/g6uvlq.mp3"},{"id":"hqwi54","src":"/audio/junk-collecting/hqwi54.mp3"},{"id":"7xfblo","src":"/audio/junk-collecting/7xfblo.mp3"},{"id":"6bwcsa","src":"/audio/junk-collecting/6bwcsa.mp3"},{"id":"gvudhx","src":"/audio/junk-collecting/gvudhx.mp3"},{"id":"cst8kb","src":"/audio/junk-collecting/cst8kb.mp3"},{"id":"30j2vk","src":"/audio/junk-collecting/30j2vk.mp3"},{"id":"pivid4","src":"/audio/junk-collecting/pivid4.mp3"},{"id":"7arso4","src":"/audio/junk-collecting/7arso4.mp3"},{"id":"1rgy8e","src":"/audio/junk-collecting/1rgy8e.mp3"},{"id":"e9rgx2","src":"/audio/junk-collecting/e9rgx2.mp3"},{"id":"7szt8i","src":"/audio/junk-collecting/7szt8i.mp3"},{"id":"rem840","src":"/audio/junk-collecting/rem840.mp3"},{"id":"mnvod8","src":"/audio/junk-collecting/mnvod8.mp3"},{"id":"7sebso","src":"/audio/junk-collecting/7sebso.mp3"},{"id":"4p246c","src":"/audio/junk-collecting/4p246c.mp3"},{"id":"1wz2ri","src":"/audio/junk-collecting/1wz2ri.mp3"},{"id":"7z3715","src":"/audio/junk-collecting/7z3715.mp3"},{"id":"izdwlk","src":"/audio/junk-collecting/izdwlk.mp3"},{"id":"tj6aa4","src":"/audio/junk-collecting/tj6aa4.mp3"},{"id":"kmul2p","src":"/audio/junk-collecting/kmul2p.mp3"},{"id":"dagi4i","src":"/audio/junk-collecting/dagi4i.mp3"},{"id":"6mi4zr","src":"/audio/junk-collecting/6mi4zr.mp3"},{"id":"jupow2","src":"/audio/junk-collecting/jupow2.mp3"},{"id":"stv866","src":"/audio/junk-collecting/stv866.mp3"},{"id":"yshv1v","src":"/audio/junk-collecting/yshv1v.mp3"},{"id":"hsdm26","src":"/audio/junk-collecting/hsdm26.mp3"},{"id":"kbqbyv","src":"/audio/junk-collecting/kbqbyv.mp3"},{"id":"x2ab2h","src":"/audio/junk-collecting/x2ab2h.mp3"},{"id":"9ld1wq","src":"/audio/junk-collecting/9ld1wq.mp3"},{"id":"iqi84b","src":"/audio/junk-collecting/iqi84b.mp3"},{"id":"epwf0l","src":"/audio/junk-collecting/epwf0l.mp3"},{"id":"h7lfo1","src":"/audio/junk-collecting/h7lfo1.mp3"},{"id":"p020au","src":"/audio/junk-collecting/p020au.mp3"},{"id":"9nz10p","src":"/audio/junk-collecting/9nz10p.mp3"},{"id":"k55s6i","src":"/audio/junk-collecting/k55s6i.mp3"},{"id":"p82erc","src":"/audio/junk-collecting/p82erc.mp3"},{"id":"09tkpx","src":"/audio/junk-collecting/09tkpx.mp3"},{"id":"n7mjzj","src":"/audio/junk-collecting/n7mjzj.mp3"},{"id":"tqt90x","src":"/audio/junk-collecting/tqt90x.mp3"},{"id":"w63qjp","src":"/audio/junk-collecting/w63qjp.mp3"},{"id":"u540ho","src":"/audio/junk-collecting/u540ho.mp3"},{"id":"w81ohy","src":"/audio/junk-collecting/w81ohy.mp3"},{"id":"n9h58l","src":"/audio/junk-collecting/n9h58l.mp3"},{"id":"jtxm8e","src":"/audio/junk-collecting/jtxm8e.mp3"},{"id":"ew9uwi","src":"/audio/junk-collecting/ew9uwi.mp3"},{"id":"9ep2dp","src":"/audio/junk-collecting/9ep2dp.mp3"},{"id":"iigftz","src":"/audio/junk-collecting/iigftz.mp3"}]</script></div>
+</div>
+</body>
+</html>

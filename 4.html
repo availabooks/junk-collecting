@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Second-Hand Second Act</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+<meta name="availabooks-clip-base" content="audio/">
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Going Deeper: Research, Condition, and Fakes</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="rke0cw" data-audio-id="rke0cw">Chapter 4: Going Deeper: Research, Condition, and Fakes</h1><p data-block-id="6j01my" data-audio-id="6j01my">The quick check in Chapter 3 helps you decide what to buy. But once you're home, unpacking your bag at the kitchen table, a new set of questions begins. What exactly is this? Who made it, and when? How would a serious collector describe its condition? Should I clean it? Is it the real thing, or a clever copy? And is it valuable enough that I should ask an expert?</p>
+<p data-block-id="dqtv2s" data-audio-id="dqtv2s">This chapter is about answering those questions well. It's where picking turns from a lucky hunt into real knowledge. You'll learn how to research an item using several sources together, how to describe condition the way collectors do, when cleaning and repair help and when they hurt, how to spot common fakes and reproductions, and when to bring in a specialist. Along the way, you'll start building the kind of expertise that makes every future outing more rewarding.</p>
+<div class="learning" data-block-id="6b88i5" data-audio-id="6b88i5">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Use several research sources together to identify an item and estimate its value.</li>
+<li>Grade an item's condition using common collector terms.</li>
+<li>Decide whether cleaning or repair will raise or lower an item's value.</li>
+<li>Recognize common signs of reproductions and fakes.</li>
+<li>Know when and how to get an expert opinion or a formal appraisal.</li>
+</ol>
+</div>
+</div>
+<h2 data-number="4.1" id="building-a-research-habit" data-block-id="tqdkr2" data-audio-id="tqdkr2"><span class="header-section-number">4.1</span> Building a research habit</h2>
+<p data-block-id="kxmsuj" data-audio-id="kxmsuj">In the aisle, you have a minute or two and a phone. At home, you have time, a bigger screen, and the chance to dig. The secret of good research is <strong>layering</strong>: using several sources together, so each one checks the others. No single source is always right, but when three or four sources agree, you can be confident.</p>
+<p data-block-id="krlruc" data-audio-id="krlruc">Here are the main sources to layer:</p>
+<ul>
+<li data-block-id="oitzql" data-audio-id="oitzql"><strong>Sold listings.</strong> As in Chapter 3, eBay's sold listings are the starting point for most everyday items. At home, you can look more carefully: read descriptions, enlarge photos, compare marks, and note how condition affected each price.</li>
+<li data-block-id="272c6w" data-audio-id="272c6w"><strong>Auction house archives.</strong> LiveAuctioneers, Invaluable, and the websites of individual auction houses show what items sold for at auction, often with detailed descriptions written by specialists. These are especially valuable for antiques, fine art, quality furniture, and higher-end collectibles.</li>
+<li data-block-id="54ef4u" data-audio-id="54ef4u"><strong>WorthPoint.</strong> This subscription service gathers past sales from many sources over many years, and includes a searchable library of marks. If you find yourself researching often, it can be worth the cost, and some public libraries provide free access.</li>
+<li data-block-id="mn0t3h" data-audio-id="mn0t3h"><strong>Price guides and reference books.</strong> For many collecting areas, there are well-respected books on makers, marks, patterns, and history. Price guides go out of date quickly, so treat their prices with caution, but the identification information in a good reference book stays useful for decades. Look for them at your library and used bookstores.</li>
+<li data-block-id="zqko2u" data-audio-id="zqko2u"><strong>Maker histories.</strong> Many companies, both those still operating and those long gone, have histories documented by collector clubs, museums, or enthusiasts. Knowing when a company started, changed its marks, or closed can help you date an item precisely.</li>
+<li data-block-id="eqrm5r" data-audio-id="eqrm5r"><strong>Collector communities.</strong> Online forums, Facebook groups, and collector clubs gather people who know a particular area deeply, often far more than any book. Many are generous with their knowledge.</li>
+</ul>
+<p data-block-id="e7f1e0" data-audio-id="e7f1e0">When you ask a collector community for help, a few habits make it more likely you'll get a good answer:</p>
+<ul>
+<li data-block-id="nb4yli" data-audio-id="nb4yli"><strong>Read the group's rules first.</strong> Many groups have guidelines about how to post and whether price questions are allowed.</li>
+<li data-block-id="uw3zw5" data-audio-id="uw3zw5"><strong>Post clear photos,</strong> including the whole item, the mark, any damage, and measurements.</li>
+<li data-block-id="zzg6i2" data-audio-id="zzg6i2"><strong>Share what you already know.</strong> "I think this is a 1950s American piece based on the mark, but I can't find this exact pattern" shows you've done your homework, and people respond better to that.</li>
+<li data-block-id="6df7fk" data-audio-id="6df7fk"><strong>Say thank you,</strong> and report back if you learn more. Being a good member of these communities pays off over time.</li>
+</ul>
+<p data-block-id="io4c93" data-audio-id="io4c93">Finally, keep a <strong>research file</strong> for your own finds. It can be a folder on your computer, a notebook, or a section of your records spreadsheet. For each interesting item, note what you learned, where you learned it, and what it sold for. Over time, this file becomes your personal reference library, built from real experience, and you'll be amazed how often you look things up in it.</p>
+<h2 data-number="4.2" id="grading-condition" data-block-id="mv0bmw" data-audio-id="mv0bmw"><span class="header-section-number">4.2</span> Grading condition</h2>
+<p data-block-id="y8nb69" data-audio-id="y8nb69">Collectors use a common vocabulary to describe condition, and learning it helps in two ways. When you research, it helps you compare your item fairly with sold examples. When you sell, it helps buyers trust your descriptions.</p>
+<p data-block-id="ex2sab" data-audio-id="ex2sab">The exact terms vary by category, but most collecting areas use some version of this scale:</p>
+<ul>
+<li data-block-id="9hf8n5" data-audio-id="9hf8n5"><strong>Mint:</strong> perfect, as if new, with no flaws at all. Truly mint older items are rare.</li>
+<li data-block-id="nfuauq" data-audio-id="nfuauq"><strong>Near mint:</strong> almost perfect, with only the tiniest flaws visible on close inspection.</li>
+<li data-block-id="w8m5uu" data-audio-id="w8m5uu"><strong>Excellent:</strong> very light wear consistent with careful use; no damage.</li>
+<li data-block-id="qfirv5" data-audio-id="qfirv5"><strong>Very good:</strong> some visible wear, perhaps minor scuffs or light fading, but no significant damage.</li>
+<li data-block-id="qtlc8s" data-audio-id="qtlc8s"><strong>Good:</strong> obvious wear and possibly minor damage, but complete and displayable.</li>
+<li data-block-id="a3wqt2" data-audio-id="a3wqt2"><strong>Fair:</strong> significant wear or damage, but still identifiable and possibly of some interest.</li>
+<li data-block-id="0u3pix" data-audio-id="0u3pix"><strong>Poor:</strong> heavily damaged, incomplete, or mainly useful for parts.</li>
+</ul>
+<p data-block-id="8cbexk" data-audio-id="8cbexk">Different categories have their own standards, and some use more precise systems. Coins and comic books are often graded on detailed numeric scales by professional grading services. Records are graded separately for the vinyl and the sleeve. Books are graded for both the book and its dust jacket, if it has one. Clothing collectors look closely at stains, holes, and alterations. Toy collectors care enormously about original boxes and packaging. As you settle into the areas you enjoy, learn the grading conventions collectors there use.</p>
+<p data-block-id="3c7zv4" data-audio-id="3c7zv4">Above all, <strong>describe flaws honestly and precisely.</strong> Rather than calling something "good condition," say exactly what you see: "Small chip on the underside of the rim, about 1/8 inch, not visible when displayed. Light crazing on the interior. No cracks or repairs." Precise descriptions protect you from unhappy buyers and returns, and they build a reputation that brings buyers back.</p>
+<h2 data-number="4.3" id="clean-it-fix-it-or-leave-it-alone" data-block-id="7pu5pg" data-audio-id="7pu5pg"><span class="header-section-number">4.3</span> Clean it, fix it, or leave it alone?</h2>
+<p data-block-id="eqsiyv" data-audio-id="eqsiyv">This is one of the most important judgment calls in picking, and one of the easiest to get wrong. It's natural to want to make a dusty find look its best. Sometimes a gentle cleaning really does help. But in many cases, the wrong cleaning can wipe out much of an item's value in a few minutes.</p>
+<p data-block-id="cvlo60" data-audio-id="cvlo60"><strong>When cleaning can destroy value:</strong></p>
+<ul>
+<li data-block-id="7l8shh" data-audio-id="7l8shh"><strong>Patina on metal.</strong> Collectors of bronze, copper, brass, and many antiques value the natural surface color that develops over decades. Polishing it away can make a piece look "new" and dramatically lower its value.</li>
+<li data-block-id="5hayyd" data-audio-id="5hayyd"><strong>Original finish on furniture.</strong> Stripping and refinishing an antique piece of furniture often reduces its value to collectors, sometimes severely. Many buyers want the original finish, even if it's worn.</li>
+<li data-block-id="maxtvl" data-audio-id="maxtvl"><strong>Coins.</strong> Cleaning coins almost always lowers their value. Collectors can spot it immediately. Leave coins exactly as you found them.</li>
+<li data-block-id="x69lv8" data-audio-id="x69lv8"><strong>Paper, photographs, and artwork.</strong> Rubbing, erasing, or wetting these can cause permanent damage. Leave serious cleaning of valuable paper and art to professional conservators.</li>
+</ul>
+<p data-block-id="21uod3" data-audio-id="21uod3"><strong>When gentle cleaning usually helps:</strong></p>
+<ul>
+<li data-block-id="bw9v8r" data-audio-id="bw9v8r"><strong>Everyday glass and china</strong> that is simply dusty or grimy can often be washed by hand in lukewarm water with mild dish soap. Avoid the dishwasher, which can fade gold trim and damage glazes. Don't soak pieces with cracks, repairs, or paper labels.</li>
+<li data-block-id="46ce4n" data-audio-id="46ce4n"><strong>Hard plastics and many toys</strong> can often be wiped with a soft, damp cloth.</li>
+<li data-block-id="p76oe6" data-audio-id="p76oe6"><strong>Dust and loose dirt</strong> can usually be brushed or wiped away safely from most items.</li>
+</ul>
+<p data-block-id="756yvh" data-audio-id="756yvh"><strong>Some safe cleaning basics:</strong></p>
+<ul>
+<li data-block-id="yx5ufo" data-audio-id="yx5ufo"><strong>Start with the gentlest method</strong> (a dry soft brush or cloth) and only move to something stronger if needed.</li>
+<li data-block-id="6vpyfy" data-audio-id="6vpyfy"><strong>Test first</strong> on a small, hidden spot.</li>
+<li data-block-id="2049d9" data-audio-id="2049d9"><strong>Avoid harsh chemicals, abrasive cleaners, and scrubbing pads</strong> unless you know exactly what you're doing.</li>
+<li data-block-id="jceoew" data-audio-id="jceoew"><strong>When in doubt, don't.</strong> A buyer can always clean an item later, but nobody can undo a bad cleaning.</li>
+</ul>
+<p data-block-id="30hf8b" data-audio-id="30hf8b"><strong>Repairs and restoration</strong> follow similar logic. A small, professional repair to a valuable piece can sometimes be worth it, and some categories (vintage furniture for everyday use, for example) welcome sensible restoration. But for most collectibles, an unrepaired original is worth more than a repaired one, and an amateur repair can be worse than none. If you do repair something, or buy something that has been repaired, <strong>always disclose the repair</strong> when you sell. It's both honest and, on most platforms, required.</p>
+<h2 data-number="4.4" id="reproductions-fakes-and-red-flags" data-block-id="17ywhb" data-audio-id="17ywhb"><span class="header-section-number">4.4</span> Reproductions, fakes, and red flags</h2>
+<p data-block-id="3983uu" data-audio-id="3983uu">Wherever something becomes valuable, copies follow. Some are honest reproductions, made and originally sold as decorative copies, that later get mistaken for the real thing. Others are deliberate fakes designed to fool buyers. Either way, you need to recognize them.</p>
+<p data-block-id="9c2qtv" data-audio-id="9c2qtv"><strong>Commonly reproduced categories</strong> include:</p>
+<ul>
+<li data-block-id="cuje4d" data-audio-id="cuje4d"><strong>Cast-iron banks, toys, and doorstops,</strong> reproduced widely and often artificially aged.</li>
+<li data-block-id="ifi7jx" data-audio-id="ifi7jx"><strong>Advertising signs,</strong> especially metal signs for well-known soda, oil, and tobacco brands.</li>
+<li data-block-id="r8x7jk" data-audio-id="r8x7jk"><strong>Depression glass and other popular glassware,</strong> some patterns of which have been reproduced in colors and shapes very close to the originals.</li>
+<li data-block-id="ys16hh" data-audio-id="ys16hh"><strong>"Vintage" jewelry,</strong> including copies of signed costume jewelry pieces.</li>
+<li data-block-id="ua7afq" data-audio-id="ua7afq"><strong>Political buttons, sports memorabilia, and autographs,</strong> all frequently faked.</li>
+<li data-block-id="z0ntx9" data-audio-id="z0ntx9"><strong>Art pottery,</strong> including copies of well-known marks applied to unrelated pieces.</li>
+</ul>
+<p data-block-id="tjufet" data-audio-id="tjufet"><strong>Red flags to watch for:</strong></p>
+<ul>
+<li data-block-id="0x3lvk" data-audio-id="0x3lvk"><strong>Too-perfect aging.</strong> Wear that's evenly spread all over, rust in odd places, or "age" that looks painted on.</li>
+<li data-block-id="w5ce4f" data-audio-id="w5ce4f"><strong>Wrong weight or feel.</strong> Reproductions are often lighter or heavier than originals, made from different materials, or rougher in their details.</li>
+<li data-block-id="qk2uuz" data-audio-id="qk2uuz"><strong>Modern construction details.</strong> Phillips-head screws, modern glues, staples, or crisp machine finishing on something claimed to be very old.</li>
+<li data-block-id="yya0tb" data-audio-id="yya0tb"><strong>Inconsistent marks.</strong> Marks that are blurry, misspelled, the wrong size, or in the wrong place compared with known originals.</li>
+<li data-block-id="2tvqqu" data-audio-id="2tvqqu"><strong>Too many of them.</strong> If you suddenly see the same "rare" item at several booths or in many online listings, be suspicious.</li>
+<li data-block-id="poqbni" data-audio-id="poqbni"><strong>A price that seems too good to be true</strong> from a seller who should know better.</li>
+</ul>
+<p data-block-id="7h7zx2" data-audio-id="7h7zx2"><strong>Your tools help here too.</strong> A magnet quickly reveals steel under a "brass" or "bronze" surface. A UV blacklight can reveal modern paint, glue, and repairs, which often glow differently from older surfaces, and it can show areas of a piece that have been touched up. Your loupe helps you compare marks closely against verified examples.</p>
+<p data-block-id="e65q5k" data-audio-id="e65q5k">The best defense, though, is knowledge. The more genuine examples you see and handle, at antique shows, museums, auction previews, and reputable dealers' shops, the more quickly a fake will feel wrong in your hands.</p>
+<div class="note" data-block-id="rbhjwj" data-audio-id="rbhjwj">
+<p><strong>Image placeholder (AI-generated).</strong> Paste this prompt into Gemini:</p>
+<blockquote>
+<p>A retired woman in her early 70s at a kitchen table in the evening, examining a small vintage glass dish under a desk lamp with a jeweler's loupe, a laptop and a stack of reference books beside her. Warm lamplight, realistic photographic style, calm and focused mood, no visible text, logos, or brand names on screens or books.</p>
+</blockquote>
+</div>
+<h2 data-number="4.5" id="when-to-call-an-expert" data-block-id="mfnyuj" data-audio-id="mfnyuj"><span class="header-section-number">4.5</span> When to call an expert</h2>
+<p data-block-id="3rg4c3" data-audio-id="3rg4c3">Most of what you find will be ordinary, and your own research will be enough. But now and then, you may suspect you've found something significant. It's important to know when to stop researching on your own and ask someone who really knows.</p>
+<p data-block-id="pk7qe8" data-audio-id="pk7qe8"><strong>Signs you might have something important:</strong></p>
+<ul>
+<li data-block-id="8iyefg" data-audio-id="8iyefg">Sold examples of similar items have brought hundreds or thousands of dollars.</li>
+<li data-block-id="8rf2db" data-audio-id="8rf2db">The item is signed by, or attributed to, a known artist or maker.</li>
+<li data-block-id="0k3jot" data-audio-id="0k3jot">You can't find anything like it anywhere, and it appears to be high quality.</li>
+<li data-block-id="nacxy0" data-audio-id="nacxy0">Experienced collectors in an online group get excited when you post it.</li>
+</ul>
+<p data-block-id="ot76b1" data-audio-id="ot76b1"><strong>Kinds of experts, and how they differ:</strong></p>
+<ul>
+<li data-block-id="jegouk" data-audio-id="jegouk"><strong>Specialist dealers</strong> know their field deeply and see a lot of material. They can often identify an item quickly. Remember, though, that a dealer may also want to <em>buy</em> it, so their opinion of value isn't fully independent.</li>
+<li data-block-id="yk57bz" data-audio-id="yk57bz"><strong>Auction house specialists</strong> evaluate items they might sell on consignment. Many auction houses will give a free auction estimate if you email clear photos. Their estimate reflects what they think the item could bring at their auction.</li>
+<li data-block-id="xuih5z" data-audio-id="xuih5z"><strong>Appraisers</strong> provide formal, written valuations for a fee, often for insurance, estates, or donations. A qualified appraiser is independent and doesn't buy what they appraise. Professional associations such as the American Society of Appraisers, the Appraisers Association of America, and the International Society of Appraisers list credentialed members. Ask about fees in advance, and be wary of anyone who offers to appraise an item and also buy it.</li>
+</ul>
+<p data-block-id="j2b09w" data-audio-id="j2b09w">For most pickers, a <strong>free auction estimate</strong> is the right first step for a potentially valuable item. Choose an auction house that specializes in that kind of item, send clear photos and measurements, and include any marks and condition details. If the estimate is high, you can then decide whether to consign with them, seek a second opinion, or pay for a formal appraisal.</p>
+<h2 data-number="4.6" id="using-ai-for-deeper-research" data-block-id="kiigtt" data-audio-id="kiigtt"><span class="header-section-number">4.6</span> Using AI for deeper research</h2>
+<p data-block-id="vsf0xb" data-audio-id="vsf0xb">At home, AI chat tools such as ChatGPT, Gemini, and Claude can save you time, as long as you use them wisely.</p>
+<p data-block-id="i0dq0x" data-audio-id="i0dq0x"><strong>Helpful ways to use them:</strong></p>
+<ul>
+<li data-block-id="xjbn3p" data-audio-id="xjbn3p"><strong>Summarize a maker's history.</strong> Ask, "Give me a short history of [maker], including when they were in business and how their marks changed over time." Then check the key facts against a collector club, museum, or reference book.</li>
+<li data-block-id="sfccna" data-audio-id="sfccna"><strong>List known reproductions.</strong> Ask, "What are common reproductions or fakes of [type of item], and how can I tell them apart from originals?" This can give you a checklist to work from, which you should then confirm with reliable sources.</li>
+<li data-block-id="uwhclc" data-audio-id="uwhclc"><strong>Draft questions for experts.</strong> Ask an AI tool to help you write a clear, polite post for a collector forum, or an email to an auction house requesting an estimate.</li>
+<li data-block-id="0c7pnm" data-audio-id="0c7pnm"><strong>Explain unfamiliar terms.</strong> If a reference book or auction listing uses a term you don't know, an AI tool can usually explain it in plain language.</li>
+</ul>
+<p data-block-id="y13sg6" data-audio-id="y13sg6"><strong>Important cautions:</strong></p>
+<ul>
+<li data-block-id="iug8k0" data-audio-id="iug8k0"><strong>AI can be confidently wrong.</strong> It can mix up makers, invent dates, or describe marks that don't exist. Always verify important facts with reliable sources.</li>
+<li data-block-id="kbu4vq" data-audio-id="kbu4vq"><strong>Don't trust AI prices.</strong> As always, check what items have actually sold for.</li>
+<li data-block-id="djazv3" data-audio-id="djazv3"><strong>Never rely on AI to decide whether a valuable item is authentic.</strong> For anything that might be worth serious money, real experts handling the real object, or at least studying detailed photos, are the only reliable judges.</li>
+</ul>
+<div class="tip" data-block-id="fugxd9" data-audio-id="fugxd9">
+<p><strong>Start thinking about your niche.</strong> As you research your first finds, notice which items you enjoy learning about and which keep selling well. You'll pick a specialty in <a href="13.html#choosing-a-specialty" class="book-link">Chapter 13. Choosing a Specialty: Choosing a specialty</a>, and the notes you keep now will make that choice easier.</p>
+</div>
+<p data-block-id="cnlzkf" data-audio-id="cnlzkf">You now have the two core skills that every good picker relies on: a quick check in the aisle, and deeper research at home. In the chapters that follow, you'll put those skills to work in the places where treasures turn up, starting with the most accessible hunting ground of all: the thrift store.</p>
+<script type="application/json" id="audio-manifest">[{"id":"rke0cw","src":"/audio/junk-collecting/rke0cw.mp3"},{"id":"6j01my","src":"/audio/junk-collecting/6j01my.mp3"},{"id":"dqtv2s","src":"/audio/junk-collecting/dqtv2s.mp3"},{"id":"6b88i5","src":"/audio/junk-collecting/6b88i5.mp3"},{"id":"tqdkr2","src":"/audio/junk-collecting/tqdkr2.mp3"},{"id":"kxmsuj","src":"/audio/junk-collecting/kxmsuj.mp3"},{"id":"krlruc","src":"/audio/junk-collecting/krlruc.mp3"},{"id":"oitzql","src":"/audio/junk-collecting/oitzql.mp3"},{"id":"272c6w","src":"/audio/junk-collecting/272c6w.mp3"},{"id":"54ef4u","src":"/audio/junk-collecting/54ef4u.mp3"},{"id":"mn0t3h","src":"/audio/junk-collecting/mn0t3h.mp3"},{"id":"zqko2u","src":"/audio/junk-collecting/zqko2u.mp3"},{"id":"eqrm5r","src":"/audio/junk-collecting/eqrm5r.mp3"},{"id":"e7f1e0","src":"/audio/junk-collecting/e7f1e0.mp3"},{"id":"nb4yli","src":"/audio/junk-collecting/nb4yli.mp3"},{"id":"uw3zw5","src":"/audio/junk-collecting/uw3zw5.mp3"},{"id":"zzg6i2","src":"/audio/junk-collecting/zzg6i2.mp3"},{"id":"6df7fk","src":"/audio/junk-collecting/6df7fk.mp3"},{"id":"io4c93","src":"/audio/junk-collecting/io4c93.mp3"},{"id":"mv0bmw","src":"/audio/junk-collecting/mv0bmw.mp3"},{"id":"y8nb69","src":"/audio/junk-collecting/y8nb69.mp3"},{"id":"ex2sab","src":"/audio/junk-collecting/ex2sab.mp3"},{"id":"9hf8n5","src":"/audio/junk-collecting/9hf8n5.mp3"},{"id":"nfuauq","src":"/audio/junk-collecting/nfuauq.mp3"},{"id":"w8m5uu","src":"/audio/junk-collecting/w8m5uu.mp3"},{"id":"qfirv5","src":"/audio/junk-collecting/qfirv5.mp3"},{"id":"qtlc8s","src":"/audio/junk-collecting/qtlc8s.mp3"},{"id":"a3wqt2","src":"/audio/junk-collecting/a3wqt2.mp3"},{"id":"0u3pix","src":"/audio/junk-collecting/0u3pix.mp3"},{"id":"8cbexk","src":"/audio/junk-collecting/8cbexk.mp3"},{"id":"3c7zv4","src":"/audio/junk-collecting/3c7zv4.mp3"},{"id":"7pu5pg","src":"/audio/junk-collecting/7pu5pg.mp3"},{"id":"eqsiyv","src":"/audio/junk-collecting/eqsiyv.mp3"},{"id":"cvlo60","src":"/audio/junk-collecting/cvlo60.mp3"},{"id":"7l8shh","src":"/audio/junk-collecting/7l8shh.mp3"},{"id":"5hayyd","src":"/audio/junk-collecting/5hayyd.mp3"},{"id":"maxtvl","src":"/audio/junk-collecting/maxtvl.mp3"},{"id":"x69lv8","src":"/audio/junk-collecting/x69lv8.mp3"},{"id":"21uod3","src":"/audio/junk-collecting/21uod3.mp3"},{"id":"bw9v8r","src":"/audio/junk-collecting/bw9v8r.mp3"},{"id":"46ce4n","src":"/audio/junk-collecting/46ce4n.mp3"},{"id":"p76oe6","src":"/audio/junk-collecting/p76oe6.mp3"},{"id":"756yvh","src":"/audio/junk-collecting/756yvh.mp3"},{"id":"yx5ufo","src":"/audio/junk-collecting/yx5ufo.mp3"},{"id":"6vpyfy","src":"/audio/junk-collecting/6vpyfy.mp3"},{"id":"2049d9","src":"/audio/junk-collecting/2049d9.mp3"},{"id":"jceoew","src":"/audio/junk-collecting/jceoew.mp3"},{"id":"30hf8b","src":"/audio/junk-collecting/30hf8b.mp3"},{"id":"17ywhb","src":"/audio/junk-collecting/17ywhb.mp3"},{"id":"3983uu","src":"/audio/junk-collecting/3983uu.mp3"},{"id":"9c2qtv","src":"/audio/junk-collecting/9c2qtv.mp3"},{"id":"cuje4d","src":"/audio/junk-collecting/cuje4d.mp3"},{"id":"ifi7jx","src":"/audio/junk-collecting/ifi7jx.mp3"},{"id":"r8x7jk","src":"/audio/junk-collecting/r8x7jk.mp3"},{"id":"ys16hh","src":"/audio/junk-collecting/ys16hh.mp3"},{"id":"ua7afq","src":"/audio/junk-collecting/ua7afq.mp3"},{"id":"z0ntx9","src":"/audio/junk-collecting/z0ntx9.mp3"},{"id":"tjufet","src":"/audio/junk-collecting/tjufet.mp3"},{"id":"0x3lvk","src":"/audio/junk-collecting/0x3lvk.mp3"},{"id":"w5ce4f","src":"/audio/junk-collecting/w5ce4f.mp3"},{"id":"qk2uuz","src":"/audio/junk-collecting/qk2uuz.mp3"},{"id":"yya0tb","src":"/audio/junk-collecting/yya0tb.mp3"},{"id":"2tvqqu","src":"/audio/junk-collecting/2tvqqu.mp3"},{"id":"poqbni","src":"/audio/junk-collecting/poqbni.mp3"},{"id":"7h7zx2","src":"/audio/junk-collecting/7h7zx2.mp3"},{"id":"e65q5k","src":"/audio/junk-collecting/e65q5k.mp3"},{"id":"rbhjwj","src":"/audio/junk-collecting/rbhjwj.mp3"},{"id":"mfnyuj","src":"/audio/junk-collecting/mfnyuj.mp3"},{"id":"3rg4c3","src":"/audio/junk-collecting/3rg4c3.mp3"},{"id":"pk7qe8","src":"/audio/junk-collecting/pk7qe8.mp3"},{"id":"8iyefg","src":"/audio/junk-collecting/8iyefg.mp3"},{"id":"8rf2db","src":"/audio/junk-collecting/8rf2db.mp3"},{"id":"0k3jot","src":"/audio/junk-collecting/0k3jot.mp3"},{"id":"nacxy0","src":"/audio/junk-collecting/nacxy0.mp3"},{"id":"ot76b1","src":"/audio/junk-collecting/ot76b1.mp3"},{"id":"jegouk","src":"/audio/junk-collecting/jegouk.mp3"},{"id":"yk57bz","src":"/audio/junk-collecting/yk57bz.mp3"},{"id":"xuih5z","src":"/audio/junk-collecting/xuih5z.mp3"},{"id":"j2b09w","src":"/audio/junk-collecting/j2b09w.mp3"},{"id":"kiigtt","src":"/audio/junk-collecting/kiigtt.mp3"},{"id":"vsf0xb","src":"/audio/junk-collecting/vsf0xb.mp3"},{"id":"i0dq0x","src":"/audio/junk-collecting/i0dq0x.mp3"},{"id":"xjbn3p","src":"/audio/junk-collecting/xjbn3p.mp3"},{"id":"sfccna","src":"/audio/junk-collecting/sfccna.mp3"},{"id":"uwhclc","src":"/audio/junk-collecting/uwhclc.mp3"},{"id":"0c7pnm","src":"/audio/junk-collecting/0c7pnm.mp3"},{"id":"y13sg6","src":"/audio/junk-collecting/y13sg6.mp3"},{"id":"iug8k0","src":"/audio/junk-collecting/iug8k0.mp3"},{"id":"kbu4vq","src":"/audio/junk-collecting/kbu4vq.mp3"},{"id":"djazv3","src":"/audio/junk-collecting/djazv3.mp3"},{"id":"fugxd9","src":"/audio/junk-collecting/fugxd9.mp3"},{"id":"cnlzkf","src":"/audio/junk-collecting/cnlzkf.mp3"}]</script></div>
+</div>
+</body>
+</html>

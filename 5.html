@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Second-Hand Second Act</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+<meta name="availabooks-clip-base" content="audio/">
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Thrift Stores and Charity Shops</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="8bvim7" data-audio-id="8bvim7">Chapter 5: Thrift Stores and Charity Shops</h1><p data-block-id="olhs0g" data-audio-id="olhs0g">If there's one place to start picking, it's the thrift store. Thrift stores are open most days of the week, the prices are low enough that a mistake costs you pocket change, and new merchandise comes out of the back room constantly. Every donation bag is a little mystery, and the people pricing it usually have only seconds to decide what each item is worth. That's where your opportunity lies.</p>
+<p data-block-id="olpkr3" data-audio-id="olpkr3">This chapter covers the different kinds of thrift and charity stores, when to visit, how to work a store efficiently, and which departments most often hide underpriced treasures. It also covers church rummage sales, library book sales, and online thrift auctions, and closes with a few words about being a good neighbor in the places you shop.</p>
+<div class="learning" data-block-id="4v6qs7" data-audio-id="4v6qs7">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Describe the main kinds of thrift and charity stores and how each prices items.</li>
+<li>Plan visits around restocking days, color-tag sales, and senior discount days.</li>
+<li>Work a store efficiently, knowing which departments most often hold underpriced items.</li>
+<li>Find and shop church sales, hospital auxiliary shops, and library book sales.</li>
+</ol>
+</div>
+</div>
+<div class="note" data-block-id="15b5rf" data-audio-id="15b5rf">
+<p><strong>Image placeholder (AI-generated).</strong> Paste this prompt into Gemini:</p>
+<blockquote>
+<p>A retired man in his late 60s wearing reading glasses, browsing a well-lit secondhand thrift store aisle filled with glassware, vases, and kitchenware, gently holding up a vintage glass pitcher to the light. Bright, cheerful store lighting, realistic photographic style, curious and hopeful mood, no visible store names, logos, or readable price tags.</p>
+</blockquote>
+</div>
+<h2 data-number="5.1" id="the-thrift-store-landscape" data-block-id="jing38" data-audio-id="jing38"><span class="header-section-number">5.1</span> The thrift store landscape</h2>
+<p data-block-id="tg35oj" data-audio-id="tg35oj">Not all thrift stores are alike, and knowing the differences will help you decide where to spend your time.</p>
+<p data-block-id="oc76n9" data-audio-id="oc76n9"><strong>Large chains.</strong> Goodwill and the Salvation Army are the names most people know, and in many areas you'll also find Savers (called Value Village in some places) and regional chains. These stores are big, organized, and busy. They receive huge volumes of donations, which means there's always something new. On the other hand, many large chains have become more sophisticated over the years. Some have staff who look up prices online, pull promising items for special displays or locked cases, or send the best donations to online auctions instead of putting them on the shelf. You'll still find bargains, plenty of them, but you'll be competing with pricing that's sometimes well informed.</p>
+<p data-block-id="au8mby" data-audio-id="au8mby"><strong>Local charity shops.</strong> Many towns have independent thrift stores run by a local cause: an animal shelter, a food bank, a crisis center, a school. These stores are often staffed by volunteers who price items quickly and generously, without looking anything up. Their volume is smaller, but their prices are often lower and less consistent, and inconsistency is exactly what a picker hopes for.</p>
+<p data-block-id="ugty7q" data-audio-id="ugty7q"><strong>Hospice and hospital auxiliary shops.</strong> These deserve a special mention. Shops that support hospices and hospitals often receive donations from the households of older people, including whole collections of china, linens, jewelry, books, and decor that families donate after a loved one's death or a move into care. That can mean older, higher-quality goods than you'll see at a typical thrift store.</p>
+<p data-block-id="r4en2e" data-audio-id="r4en2e"><strong>Church thrift stores.</strong> Many churches run small shops, sometimes open only a day or two a week. Like other volunteer-run stores, they tend to price by instinct, and their donors are often longtime members of the congregation, so the merchandise can skew older.</p>
+<p data-block-id="tznaim" data-audio-id="tznaim">As a general rule, the more a store depends on volunteers and the less it relies on online price checks, the more likely you are to find something priced well below its value. But the big stores make up for it with sheer volume. A good picker visits both.</p>
+<h2 data-number="5.2" id="timing-your-visits" data-block-id="gj1u2r" data-audio-id="gj1u2r"><span class="header-section-number">5.2</span> Timing your visits</h2>
+<p data-block-id="hjm1ud" data-audio-id="hjm1ud">When you go matters almost as much as where.</p>
+<p data-block-id="asxvxp" data-audio-id="asxvxp"><strong>Restocking.</strong> Every store has a rhythm for bringing new items out to the floor. Some restock all day long; others put out a big batch first thing in the morning or on particular days of the week. The easiest way to learn a store's rhythm is to ask. A friendly "When do you usually put out new things?" at the register is a perfectly normal question, and most staff are happy to answer it. Over a few visits, you'll also start to notice patterns yourself.</p>
+<p data-block-id="janq0v" data-audio-id="janq0v"><strong>Color-tag and half-off days.</strong> Many thrift stores rotate merchandise using colored price tags. Each week, one tag color might be marked down, often by half, and the color changes from week to week. Look for a sign near the entrance or register that announces the week's sale color. Some stores also hold storewide half-off days, often around holidays. These sales won't help much with the very best items, which tend to sell quickly at full price, but they can make a modest find profitable.</p>
+<p data-block-id="gvb8nu" data-audio-id="gvb8nu"><strong>Senior discount days.</strong> Many thrift stores, chains and local shops alike, offer a senior discount on a particular day of the week. Ages and amounts vary, so ask at the register. A regular discount on everything you buy adds up nicely over a year.</p>
+<p data-block-id="vnhf1h" data-audio-id="vnhf1h"><strong>Weekday mornings.</strong> If you can, go on a weekday morning. Stores are quieter, shelves are often freshly stocked, and you'll have more room to look carefully. Weekends tend to be crowded, and the obvious bargains go fast.</p>
+<p data-block-id="1r138j" data-audio-id="1r138j"><strong>How often to visit.</strong> Thrift picking rewards frequency. A store you visit once a month will show you a few weeks' worth of leftovers. A store you visit twice a week will show you most of what comes through it. Many pickers develop a regular loop of three to six stores they can visit in a single morning, and they adjust it as they learn which stores tend to produce good finds.</p>
+<h2 data-number="5.3" id="working-the-store" data-block-id="xnmoiu" data-audio-id="xnmoiu"><span class="header-section-number">5.3</span> Working the store</h2>
+<p data-block-id="lam578" data-audio-id="lam578">Walking into a large thrift store for the first time can be overwhelming: aisles of clothing, walls of shelving, bins of odds and ends. The trick is to have a plan.</p>
+<p data-block-id="541odk" data-audio-id="541odk"><strong>Start where the value is.</strong> Head first for the departments most likely to hold underpriced items for your interests, before other shoppers pick them over. For many pickers, that means housewares, glass, and decor; the jewelry case; books; and the "new arrivals" area if the store has one. Clothing racks are worth a look too, but they're slower to search, so many pickers save them for last.</p>
+<p data-block-id="03rfct" data-audio-id="03rfct"><strong>Skim, then search.</strong> In each section, do a quick first pass looking for shapes, colors, materials, and quality that stand out: the heavy piece of glass among the lightweight ones, the hand-thrown pot among the mass-produced, the solid wood among the particleboard. Then go back and handle the things that caught your eye. This is where the in-the-aisle check from <a href="3.html#does-this-have-value?-a-quick-research-method" class="book-link">Chapter 3. Does This Have Value? A Quick Research Method</a> comes in. Flip it over, look for marks, check the condition, and look it up if you're unsure.</p>
+<p data-block-id="m3msnb" data-audio-id="m3msnb"><strong>Categories that are often underpriced.</strong> Every store is different, but these categories regularly produce good finds:</p>
+<ul>
+<li data-block-id="mixx2j" data-audio-id="mixx2j"><strong>Housewares and glass.</strong> Art pottery, studio pottery, quality glassware, older kitchen tools, vintage Pyrex and other collectible kitchenware, and pieces from well-known makers that volunteers may not recognize.</li>
+<li data-block-id="euy7du" data-audio-id="euy7du"><strong>Books.</strong> Older nonfiction on specialized subjects, first editions, signed copies, vintage children's books, and out-of-print titles can all sell well. Most thrift stores price books by size or format, not by edition.</li>
+<li data-block-id="mor29n" data-audio-id="mor29n"><strong>Records.</strong> Many stores have a bin of vinyl records. Most are common, but certain genres, pressings, and artists bring strong prices.</li>
+<li data-block-id="yyooaa" data-audio-id="yyooaa"><strong>Art and frames.</strong> Original paintings, prints, and even good frames are often underpriced. Check the back of the frame for gallery labels, signatures, or notes.</li>
+<li data-block-id="vf5fp5" data-audio-id="vf5fp5"><strong>Jewelry.</strong> Look in the locked case, but also in bags of "mixed jewelry" hanging on the wall. Costume jewelry from collectible makers, sterling silver pieces, and the occasional piece of real gold turn up more often than you'd think.</li>
+<li data-block-id="m2k8s9" data-audio-id="m2k8s9"><strong>Tools.</strong> Older, well-made hand tools from respected brands can be very desirable to woodworkers and collectors.</li>
+<li data-block-id="98quze" data-audio-id="98quze"><strong>Linens and vintage clothing.</strong> Quality vintage clothing, handmade quilts, embroidered linens, and certain older labels can sell well, though they take more knowledge to judge.</li>
+</ul>
+<p data-block-id="13h8ee" data-audio-id="13h8ee"><strong>Don't skip the locked case.</strong> Items in the display case are usually the ones the staff thought were special, and they're often priced accordingly. But staff can be wrong in both directions. Sometimes the most valuable item in the case is the one they didn't think much of. It costs nothing to ask to see something.</p>
+<p data-block-id="bnfnc3" data-audio-id="bnfnc3"><strong>Think about what's missing.</strong> Experienced pickers also notice the unusual: an odd tool, a strange gadget, an unfamiliar piece of equipment. "What <em>is</em> this?" is often the first step toward a good find, because if you don't recognize it, the volunteer who priced it probably didn't either.</p>
+<div class="note" data-block-id="c12o5m" data-audio-id="c12o5m">
+<p><strong>An illustrative example.</strong> <em>This is a composite example, not a real person.</em> Imagine a retired engineer named Walt who visits the same two thrift stores every Tuesday and Friday. One Friday, in a bin of miscellaneous hardware, he notices a small brass instrument with a hinged cover and a compass needle. It's priced at $4. He doesn't know exactly what it is, but the quality of the machining catches his eye. A photo search on his phone suggests it's a surveyor's or geologist's compass, and sold listings for similar instruments from the same maker range from about $60 to over $150, depending on condition. He buys it, researches it at home, and sells it a few weeks later to a collector of scientific instruments.</p>
+</div>
+<h2 data-number="5.4" id="church-sales-rummage-sales-and-library-book-sales" data-block-id="6omy7i" data-audio-id="6omy7i"><span class="header-section-number">5.4</span> Church sales, rummage sales, and library book sales</h2>
+<p data-block-id="vzc9ky" data-audio-id="vzc9ky">Beyond regular thrift stores, there's a whole world of occasional sales run by churches, clubs, and libraries. They happen less often, but they can be excellent hunting grounds, because the items are donated and the volunteers pricing them are usually trying to raise money quickly, not maximize every sale.</p>
+<p data-block-id="cobje8" data-audio-id="cobje8"><strong>Finding them.</strong> These sales are rarely advertised widely. Look in church bulletins and signs out front, community calendars in local newspapers and websites, posters at the library and grocery store, and local Facebook groups. Once you find a few organizations that hold annual or seasonal sales, put the dates on your calendar.</p>
+<p data-block-id="bcjtk0" data-audio-id="bcjtk0"><strong>Rummage sales.</strong> A church or community rummage sale is like a giant garage sale, often in a fellowship hall or school gym. Many open early on the first day with a crowd waiting at the door. On the last day, many hold a "bag sale," where you can fill a grocery bag with anything you want for a fixed price. Bag sales are wonderful for picking up smaller items, though by then the obvious treasures are usually gone.</p>
+<p data-block-id="6o04iy" data-audio-id="6o04iy"><strong>Library book sales.</strong> Many public libraries have a "Friends of the Library" group that holds book sales, sometimes regularly in a small library shop and sometimes in big annual events. Books are usually priced very low, often a dollar or two, with a bag-sale day at the end. Book dealers often line up early for the best sales, so don't be surprised to see people with scanners and phones working the tables quickly.</p>
+<p data-block-id="shigyh" data-audio-id="shigyh">What sells? In general, collectible books are the minority. Look for first editions of notable titles, signed copies, older and out-of-print nonfiction on specialized subjects (local history, crafts, technical and scientific topics, cookbooks from certain eras), vintage children's books in good condition, and attractive older sets. Ordinary recent bestsellers rarely sell for much, no matter how good they are.</p>
+<p data-block-id="h0p714" data-audio-id="h0p714">Remember that the money from these sales supports a good cause. Even if you're there to find something to resell, you're helping a library, a church, or a charity at the same time.</p>
+<h2 data-number="5.5" id="shopgoodwill-and-online-thrift" data-block-id="07nnuk" data-audio-id="07nnuk"><span class="header-section-number">5.5</span> ShopGoodwill and online thrift</h2>
+<p data-block-id="oaml9m" data-audio-id="oaml9m">Goodwill runs an online auction website called ShopGoodwill, where Goodwill stores from around the country list donated items they think will bring more online than on the shelf. You'll find jewelry, art, collectibles, electronics, and much more, sold auction-style to bidders nationwide.</p>
+<p data-block-id="0hjr4q" data-audio-id="0hjr4q">ShopGoodwill can be a useful source, especially for items in your specialty, but it works differently from walking into a store. You're bidding against other knowledgeable buyers, many of them resellers, so prices are often closer to market value. You also can't handle the item, so you have to judge it from photos and descriptions. And shipping and handling charges can be significant, especially for heavy or fragile items. Some listings offer local pickup, which can help.</p>
+<p data-block-id="fm73te" data-audio-id="fm73te">If you try ShopGoodwill, set your maximum bid in advance based on what similar items have actually sold for, subtract the shipping and any other costs, and stick to it. We'll talk more about bidding discipline in <a href="9.html#auctions:-live,-online,-and-storage-units" class="book-link">Chapter 9. Auctions: Live, Online, and Storage Units</a>. Other thrift organizations and charity groups also run online sales or list items on general marketplaces, so keep an eye out for those in your area as well.</p>
+<h2 data-number="5.6" id="etiquette-and-goodwill" data-block-id="io8l37" data-audio-id="io8l37"><span class="header-section-number">5.6</span> Etiquette and goodwill</h2>
+<p data-block-id="9waxic" data-audio-id="9waxic">Thrift stores and charity sales exist to support a cause, whether that's job training, a local shelter, a church, or a library. It's worth keeping that in mind as a picker.</p>
+<ul>
+<li data-block-id="5wyzkn" data-audio-id="5wyzkn"><strong>Be courteous to staff and volunteers.</strong> They're often busy, and many are volunteering their time. A friendly word goes a long way, and the staff at a store you visit often will remember you.</li>
+<li data-block-id="qg68mg" data-audio-id="qg68mg"><strong>Don't argue about prices.</strong> In most thrift stores, prices are fixed. If you think something is overpriced, simply pass on it.</li>
+<li data-block-id="50tauu" data-audio-id="50tauu"><strong>Be considerate of other shoppers.</strong> Don't hoard items in your cart while you decide, crowd others out of an aisle, or snatch things from the cart as it comes out of the back room. Stores sometimes set rules about this, and good pickers follow them.</li>
+<li data-block-id="xnjs09" data-audio-id="xnjs09"><strong>Consider giving back.</strong> Many pickers donate items that didn't sell, and some volunteer at the shops they love. It's a nice way to keep the cycle going.</li>
+</ul>
+<p data-block-id="pm3swk" data-audio-id="pm3swk">[Author story? A favorite thrift find.]</p>
+<h2 data-number="5.7" id="where-ai-comes-in" data-block-id="yz8t4m" data-audio-id="yz8t4m"><span class="header-section-number">5.7</span> Where AI comes in</h2>
+<p data-block-id="ox2nnz" data-audio-id="ox2nnz">Thrift stores are where most beginners first reach for their phones, and that's a good instinct.</p>
+<ul>
+<li data-block-id="0l72ct" data-audio-id="0l72ct"><strong>Photo identification in the aisle.</strong> If you find something you don't recognize, take a photo with Google Lens or a similar app to get a name or a maker to start with. It works especially well on distinctive shapes, patterns, and marks.</li>
+<li data-block-id="rcsuiq" data-audio-id="rcsuiq"><strong>Ask an AI chat tool what to look for.</strong> Tools like ChatGPT, Gemini, or Claude can explain what a mark might mean, suggest search terms, or tell you which details to check before you buy. A question like "What should I check on a vintage glass pitcher to tell if it's collectible?" can get you useful pointers in seconds.</li>
+<li data-block-id="juh6yk" data-audio-id="juh6yk"><strong>Then check sold prices.</strong> Whatever an AI tool suggests, the final decision should rest on what similar items have actually <em>sold</em> for. AI tools sometimes identify things incorrectly or guess prices that are far too high or too low. Use them as a starting point, and let real sold listings make the call.</li>
+</ul>
+<p data-block-id="onifrj" data-audio-id="onifrj">With a little practice, you'll be able to walk into a thrift store, scan the shelves, spot the handful of items worth a closer look, and know within a couple of minutes whether to buy. That skill carries over to every other kind of sale in this book, starting with the garage and yard sales in the next chapter.</p>
+<script type="application/json" id="audio-manifest">[{"id":"8bvim7","src":"/audio/junk-collecting/8bvim7.mp3"},{"id":"olhs0g","src":"/audio/junk-collecting/olhs0g.mp3"},{"id":"olpkr3","src":"/audio/junk-collecting/olpkr3.mp3"},{"id":"4v6qs7","src":"/audio/junk-collecting/4v6qs7.mp3"},{"id":"15b5rf","src":"/audio/junk-collecting/15b5rf.mp3"},{"id":"jing38","src":"/audio/junk-collecting/jing38.mp3"},{"id":"tg35oj","src":"/audio/junk-collecting/tg35oj.mp3"},{"id":"oc76n9","src":"/audio/junk-collecting/oc76n9.mp3"},{"id":"au8mby","src":"/audio/junk-collecting/au8mby.mp3"},{"id":"ugty7q","src":"/audio/junk-collecting/ugty7q.mp3"},{"id":"r4en2e","src":"/audio/junk-collecting/r4en2e.mp3"},{"id":"tznaim","src":"/audio/junk-collecting/tznaim.mp3"},{"id":"gj1u2r","src":"/audio/junk-collecting/gj1u2r.mp3"},{"id":"hjm1ud","src":"/audio/junk-collecting/hjm1ud.mp3"},{"id":"asxvxp","src":"/audio/junk-collecting/asxvxp.mp3"},{"id":"janq0v","src":"/audio/junk-collecting/janq0v.mp3"},{"id":"gvb8nu","src":"/audio/junk-collecting/gvb8nu.mp3"},{"id":"vnhf1h","src":"/audio/junk-collecting/vnhf1h.mp3"},{"id":"1r138j","src":"/audio/junk-collecting/1r138j.mp3"},{"id":"xnmoiu","src":"/audio/junk-collecting/xnmoiu.mp3"},{"id":"lam578","src":"/audio/junk-collecting/lam578.mp3"},{"id":"541odk","src":"/audio/junk-collecting/541odk.mp3"},{"id":"03rfct","src":"/audio/junk-collecting/03rfct.mp3"},{"id":"m3msnb","src":"/audio/junk-collecting/m3msnb.mp3"},{"id":"mixx2j","src":"/audio/junk-collecting/mixx2j.mp3"},{"id":"euy7du","src":"/audio/junk-collecting/euy7du.mp3"},{"id":"mor29n","src":"/audio/junk-collecting/mor29n.mp3"},{"id":"yyooaa","src":"/audio/junk-collecting/yyooaa.mp3"},{"id":"vf5fp5","src":"/audio/junk-collecting/vf5fp5.mp3"},{"id":"m2k8s9","src":"/audio/junk-collecting/m2k8s9.mp3"},{"id":"98quze","src":"/audio/junk-collecting/98quze.mp3"},{"id":"13h8ee","src":"/audio/junk-collecting/13h8ee.mp3"},{"id":"bnfnc3","src":"/audio/junk-collecting/bnfnc3.mp3"},{"id":"c12o5m","src":"/audio/junk-collecting/c12o5m.mp3"},{"id":"6omy7i","src":"/audio/junk-collecting/6omy7i.mp3"},{"id":"vzc9ky","src":"/audio/junk-collecting/vzc9ky.mp3"},{"id":"cobje8","src":"/audio/junk-collecting/cobje8.mp3"},{"id":"bcjtk0","src":"/audio/junk-collecting/bcjtk0.mp3"},{"id":"6o04iy","src":"/audio/junk-collecting/6o04iy.mp3"},{"id":"shigyh","src":"/audio/junk-collecting/shigyh.mp3"},{"id":"h0p714","src":"/audio/junk-collecting/h0p714.mp3"},{"id":"07nnuk","src":"/audio/junk-collecting/07nnuk.mp3"},{"id":"oaml9m","src":"/audio/junk-collecting/oaml9m.mp3"},{"id":"0hjr4q","src":"/audio/junk-collecting/0hjr4q.mp3"},{"id":"fm73te","src":"/audio/junk-collecting/fm73te.mp3"},{"id":"io8l37","src":"/audio/junk-collecting/io8l37.mp3"},{"id":"9waxic","src":"/audio/junk-collecting/9waxic.mp3"},{"id":"5wyzkn","src":"/audio/junk-collecting/5wyzkn.mp3"},{"id":"qg68mg","src":"/audio/junk-collecting/qg68mg.mp3"},{"id":"50tauu","src":"/audio/junk-collecting/50tauu.mp3"},{"id":"xnjs09","src":"/audio/junk-collecting/xnjs09.mp3"},{"id":"pm3swk","src":"/audio/junk-collecting/pm3swk.mp3"},{"id":"yz8t4m","src":"/audio/junk-collecting/yz8t4m.mp3"},{"id":"ox2nnz","src":"/audio/junk-collecting/ox2nnz.mp3"},{"id":"0l72ct","src":"/audio/junk-collecting/0l72ct.mp3"},{"id":"rcsuiq","src":"/audio/junk-collecting/rcsuiq.mp3"},{"id":"juh6yk","src":"/audio/junk-collecting/juh6yk.mp3"},{"id":"onifrj","src":"/audio/junk-collecting/onifrj.mp3"}]</script></div>
+</div>
+</body>
+</html>

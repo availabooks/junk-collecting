@@ -1,0 +1,599 @@
+{
+  "title": "Second-Hand Second Act",
+  "authors": [
+    "Gove Allen"
+  ],
+  "audioEnabled": true,
+  "appSlug": "junk-collecting",
+  "versions": {
+    "default": {
+      "chapters": [
+        {
+          "id": "why-picking",
+          "title": "Why Picking? A Hobby for the Second Act",
+          "filename": "1.html"
+        },
+        {
+          "id": "toolkit-and-habits",
+          "title": "The Picker's Toolkit and Habits",
+          "filename": "2.html"
+        },
+        {
+          "id": "does-this-have-value",
+          "title": "Does This Have Value? A Quick Research Method",
+          "filename": "3.html"
+        },
+        {
+          "id": "research-condition-and-fakes",
+          "title": "Going Deeper: Research, Condition, and Fakes",
+          "filename": "4.html"
+        },
+        {
+          "id": "thrift-stores",
+          "title": "Thrift Stores and Charity Shops",
+          "filename": "5.html"
+        },
+        {
+          "id": "garage-and-yard-sales",
+          "title": "Garage, Yard, and Community Sales",
+          "filename": "6.html"
+        },
+        {
+          "id": "estate-sales",
+          "title": "Estate Sales",
+          "filename": "7.html"
+        },
+        {
+          "id": "antique-stores-and-flea-markets",
+          "title": "Antique Stores, Antique Malls, and Flea Markets",
+          "filename": "8.html"
+        },
+        {
+          "id": "auctions",
+          "title": "Auctions: Live, Online, and Storage Units",
+          "filename": "9.html"
+        },
+        {
+          "id": "online-classifieds-and-free-finds",
+          "title": "Online Classifieds, Free Stuff, and Curb Finds",
+          "filename": "10.html"
+        },
+        {
+          "id": "selling-online",
+          "title": "Selling Online",
+          "filename": "11.html"
+        },
+        {
+          "id": "specialized-buyers",
+          "title": "Selling to Specialized Buyers",
+          "filename": "12.html"
+        },
+        {
+          "id": "choosing-a-specialty",
+          "title": "Choosing a Specialty",
+          "filename": "13.html"
+        },
+        {
+          "id": "money-taxes-and-rules",
+          "title": "Money, Taxes, and the Rules",
+          "filename": "14.html"
+        },
+        {
+          "id": "keeping-it-fun",
+          "title": "Keeping It Fun and Sustainable",
+          "filename": "15.html"
+        }
+      ]
+    }
+  },
+  "subtitle": "A Retiree's Guide to Finding Hidden Treasure and Reselling It for Fun and Profit",
+  "chapters": [
+    {
+      "label": "Chapter 1",
+      "id": "why-picking",
+      "href": "1.html",
+      "text": "Why Picking? A Hobby for the Second Act",
+      "sections": [
+        {
+          "text": "1.1 What picking is (and isn't)",
+          "id": "what-picking-is-and-isnt"
+        },
+        {
+          "text": "1.2 Why retirement is a great time to start",
+          "id": "why-retirement-is-a-great-time-to-start"
+        },
+        {
+          "text": "1.3 Hobby, side income, or somewhere in between",
+          "id": "hobby-side-income-or-somewhere-in-between"
+        },
+        {
+          "text": "1.4 Realistic expectations",
+          "id": "realistic-expectations"
+        },
+        {
+          "text": "1.5 Where AI fits in",
+          "id": "where-ai-fits-in"
+        },
+        {
+          "text": "1.6 How this book is organized",
+          "id": "how-this-book-is-organized"
+        }
+      ],
+      "contentHash": "69e7f2294c5b"
+    },
+    {
+      "label": "Chapter 2",
+      "id": "toolkit-and-habits",
+      "href": "2.html",
+      "text": "The Picker's Toolkit and Habits",
+      "sections": [
+        {
+          "text": "2.1 Your starting budget",
+          "id": "your-starting-budget"
+        },
+        {
+          "text": "2.2 The basic kit",
+          "id": "the-basic-kit"
+        },
+        {
+          "text": "2.3 Your car as a mobile office",
+          "id": "your-car-as-a-mobile-office"
+        },
+        {
+          "text": "2.4 Keeping records from day one",
+          "id": "keeping-records-from-day-one"
+        },
+        {
+          "text": "2.5 Staying safe and comfortable",
+          "id": "staying-safe-and-comfortable"
+        },
+        {
+          "text": "2.6 Where AI comes in",
+          "id": "where-ai-comes-in"
+        }
+      ],
+      "contentHash": "29ebe952051c"
+    },
+    {
+      "label": "Chapter 3",
+      "id": "does-this-have-value",
+      "href": "3.html",
+      "text": "Does This Have Value? A Quick Research Method",
+      "sections": [
+        {
+          "text": "3.1 The one-minute check",
+          "id": "the-one-minute-check"
+        },
+        {
+          "text": "3.2 Marks, labels, and signatures",
+          "id": "marks-labels-and-signatures"
+        },
+        {
+          "text": "3.3 Materials and construction",
+          "id": "materials-and-construction"
+        },
+        {
+          "text": "3.4 Age clues",
+          "id": "age-clues"
+        },
+        {
+          "text": "3.5 Condition at a glance",
+          "id": "condition-at-a-glance"
+        },
+        {
+          "text": "3.6 Looking up sold prices on your phone",
+          "id": "looking-up-sold-prices-on-your-phone"
+        },
+        {
+          "text": "3.7 Using photo identification and AI tools",
+          "id": "using-photo-identification-and-ai-tools"
+        }
+      ],
+      "contentHash": "82d4f48cc113"
+    },
+    {
+      "label": "Chapter 4",
+      "id": "research-condition-and-fakes",
+      "href": "4.html",
+      "text": "Going Deeper: Research, Condition, and Fakes",
+      "sections": [
+        {
+          "text": "4.1 Building a research habit",
+          "id": "building-a-research-habit"
+        },
+        {
+          "text": "4.2 Grading condition",
+          "id": "grading-condition"
+        },
+        {
+          "text": "4.3 Clean it, fix it, or leave it alone?",
+          "id": "clean-it-fix-it-or-leave-it-alone"
+        },
+        {
+          "text": "4.4 Reproductions, fakes, and red flags",
+          "id": "reproductions-fakes-and-red-flags"
+        },
+        {
+          "text": "4.5 When to call an expert",
+          "id": "when-to-call-an-expert"
+        },
+        {
+          "text": "4.6 Using AI for deeper research",
+          "id": "using-ai-for-deeper-research"
+        }
+      ],
+      "contentHash": "afa8b983c3c2"
+    },
+    {
+      "label": "Chapter 5",
+      "id": "thrift-stores",
+      "href": "5.html",
+      "text": "Thrift Stores and Charity Shops",
+      "sections": [
+        {
+          "text": "5.1 The thrift store landscape",
+          "id": "the-thrift-store-landscape"
+        },
+        {
+          "text": "5.2 Timing your visits",
+          "id": "timing-your-visits"
+        },
+        {
+          "text": "5.3 Working the store",
+          "id": "working-the-store"
+        },
+        {
+          "text": "5.4 Church sales, rummage sales, and library book sales",
+          "id": "church-sales-rummage-sales-and-library-book-sales"
+        },
+        {
+          "text": "5.5 ShopGoodwill and online thrift",
+          "id": "shopgoodwill-and-online-thrift"
+        },
+        {
+          "text": "5.6 Etiquette and goodwill",
+          "id": "etiquette-and-goodwill"
+        },
+        {
+          "text": "5.7 Where AI comes in",
+          "id": "where-ai-comes-in"
+        }
+      ],
+      "contentHash": "9107cd5ec0e2"
+    },
+    {
+      "label": "Chapter 6",
+      "id": "garage-and-yard-sales",
+      "href": "6.html",
+      "text": "Garage, Yard, and Community Sales",
+      "sections": [
+        {
+          "text": "6.1 Finding sales",
+          "id": "finding-sales"
+        },
+        {
+          "text": "6.2 Planning your route",
+          "id": "planning-your-route"
+        },
+        {
+          "text": "6.3 Reading a sale quickly",
+          "id": "reading-a-sale-quickly"
+        },
+        {
+          "text": "6.4 Negotiating kindly",
+          "id": "negotiating-kindly"
+        },
+        {
+          "text": "6.5 \"Anything else you're selling?\"",
+          "id": "anything-else-youre-selling"
+        },
+        {
+          "text": "6.6 Where AI comes in",
+          "id": "where-ai-comes-in"
+        }
+      ],
+      "contentHash": "c683ea99fea4"
+    },
+    {
+      "label": "Chapter 7",
+      "id": "estate-sales",
+      "href": "7.html",
+      "text": "Estate Sales",
+      "sections": [
+        {
+          "text": "7.1 How estate sales work",
+          "id": "how-estate-sales-work"
+        },
+        {
+          "text": "7.2 Finding and choosing sales",
+          "id": "finding-and-choosing-sales"
+        },
+        {
+          "text": "7.3 Day one versus discount days",
+          "id": "day-one-versus-discount-days"
+        },
+        {
+          "text": "7.4 Working the house",
+          "id": "working-the-house"
+        },
+        {
+          "text": "7.5 Family-run sales, buyouts, and house calls",
+          "id": "family-run-sales-buyouts-and-house-calls"
+        },
+        {
+          "text": "7.6 Where AI comes in",
+          "id": "where-ai-comes-in"
+        }
+      ],
+      "contentHash": "960ced353992"
+    },
+    {
+      "label": "Chapter 8",
+      "id": "antique-stores-and-flea-markets",
+      "href": "8.html",
+      "text": "Antique Stores, Antique Malls, and Flea Markets",
+      "sections": [
+        {
+          "text": "8.1 Why bargains still exist here",
+          "id": "why-bargains-still-exist-here"
+        },
+        {
+          "text": "8.2 Antique stores and malls",
+          "id": "antique-stores-and-malls"
+        },
+        {
+          "text": "8.3 Flea markets and swap meets",
+          "id": "flea-markets-and-swap-meets"
+        },
+        {
+          "text": "8.4 Building dealer relationships",
+          "id": "building-dealer-relationships"
+        },
+        {
+          "text": "8.5 Where AI comes in",
+          "id": "where-ai-comes-in"
+        }
+      ],
+      "contentHash": "845effcfd598"
+    },
+    {
+      "label": "Chapter 9",
+      "id": "auctions",
+      "href": "9.html",
+      "text": "Auctions: Live, Online, and Storage Units",
+      "sections": [
+        {
+          "text": "9.1 Live auctions",
+          "id": "live-auctions"
+        },
+        {
+          "text": "9.2 Online auction platforms",
+          "id": "online-auction-platforms"
+        },
+        {
+          "text": "9.3 Fees and the true cost",
+          "id": "fees-and-the-true-cost"
+        },
+        {
+          "text": "9.4 Bidding discipline",
+          "id": "bidding-discipline"
+        },
+        {
+          "text": "9.5 Storage-unit auctions",
+          "id": "storage-unit-auctions"
+        },
+        {
+          "text": "9.6 Where AI comes in",
+          "id": "where-ai-comes-in"
+        }
+      ],
+      "contentHash": "77cf14f3bc5b"
+    },
+    {
+      "label": "Chapter 10",
+      "id": "online-classifieds-and-free-finds",
+      "href": "10.html",
+      "text": "Online Classifieds, Free Stuff, and Curb Finds",
+      "sections": [
+        {
+          "text": "10.1 The main platforms",
+          "id": "the-main-platforms"
+        },
+        {
+          "text": "10.2 Searching smart",
+          "id": "searching-smart"
+        },
+        {
+          "text": "10.3 Messaging and negotiating",
+          "id": "messaging-and-negotiating"
+        },
+        {
+          "text": "10.4 Meeting safely",
+          "id": "meeting-safely"
+        },
+        {
+          "text": "10.5 Avoiding scams",
+          "id": "avoiding-scams"
+        },
+        {
+          "text": "10.6 Free finds",
+          "id": "free-finds"
+        },
+        {
+          "text": "10.7 Where AI comes in",
+          "id": "where-ai-comes-in"
+        }
+      ],
+      "contentHash": "eba3be6449cd"
+    },
+    {
+      "label": "Chapter 11",
+      "id": "selling-online",
+      "href": "11.html",
+      "text": "Selling Online",
+      "sections": [
+        {
+          "text": "11.1 Choosing where to sell",
+          "id": "choosing-where-to-sell"
+        },
+        {
+          "text": "11.2 Pricing to sell",
+          "id": "pricing-to-sell"
+        },
+        {
+          "text": "11.3 Photos that sell",
+          "id": "photos-that-sell"
+        },
+        {
+          "text": "11.4 Listings that get found",
+          "id": "listings-that-get-found"
+        },
+        {
+          "text": "11.5 Packing and shipping",
+          "id": "packing-and-shipping"
+        },
+        {
+          "text": "11.6 Where AI comes in",
+          "id": "where-ai-comes-in"
+        }
+      ],
+      "contentHash": "7d5671f6c6be"
+    },
+    {
+      "label": "Chapter 12",
+      "id": "specialized-buyers",
+      "href": "12.html",
+      "text": "Selling to Specialized Buyers",
+      "sections": [
+        {
+          "text": "12.1 Why the right buyer matters",
+          "id": "why-the-right-buyer-matters"
+        },
+        {
+          "text": "12.2 Specialist dealers",
+          "id": "specialist-dealers"
+        },
+        {
+          "text": "12.3 Collectors and their clubs",
+          "id": "collectors-and-their-clubs"
+        },
+        {
+          "text": "12.4 Specialty and regional auction houses",
+          "id": "specialty-and-regional-auction-houses"
+        },
+        {
+          "text": "12.5 Consignment shops and antique-mall booths",
+          "id": "consignment-shops-and-antique-mall-booths"
+        },
+        {
+          "text": "12.6 Shows and markets as a seller",
+          "id": "shows-and-markets-as-a-seller"
+        },
+        {
+          "text": "12.7 Where AI comes in",
+          "id": "where-ai-comes-in"
+        }
+      ],
+      "contentHash": "4759ba09935e"
+    },
+    {
+      "label": "Chapter 13",
+      "id": "choosing-a-specialty",
+      "href": "13.html",
+      "text": "Choosing a Specialty",
+      "sections": [
+        {
+          "text": "13.1 Why specialize?",
+          "id": "why-specialize"
+        },
+        {
+          "text": "13.2 What to weigh",
+          "id": "what-to-weigh"
+        },
+        {
+          "text": "13.3 A tour of common specialties",
+          "id": "a-tour-of-common-specialties"
+        },
+        {
+          "text": "13.4 Building expertise",
+          "id": "building-expertise"
+        },
+        {
+          "text": "13.5 Where AI comes in",
+          "id": "where-ai-comes-in"
+        }
+      ],
+      "contentHash": "0673d348fbec"
+    },
+    {
+      "label": "Chapter 14",
+      "id": "money-taxes-and-rules",
+      "href": "14.html",
+      "text": "Money, Taxes, and the Rules",
+      "sections": [
+        {
+          "text": "14.1 Tracking your money",
+          "id": "tracking-your-money"
+        },
+        {
+          "text": "14.2 Hobby or business: the general tax picture",
+          "id": "hobby-or-business-the-general-tax-picture"
+        },
+        {
+          "text": "14.3 Payment platforms and tax forms",
+          "id": "payment-platforms-and-tax-forms"
+        },
+        {
+          "text": "14.4 Sales tax and resale certificates",
+          "id": "sales-tax-and-resale-certificates"
+        },
+        {
+          "text": "14.5 Items you shouldn't sell",
+          "id": "items-you-shouldnt-sell"
+        },
+        {
+          "text": "14.6 Buying and selling ethically",
+          "id": "buying-and-selling-ethically"
+        },
+        {
+          "text": "14.7 Where AI comes in",
+          "id": "where-ai-comes-in"
+        }
+      ],
+      "contentHash": "79d57a0820b5"
+    },
+    {
+      "label": "Chapter 15",
+      "id": "keeping-it-fun",
+      "href": "15.html",
+      "text": "Keeping It Fun and Sustainable",
+      "sections": [
+        {
+          "text": "15.1 Pacing yourself",
+          "id": "pacing-yourself"
+        },
+        {
+          "text": "15.2 Keeping inventory under control",
+          "id": "keeping-inventory-under-control"
+        },
+        {
+          "text": "15.3 Sharing the hobby",
+          "id": "sharing-the-hobby"
+        },
+        {
+          "text": "15.4 Growing, shrinking, or stepping back",
+          "id": "growing-shrinking-or-stepping-back"
+        },
+        {
+          "text": "15.5 Looking back on the journey",
+          "id": "looking-back-on-the-journey"
+        },
+        {
+          "text": "15.6 Where AI comes in",
+          "id": "where-ai-comes-in"
+        }
+      ],
+      "contentHash": "84efe4738240"
+    }
+  ]
+}
