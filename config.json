@@ -3,6 +3,7 @@
   "authors": [
     "Gove Allen"
   ],
+  "audioEnabled": true,
   "appSlug": "junk-collecting",
   "versions": {
     "default": {
