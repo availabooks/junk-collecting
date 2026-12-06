@@ -48,6 +48,20 @@
   "voice": "academic_professor_refined",
   "role": "heading"
  },
+ "48yp60": {
+  "bytes": 968483,
+  "ms": 60526,
+  "added": "2026-12-06",
+  "voice": "adventurous_food_traveler",
+  "role": "body"
+ },
+ "6jzk2o": {
+  "bytes": 423873,
+  "ms": 26488,
+  "added": "2026-12-06",
+  "voice": "adventurous_food_traveler",
+  "role": "body"
+ },
  "78nkde": {
   "bytes": 400467,
   "ms": 25025,
@@ -121,6 +135,13 @@
  "flbc3s": {
   "bytes": 730237,
   "ms": 45636,
+  "added": "2026-12-06",
+  "voice": "adventurous_food_traveler",
+  "role": "body"
+ },
+ "g1o688": {
+  "bytes": 473610,
+  "ms": 29597,
   "added": "2026-12-06",
   "voice": "adventurous_food_traveler",
   "role": "body"
