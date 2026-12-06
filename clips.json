@@ -1,4 +1,11 @@
 {
+ "1hamfx": {
+  "bytes": 806315,
+  "ms": 50390,
+  "added": "2026-12-06",
+  "voice": "adventurous_food_traveler",
+  "role": "body"
+ },
  "1onj9n": {
   "bytes": 1040781,
   "ms": 65045,
@@ -93,6 +100,13 @@
  "k6f3g8": {
   "bytes": 1070456,
   "ms": 66900,
+  "added": "2026-12-06",
+  "voice": "adventurous_food_traveler",
+  "role": "body"
+ },
+ "p2gkk9": {
+  "bytes": 767017,
+  "ms": 47935,
   "added": "2026-12-06",
   "voice": "adventurous_food_traveler",
   "role": "body"
