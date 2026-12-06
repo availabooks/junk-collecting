@@ -1,5 +1,5 @@
 {
-  "title": "Junk Collecting",
+  "title": "Second-Hand Second Act",
   "authors": [
     "Gove Allen"
   ],
@@ -8,11 +8,82 @@
     "default": {
       "chapters": [
         {
-          "id": "coming-soon",
-          "title": "Coming Soon",
+          "id": "why-picking",
+          "title": "Why Picking? A Hobby for the Second Act",
           "filename": "1.html"
+        },
+        {
+          "id": "toolkit-and-habits",
+          "title": "The Picker's Toolkit and Habits",
+          "filename": "2.html"
+        },
+        {
+          "id": "does-this-have-value",
+          "title": "Does This Have Value? A Quick Research Method",
+          "filename": "3.html"
+        },
+        {
+          "id": "research-condition-and-fakes",
+          "title": "Going Deeper: Research, Condition, and Fakes",
+          "filename": "4.html"
+        },
+        {
+          "id": "thrift-stores",
+          "title": "Thrift Stores and Charity Shops",
+          "filename": "5.html"
+        },
+        {
+          "id": "garage-and-yard-sales",
+          "title": "Garage, Yard, and Community Sales",
+          "filename": "6.html"
+        },
+        {
+          "id": "estate-sales",
+          "title": "Estate Sales",
+          "filename": "7.html"
+        },
+        {
+          "id": "antique-stores-and-flea-markets",
+          "title": "Antique Stores, Antique Malls, and Flea Markets",
+          "filename": "8.html"
+        },
+        {
+          "id": "auctions",
+          "title": "Auctions: Live, Online, and Storage Units",
+          "filename": "9.html"
+        },
+        {
+          "id": "online-classifieds-and-free-finds",
+          "title": "Online Classifieds, Free Stuff, and Curb Finds",
+          "filename": "10.html"
+        },
+        {
+          "id": "selling-online",
+          "title": "Selling Online",
+          "filename": "11.html"
+        },
+        {
+          "id": "specialized-buyers",
+          "title": "Selling to Specialized Buyers",
+          "filename": "12.html"
+        },
+        {
+          "id": "choosing-a-specialty",
+          "title": "Choosing a Specialty",
+          "filename": "13.html"
+        },
+        {
+          "id": "money-taxes-and-rules",
+          "title": "Money, Taxes, and the Rules",
+          "filename": "14.html"
+        },
+        {
+          "id": "keeping-it-fun",
+          "title": "Keeping It Fun and Sustainable",
+          "filename": "15.html"
         }
       ]
     }
-  }
+  },
+  "subtitle": "A Retiree's Guide to Finding Hidden Treasure and Reselling It for Fun and Profit"
 }

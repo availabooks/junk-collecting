@@ -16,39 +16,48 @@ branches, `.claude/skills/availabooks/` or `.github/workflows/`, and don't merge
 file wins for this book.
 <!-- availabooks:end -->
 
-## Start here: plan the book with the author
-
-This book is brand new. Before doing anything else, interview the author, then make a first pass at the book by creating its chapter files. Remove this section once that's done.
-
-### 1. Interview the author
-
-Ask these questions in conversation, one or two at a time, and follow up where an answer is vague. Don't guess at an answer the author hasn't given.
-
-1. **Title.** Is the title above the one they want, or a working title? Is there a subtitle?
-2. **Description.** What will the book cover? Who is it for, and what should a reader be able to do after reading it?
-3. **Chapters.** About how many chapters should it have? Do they already have a list of topics or an outline (if it's in a file, ask where)?
-4. **Class.** Will the book support a particular class? If so, which one, at what level, and how many weeks does the class run? Should the chapters map to the weeks (for example, one chapter a week, or some weeks with two)?
-5. **AI.** How should AI be used in the book? For example, as a topic the book teaches, as a recurring sidebar, as exercises where readers work with an AI tool, or not at all. Are there rules for how readers should and shouldn't use AI?
-
-Before moving on, read the answers back to the author as a short summary and ask them to confirm or correct it.
-
-### 2. Make the first pass: one file per chapter
-
-Build the book's chapter files from the interview, without writing the chapters themselves yet.
-
-- Create one file per chapter in `chapters/`, named with a two-digit number and a short slug (`01-introduction.md`, `02-market-structure.md`, ...), and delete the placeholder chapter the book started with.
-- In each file, write a summary of what that chapter will cover: its main topics in the order they'll appear, three to five draft learning objectives, where AI comes into the chapter (following the author's answer), and, if the book supports a class, which week it belongs to. Use `##` headings only for the planned sections, never a `#` heading.
-- List every chapter in `config.json` under `versions.default.chapters`, in order, each with an `id` (the file's slug, such as `"introduction"`), a `title` and a `filename` (`"1.html"`, `"2.html"`, ...). Remove the placeholder chapter's entry.
-- Show the author the list of chapters and ask what to change before writing any chapter in full.
-
-### 3. Record the answers here
-
-Fill in "About this book" below from the interview, including the class and its length if there is one. Add a "How to treat AI in the book" section with the author's answer to question 5. Then delete this "Start here" section.
-
 ## About this book
 
-<!-- Who the book is for, what it covers, and its tone. -->
+**Second-Hand Second Act: A Retiree's Guide to Finding Hidden Treasure and Reselling It for Fun and Profit**, by Gove Allen. (The repository and app slug keep the working title, "Junk Collecting".) Other titles considered, in case the author wants to swap: *Pick Up a Hobby*, *Treasure After Sixty*, *The Retiree's Guide to Picking*.
+
+- **Subject:** picking: finding items people sell without knowing their true value, and reselling them as a hobby or side income.
+- **Audience:** retirees across the United States wondering how to spend their time. No prior experience assumed. Not written for a class.
+- **Reader goals:** by the end, readers can:
+  - source confidently at thrift stores, garage and yard sales, estate sales, antique stores and malls, flea markets, live and online auctions, storage auctions, church and charity sales, library sales, online classifieds (Facebook Marketplace, Craigslist, Nextdoor, OfferUp) and curb finds;
+  - judge whether an item may have value (marks, materials, age clues, condition, sold comparables);
+  - spot reproductions and fakes, and know when to ask an expert;
+  - sell both online and to specialized buyers (dealers, collectors, specialty auction houses);
+  - choose an area to specialize in and build expertise.
+- **Structure:** 15 chapters in five parts:
+  - Getting started (1–2)
+  - Knowing what's valuable (3–4)
+  - Where to find it (5–10)
+  - Selling it (11–12)
+  - Making it yours (13–15)
+- **Specialty chapter:** choosing a specialty stays at Chapter 13, with a short "start thinking about your niche" tip at the end of Chapter 4.
+- **Length:** about 2,500–3,000 words per chapter (about a 15-minute read).
+- **Voice:** warm and conversational, speaking directly to the reader ("you").
+- **Scope:** the whole United States. Legal, tax, sales-tax and permit points stay general, say that rules vary by state and change over time, and suggest checking local rules or a tax professional. No tax or legal advice.
+- **No interactive features:** no quizzes, simulators, tutor lessons or RECAP checks.
+
+## How to treat AI in the book
+
+AI is a practical tool the book teaches, not the subject. Most chapters end with a short "Where AI comes in" section.
+
+- **Cover:**
+  - photo identification (Google Lens and similar);
+  - AI chat tools (ChatGPT, Gemini, Claude) for research, explaining marks, planning, and drafting listings and messages;
+  - pricing suggestions built into selling platforms.
+- **Always caution** that AI can be confidently wrong, invent details, and misjudge prices. Readers should treat AI answers as leads and verify them, especially prices, against real **sold** listings.
+- **Never** have AI decide authenticity for valuable items, or stand in for tax or legal advice.
 
 ## Conventions
 
-<!-- Rules for this book: terminology, chapter structure, recurring examples, files to treat as reference, and things never to do. -->
+- **Platforms:** naming specific companies and websites is fine (eBay, Etsy, Facebook Marketplace, ShopGoodwill, HiBid, LiveAuctioneers, EstateSales.net, WorthPoint, and so on). Don't quote fees, thresholds or policies as fixed; say they change and readers should check current terms.
+- **Examples:** no real people. Use clearly labeled *illustrative composite examples*.
+- **Author stories:** the author hasn't supplied personal anecdotes yet. Leave optional spots marked `[Author story? ...]` and don't invent stories in the author's voice.
+- **Images:** the author supplies all images. Until they exist, don't add `![](images/...)` links to files that aren't in `images/`. Instead, use a `::: {.note}` placeholder of one of these two kinds:
+  - **Image placeholder (AI-generated):** a ready-to-paste Gemini prompt describing the subject, setting, style and mood. Keep it warm, realistic and friendly to retirees, with no readable text, logos or brand names.
+  - **Author photo/screenshot needed:** for things AI can't sensibly generate (real platform screenshots, real maker's marks for identification), with a description of what to capture.
+- **Chapter openings:** each chapter opens with a short summary paragraph and a `.learning` / `.objectives` box.
+- **Current state:** all 15 chapters have a full first draft. Image placeholders and `[Author story? ...]` spots are still waiting for the author.
