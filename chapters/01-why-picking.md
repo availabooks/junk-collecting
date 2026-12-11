@@ -21,7 +21,7 @@ Learning Objectives
 > A cheerful retired couple in their late 60s browsing a sunny Saturday-morning yard sale in a tree-lined American suburb, the woman holding up a vintage teapot and smiling, the man looking at a box of old tools. Warm natural morning light, realistic photographic style, relaxed and inviting mood, everyday clothing, no visible text, logos, or brand names.
 :::
 
-## What picking is (and isn't)
+## What picking is (and isn't) ;-)
 
 "Picking" is the old trade name for what this book teaches: finding items that are priced below what they're really worth, buying them, and reselling them to someone who values them more. The people who do it are called pickers. For generations, pickers have driven back roads, knocked on farmhouse doors, and worked the early hours of flea markets, then sold what they found to antique dealers and collectors. Television made the word familiar, but the basic idea is much older and much simpler than any TV show.
 
